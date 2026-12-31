@@ -10,9 +10,9 @@
   <style>
     :root {
       --bg: #0b0b12;
-      --card: #151521;
-      --card2: #1d1d2e;
-      --border: rgba(255,255,255,0.09);
+      --card: rgba(21,21,33,0.92);
+      --card2: rgba(30,30,48,0.95);
+      --border: rgba(255,255,255,0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
       --red: #e11d48;
@@ -48,7 +48,7 @@
       background: rgba(11,11,18,0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,42 +56,46 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      font-size: 18px;
+      font-size: 16px;
     }
     .brand-badge {
       background: linear-gradient(135deg, var(--red), #9f1239);
       padding: 4px 8px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       box-shadow: 0 0 12px var(--red-glow);
+    }
+    .avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--red);
     }
     .top-stats {
       display: flex;
-      gap: 8px;
-      font-size: 12px;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 700;
     }
     .pill {
       background: var(--card2);
       border: 1px solid var(--border);
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
-    main {
-      padding: 14px;
-      flex: 1;
-    }
+    main { padding: 14px; flex: 1; }
     .tab-page { display: none; animation: fadeIn 0.18s ease; }
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     h2 { margin: 0 0 4px; font-size: 21px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
     .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
 
     .box {
@@ -116,6 +120,7 @@
       background: rgba(225,29,72,0.18);
       color: #fda4af;
       border: 1px solid rgba(225,29,72,0.35);
+      white-space: nowrap;
     }
     .tag.gold { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
     .tag.green { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
@@ -138,18 +143,35 @@
     .btn.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
     .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
     .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
     .btn.sm { padding: 8px 11px; font-size: 12px; width: auto; }
 
     .row { display: flex; gap: 8px; align-items: center; }
     .row > * { flex: 1; }
 
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-num { font-size: 18px; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
     .progress-wrap {
       background: #0a0a10;
       border-radius: 999px;
-      height: 10px;
+      height: 9px;
       overflow: hidden;
       border: 1px solid var(--border);
-      margin: 8px 0;
+      margin: 6px 0;
     }
     .progress-bar {
       height: 100%;
@@ -173,16 +195,62 @@
     .lvl-chip.done { background: rgba(16,185,129,0.18); border-color: var(--green); color: #6ee7b7; }
     .lvl-chip.current { border-color: var(--red); color: #fff; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0d0d16;
+      background: rgba(13,13,22,0.92);
       color: var(--text);
       font-size: 14px;
       margin-bottom: 8px;
+      font-family: inherit;
     }
+    textarea { resize: vertical; min-height: 66px; }
+    input[type="file"] { padding: 8px; font-size: 12px; margin-bottom: 0; }
+
+    /* Profile Wall Card */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .wall-banner {
+      height: 130px;
+      background: linear-gradient(135deg, #4c0519, #1e1b4b, #0f172a);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .wall-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,11,18,0.85), transparent 60%);
+    }
+    .profile-body {
+      padding: 0 14px 14px;
+      position: relative;
+    }
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--card2);
+      border: 3px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      overflow: hidden;
+      margin-top: -36px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    }
+    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Photocard Grid */
     .pc-grid {
@@ -223,16 +291,16 @@
       0% { transform: translateX(-60%) translateY(-20%); }
       100% { transform: translateX(60%) translateY(20%); }
     }
-    .pc-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; z-index: 1; }
-    .pc-emoji { font-size: 32px; text-align: center; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+    .pc-top { display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; z-index: 1; }
+    .pc-emoji { font-size: 30px; text-align: center; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
     .pc-bottom { z-index: 1; }
     .pc-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
-    .pc-era { font-size: 9px; opacity: 0.85; }
+    .pc-era { font-size: 9px; opacity: 0.88; }
     .pc-qty {
       position: absolute;
       top: 6px;
       right: 6px;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       padding: 2px 6px;
       border-radius: 999px;
       font-size: 10px;
@@ -306,7 +374,7 @@
     .mem-card.open { background: rgba(225,29,72,0.22); border-color: var(--red); }
     .mem-card.matched { background: rgba(16,185,129,0.2); border-color: var(--green); }
 
-    /* Modal */
+    /* Modal & Toast */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -322,7 +390,7 @@
     .modal {
       width: 100%;
       max-width: 340px;
-      background: var(--card);
+      background: #151521;
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
@@ -330,7 +398,7 @@
     }
     .toast {
       position: fixed;
-      top: 66px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
@@ -348,13 +416,15 @@
   </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="appRoot">
   <header>
     <div class="brand">
+      <img id="hdrAvatar" class="avatar-sm" style="display:none;" alt="Avatar" />
       <span class="brand-badge">SKZ-CD</span>
-      <span>STAY APP</span>
+      <span id="hdrLvl" style="font-size:12px;color:#fcd34d;">Lv.1</span>
     </div>
     <div class="top-stats">
+      <div class="pill">⚡ <span id="hdrXP">0</span></div>
       <div class="pill">⭐ <span id="hdrStars">0</span></div>
       <div class="pill">🃏 <span id="hdrCards">0</span></div>
     </div>
@@ -364,12 +434,12 @@
     <!-- 1. STREAM -->
     <section id="tab-stream" class="tab-page active">
       <h2>Daily Streaming</h2>
-      <p class="sub">Complete 3 levels of Stray Kids missions to pull digital photocards.</p>
+      <p class="sub">18 Stray Kids tracks across 3 levels! Clear each level for Photocards & XP.</p>
 
       <div class="box">
         <div class="box-head">
-          <strong>🔥 STAY Community Goal</strong>
-          <span class="tag gold">SKZ-REPLAY 2026 Pt.2</span>
+          <strong>🔥 STAY Comeback Goal</strong>
+          <span class="tag gold">THIS & THAT · SUIATSU · REPLAY</span>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="commBar"></div></div>
         <div class="row" style="font-size:12px;color:var(--muted);">
@@ -380,36 +450,43 @@
 
       <div class="box">
         <div class="box-head">
-          <strong id="lvlTitle">Level 1 of 3 · Warm Up</strong>
+          <strong id="lvlTitle">Level 1 of 3</strong>
           <span class="tag" id="lvlBadge">Active</span>
         </div>
         <div class="levels">
-          <div class="lvl-chip current" id="chip1">Level 1</div>
-          <div class="lvl-chip" id="chip2">Level 2</div>
-          <div class="lvl-chip" id="chip3">Level 3</div>
+          <div class="lvl-chip current" id="chip1">Level 1 (6)</div>
+          <div class="lvl-chip" id="chip2">Level 2 (6)</div>
+          <div class="lvl-chip" id="chip3">Level 3 (6)</div>
         </div>
         <div id="missionList"></div>
         <div class="row" style="margin-top:10px;">
           <button class="btn" id="btnVerifyStreams" onclick="syncStreams()">🔄 Sync ListenBrainz</button>
           <button class="btn sec sm" onclick="practiceTick()">+1 Practice</button>
         </div>
-        <button class="btn green" id="btnClaimLevel" style="margin-top:8px;" disabled onclick="claimLevel()">🎁 Claim Level Card</button>
+        <button class="btn green" id="btnClaimLevel" style="margin-top:8px;" disabled onclick="claimLevel()">🎁 Claim Level Card & +100 XP</button>
       </div>
 
       <div class="box">
-        <div class="box-head"><strong>🎧 Quick Stream Links</strong><span class="tag green">Counts toward missions</span></div>
+        <div class="box-head"><strong>🎧 Stream Platforms</strong><span class="tag green">Counts toward missions</span></div>
         <div class="row">
-          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://open.spotify.com/search/Stray%20Kids%20Irreplaceable">Spotify</a>
-          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.apple.com/search?term=Stray%20Kids%20Irreplaceable">Apple Music</a>
-          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.youtube.com/search?q=Stray+Kids+Irreplaceable">YT Music</a>
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://open.spotify.com/search/Stray%20Kids">Spotify</a>
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.apple.com/search?term=Stray%20Kids">Apple Music</a>
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.youtube.com/search?q=Stray+Kids">YT Music</a>
         </div>
       </div>
     </section>
 
     <!-- 2. CARDS -->
     <section id="tab-cards" class="tab-page">
-      <h2>My Photocard Pulls</h2>
-      <p class="sub">Tap any card to flip it & read the member message. Holo cards shine!</p>
+      <h2>My Photocards</h2>
+      <p class="sub">Filter your collection and tap any card to flip & read the member note.</p>
+
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="stat-num" id="statUnique">0/32</div><div class="stat-lbl">Unique Cards</div></div>
+        <div class="stat-tile"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total Collected</div></div>
+        <div class="stat-tile"><div class="stat-num" id="statDupes">0</div><div class="stat-lbl">Duplicates</div></div>
+      </div>
+
       <div class="box">
         <div class="row">
           <select id="filterMember" onchange="renderCards()">
@@ -420,28 +497,42 @@
           </select>
           <select id="filterEra" onchange="renderCards()">
             <option value="ALL">All Eras</option>
-            <option>SKZ-REPLAY 2026</option><option>THIS & THAT</option>
-            <option>DO IT</option><option>KARMA</option><option>SKZOO</option>
+            <option>SKZ-REPLAY 2026 Pt.2</option>
+            <option>SUIATSU</option>
+            <option>THIS & THAT</option>
+            <option>SKZOO</option>
+          </select>
+        </div>
+        <div class="row">
+          <select id="filterRare" onchange="renderCards()" style="margin-bottom:0;">
+            <option value="ALL">All Rarities</option>
+            <option value="COMMON">Common</option>
+            <option value="RARE">Rare</option>
+            <option value="HOLO">Holo Foil</option>
+          </select>
+          <select id="filterDupes" onchange="renderCards()" style="margin-bottom:0;">
+            <option value="ALL">All Owned</option>
+            <option value="DUPES">Duplicates Only</option>
           </select>
         </div>
       </div>
       <div class="pc-grid" id="myCardsGrid"></div>
     </section>
 
-    <!-- 3. CITY (District 9 / SKZOO Town) -->
+    <!-- 3. MV CITY -->
     <section id="tab-city" class="tab-page">
-      <h2>District 9 · SKZOO Town</h2>
-      <p class="sub">Spend duplicate photocards to build landmarks that generate daily Stars & PCs!</p>
+      <h2>SKZ MV Set City</h2>
+      <p class="sub">Build iconic Stray Kids Music Video sets with duplicate cards for daily XP & Photocards!</p>
 
       <div class="box">
         <div class="box-head">
-          <strong>🏙️ Your Town Stats</strong>
+          <strong>🎬 Your Studio Lot</strong>
           <span class="tag purple" id="cityDupes">0 Dupes Ready</span>
         </div>
         <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="cityYield">
-          Daily Income: +0 ⭐ Stars · +0 🃏 Cards
+          Daily Rewards: +0 ⚡ XP · +0 🃏 PCs · +0 ⭐ Stars
         </div>
-        <button class="btn gold" id="btnCollectCity" onclick="collectCity()">✨ Collect Daily Town Rewards</button>
+        <button class="btn gold" id="btnCollectCity" onclick="collectCity()">✨ Collect Daily MV Set Rewards</button>
       </div>
 
       <div id="cityList"></div>
@@ -450,7 +541,7 @@
     <!-- 4. GAMES -->
     <section id="tab-games" class="tab-page">
       <h2>SKZ Arcade</h2>
-      <p class="sub">Win each game once a day to earn a bonus photocard + Stars!</p>
+      <p class="sub">Win each game daily for +1 Photocard, +40 XP, and +25 Stars!</p>
 
       <div id="gameMenu">
         <div class="box">
@@ -460,7 +551,7 @@
         </div>
         <div class="box">
           <div class="box-head"><strong>❓ Question · STAY Trivia</strong><span class="tag" id="gTag-question">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Score 4/5 on Stray Kids lore & music.</p>
+          <p class="sub" style="margin-bottom:8px;">Score 4/5 on Stray Kids albums & lore.</p>
           <button class="btn" onclick="startGame('question')">Play Question</button>
         </div>
         <div class="box">
@@ -470,11 +561,11 @@
         </div>
         <div class="box">
           <div class="box-head"><strong>🔊 The Sound · Title Scramble</strong><span class="tag" id="gTag-sound">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Unscramble 3 iconic Stray Kids songs.</p>
+          <p class="sub" style="margin-bottom:8px;">Unscramble 3 Stray Kids songs.</p>
           <button class="btn" onclick="startGame('sound')">Play The Sound</button>
         </div>
         <div class="box">
-          <div class="box-head"><strong>👁️ The View · MV Clue Guesser</strong><span class="tag" id="gTag-view">Reward Ready</span></div>
+          <div class="box-head"><strong>👁️ The View · MV Set Guesser</strong><span class="tag" id="gTag-view">Reward Ready</span></div>
           <p class="sub" style="margin-bottom:8px;">Identify the Stray Kids Music Video from clues.</p>
           <button class="btn" onclick="startGame('view')">Play The View</button>
         </div>
@@ -486,20 +577,20 @@
       </div>
     </section>
 
-    <!-- 5. BOOK (Binder + Trading + Voting) -->
+    <!-- 5. PHOTOBOOK -->
     <section id="tab-book" class="tab-page">
-      <h2>Binder, Trades & Voting</h2>
-      <p class="sub">Track your full collection, swap dupes with STAYs, and claim daily voting PCs.</p>
+      <h2>Photobook & Trading</h2>
+      <p class="sub">Complete every Stray Kids era photobook, verify daily votes, or swap dupes!</p>
 
       <div class="box">
-        <div class="box-head"><strong>🏆 Daily Voting Check-In</strong><span class="tag gold" id="voteTag">+1 PC Today</span></div>
-        <p class="sub" style="margin-bottom:8px;">Voted for Stray Kids on music shows / award polls today?</p>
+        <div class="box-head"><strong>🏆 Daily Voting Check-In</strong><span class="tag gold" id="voteTag">+1 PC & +30 XP</span></div>
+        <p class="sub" style="margin-bottom:8px;">Voted for Stray Kids on music shows or award polls today?</p>
         <button class="btn" id="btnVote" onclick="claimVote()">🗳️ Confirm Daily Vote (+1 PC)</button>
       </div>
 
       <div class="box">
-        <div class="box-head"><strong>🤝 Friend Trade Post</strong><span class="tag purple">Dupe Swap</span></div>
-        <p class="sub" style="margin-bottom:8px;">Send a duplicate card code to a fellow STAY, or redeem theirs:</p>
+        <div class="box-head"><strong>🤝 STAY Trade Post</strong><span class="tag purple">Dupe Swap</span></div>
+        <p class="sub" style="margin-bottom:8px;">Send a duplicate card code to a friend, or claim theirs:</p>
         <div class="row" style="margin-bottom:6px;">
           <select id="tradeSelect" style="margin:0;"></select>
           <button class="btn sm" onclick="makeTradeCode()">Make Code</button>
@@ -512,51 +603,106 @@
       </div>
 
       <div class="box">
-        <div class="box-head"><strong>📖 Full Photocard Binder</strong><span class="tag" id="binderCount">0 / 24</span></div>
-        <div class="pc-grid" id="binderGrid"></div>
+        <div class="box-head"><strong>📖 Era Photobook</strong><span class="tag" id="binderCount">0 / 32</span></div>
+        <div id="photobookSections"></div>
       </div>
     </section>
 
-    <!-- 6. SHOP -->
+    <!-- 6. MAGIC SHOP -->
     <section id="tab-shop" class="tab-page">
-      <h2>STAY Card Shop</h2>
-      <p class="sub">Spend ⭐ STAY Stars earned from streams, games, and District 9.</p>
+      <h2>SKZ Magic Shop</h2>
+      <p class="sub">Exchange 6 duplicate photocards for a redraw, or spend STAY Stars!</p>
+
+      <div class="box" style="border-color:rgba(139,92,246,0.5);">
+        <div class="box-head">
+          <strong>🔮 6-Dupe Magic Redraw</strong>
+          <span class="tag purple" id="shopDupesTag">0 Dupes Ready</span>
+        </div>
+        <p class="sub" style="margin-bottom:10px;">
+          Exchange <strong>6 duplicate photocards</strong> for a brand-new card redraw (+30 XP)! Prioritizes cards missing from your Photobook.
+        </p>
+        <button class="btn purple" id="btnMagicRedraw" onclick="exchangeSixDupes()">✨ Exchange 6 Dupes for Redraw</button>
+      </div>
 
       <div class="box">
         <div class="box-head"><strong>💿 Standard Era Pack</strong><span class="tag gold">50 ⭐</span></div>
-        <p class="sub" style="margin-bottom:8px;">1 random SKZ card (chance of Holo).</p>
+        <p class="sub" style="margin-bottom:8px;">1 random SKZ card (chance of Holo Foil).</p>
         <button class="btn gold" onclick="buyPack('std', 50)">Buy Pack (50 ⭐)</button>
       </div>
       <div class="box">
         <div class="box-head"><strong>💘 Bias Selector Ticket</strong><span class="tag">110 ⭐</span></div>
-        <p class="sub" style="margin-bottom:8px;">Guaranteed card of your chosen Bias (<span id="shopBiasName">Bang Chan</span>)!</p>
+        <p class="sub" style="margin-bottom:8px;">Guaranteed card of your Bias (<span id="shopBiasName">Bang Chan</span>)!</p>
         <button class="btn" onclick="buyPack('bias', 110)">Buy Bias Card (110 ⭐)</button>
       </div>
       <div class="box">
         <div class="box-head"><strong>✨ Guaranteed Holo Foil Pack</strong><span class="tag purple">160 ⭐</span></div>
         <p class="sub" style="margin-bottom:8px;">1 guaranteed Rare Holographic SKZ card.</p>
-        <button class="btn" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="buyPack('holo', 160)">Buy Holo Pack (160 ⭐)</button>
+        <button class="btn purple" onclick="buyPack('holo', 160)">Buy Holo Pack (160 ⭐)</button>
       </div>
     </section>
 
-    <!-- 7. ME -->
+    <!-- 7. ME (PROFILE) -->
     <section id="tab-me" class="tab-page">
       <h2>STAY Profile</h2>
-      <p class="sub">Connect ListenBrainz so the Stream tab counts your real Spotify / Apple Music plays.</p>
+
+      <div class="profile-card">
+        <div class="wall-banner" id="meWallBanner">
+          <div class="wall-overlay"></div>
+        </div>
+        <div class="profile-body">
+          <div class="avatar-lg" id="meAvatarBox">🐺</div>
+          <div class="box-head" style="margin-bottom:4px;">
+            <div>
+              <strong style="font-size:19px;" id="meGreeting">STAY</strong>
+              <span class="tag gold" id="meLevelBadge" style="margin-left:6px;">Level 1</span>
+            </div>
+            <span class="tag" id="meSkzoo">🐺 Wolf Chan</span>
+          </div>
+          <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;" id="meBirthdayShow"></div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.4;" id="meBioShow">No bio yet.</div>
+          <div class="row" style="font-size:11px;color:var(--muted);">
+            <span id="meXpText">0 / 100 XP to next level</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="meXpBar"></div></div>
+        </div>
+      </div>
 
       <div class="box">
-        <div class="box-head"><strong id="meGreeting">STAY</strong><span class="tag" id="meSkzoo">🐺 Wolf Chan</span></div>
-        <label style="font-size:12px;color:var(--muted);">Your Nickname</label>
+        <div class="box-head"><strong>✏️ Edit Profile Details</strong></div>
+        <label style="font-size:12px;color:var(--muted);">Nickname</label>
         <input id="inpNick" placeholder="e.g. Stay8" />
+
+        <label style="font-size:12px;color:var(--muted);">Birthday</label>
+        <input id="inpBday" type="date" />
+
+        <label style="font-size:12px;color:var(--muted);">Bio</label>
+        <textarea id="inpBio" maxlength="160" placeholder="Write your STAY bio, favorite era, or bias line..."></textarea>
+
         <label style="font-size:12px;color:var(--muted);">Your Bias</label>
         <select id="inpBias">
           <option>Bang Chan</option><option>Lee Know</option><option>Changbin</option>
           <option>Hyunjin</option><option>HAN</option><option>Felix</option>
           <option>Seungmin</option><option>I.N</option>
         </select>
+
         <label style="font-size:12px;color:var(--muted);">ListenBrainz Username (for real stream verification)</label>
         <input id="inpLB" placeholder="e.g. my_listenbrainz_name" />
         <button class="btn" onclick="saveProfile()">💾 Save Profile</button>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>🖼️ Profile Picture & Wall Picture</strong><span class="tag purple">Saved on device</span></div>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Profile Picture</label>
+        <div class="row" style="margin-bottom:10px;">
+          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'avatar')" />
+          <button class="btn sec sm" style="flex:0;" onclick="clearImage('avatar')">Remove</button>
+        </div>
+
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Wall Picture (Profile Banner)</label>
+        <div class="row">
+          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'wallImage')" />
+          <button class="btn sec sm" style="flex:0;" onclick="clearImage('wallImage')">Remove</button>
+        </div>
       </div>
 
       <div class="box">
@@ -578,15 +724,14 @@
   <nav>
     <button class="nav-btn active" onclick="goTab('stream',this)"><span class="ico">🎧</span>Stream</button>
     <button class="nav-btn" onclick="goTab('cards',this)"><span class="ico">🃏</span>Cards</button>
-    <button class="nav-btn" onclick="goTab('city',this)"><span class="ico">🏙️</span>City</button>
+    <button class="nav-btn" onclick="goTab('city',this)"><span class="ico">🎬</span>City</button>
     <button class="nav-btn" onclick="goTab('games',this)"><span class="ico">🎮</span>Games</button>
     <button class="nav-btn" onclick="goTab('book',this)"><span class="ico">📖</span>Book</button>
-    <button class="nav-btn" onclick="goTab('shop',this)"><span class="ico">🛍️</span>Shop</button>
+    <button class="nav-btn" onclick="goTab('shop',this)"><span class="ico">🔮</span>Shop</button>
     <button class="nav-btn" onclick="goTab('me',this)"><span class="ico">🐺</span>Me</button>
   </nav>
 </div>
 
-<!-- Modal for Card Reveal / Flip -->
 <div class="modal-bg" id="modalBg" onclick="closeModal()">
   <div class="modal" onclick="event.stopPropagation()">
     <div id="modalBody"></div>
@@ -608,55 +753,80 @@ const MEMBERS = [
 ];
 
 const CARD_CATALOG = [
-  { id:"c1", member:"Bang Chan", era:"SKZ-REPLAY 2026", title:"Irreplaceable", rare:"HOLO" },
-  { id:"c2", member:"Lee Know", era:"SKZ-REPLAY 2026", title:"RUN IT", rare:"RARE" },
-  { id:"c3", member:"Changbin", era:"SKZ-REPLAY 2026", title:"3RACHA Mic", rare:"COMMON" },
-  { id:"c4", member:"Hyunjin", era:"SKZ-REPLAY 2026", title:"LOVER", rare:"HOLO" },
-  { id:"c5", member:"HAN", era:"SKZ-REPLAY 2026", title:"Raining Stars", rare:"RARE" },
-  { id:"c6", member:"Felix", era:"THIS & THAT", title:"This & That", rare:"HOLO" },
-  { id:"c7", member:"Seungmin", era:"SKZ-REPLAY 2026", title:"Still Here", rare:"COMMON" },
-  { id:"c8", member:"I.N", era:"SKZ-REPLAY 2026", title:"The Little Things", rare:"RARE" },
-  { id:"c9", member:"Bang Chan", era:"THIS & THAT", title:"Roman Empire", rare:"COMMON" },
-  { id:"c10", member:"Lee Know", era:"DO IT", title:"DIVINE", rare:"HOLO" },
-  { id:"c11", member:"Changbin", era:"KARMA", title:"BLEEP", rare:"RARE" },
-  { id:"c12", member:"Hyunjin", era:"DO IT", title:"Do It", rare:"RARE" },
-  { id:"c13", member:"HAN", era:"KARMA", title:"CREED", rare:"COMMON" },
-  { id:"c14", member:"Felix", era:"KARMA", title:"CEREMONY", rare:"HOLO" },
-  { id:"c15", member:"Seungmin", era:"DO IT", title:"Photobook", rare:"COMMON" },
-  { id:"c16", member:"I.N", era:"THIS & THAT", title:"After You", rare:"COMMON" },
-  { id:"c17", member:"Bang Chan", era:"SKZOO", title:"Wolf Chan", rare:"RARE" },
-  { id:"c18", member:"Lee Know", era:"SKZOO", title:"Leebit", rare:"COMMON" },
-  { id:"c19", member:"Changbin", era:"SKZOO", title:"DWAEKKI", rare:"COMMON" },
-  { id:"c20", member:"Hyunjin", era:"SKZOO", title:"Jiniret", rare:"RARE" },
-  { id:"c21", member:"HAN", era:"SKZOO", title:"HAN QUOKKA", rare:"HOLO" },
-  { id:"c22", member:"Felix", era:"SKZOO", title:"BbokAri", rare:"RARE" },
-  { id:"c23", member:"Seungmin", era:"SKZOO", title:"PuppyM", rare:"COMMON" },
-  { id:"c24", member:"I.N", era:"SKZOO", title:"FoxI.Ny", rare:"HOLO" }
+  { id:"c1", member:"Bang Chan", era:"SKZ-REPLAY 2026 Pt.2", title:"Irreplaceable", rare:"HOLO" },
+  { id:"c2", member:"Lee Know", era:"SKZ-REPLAY 2026 Pt.2", title:"VOLCANO", rare:"RARE" },
+  { id:"c3", member:"Changbin", era:"SKZ-REPLAY 2026 Pt.2", title:"Hold On", rare:"COMMON" },
+  { id:"c4", member:"Hyunjin", era:"SKZ-REPLAY 2026 Pt.2", title:"Contradicting", rare:"HOLO" },
+  { id:"c5", member:"HAN", era:"SKZ-REPLAY 2026 Pt.2", title:"Want So Bad", rare:"RARE" },
+  { id:"c6", member:"Felix", era:"SKZ-REPLAY 2026 Pt.2", title:"Christmas Love", rare:"HOLO" },
+  { id:"c7", member:"Seungmin", era:"SKZ-REPLAY 2026 Pt.2", title:"Miserable", rare:"COMMON" },
+  { id:"c8", member:"I.N", era:"SKZ-REPLAY 2026 Pt.2", title:"Side Effects Fest", rare:"RARE" },
+
+  { id:"c9", member:"Bang Chan", era:"THIS & THAT", title:"This & That", rare:"HOLO" },
+  { id:"c10", member:"Lee Know", era:"THIS & THAT", title:"RUN IT", rare:"RARE" },
+  { id:"c11", member:"Changbin", era:"THIS & THAT", title:"FARMING", rare:"COMMON" },
+  { id:"c12", member:"Hyunjin", era:"THIS & THAT", title:"After You", rare:"RARE" },
+  { id:"c13", member:"HAN", era:"THIS & THAT", title:"I Do", rare:"COMMON" },
+  { id:"c14", member:"Felix", era:"THIS & THAT", title:"Way Out", rare:"HOLO" },
+  { id:"c15", member:"Seungmin", era:"THIS & THAT", title:"Back Then", rare:"COMMON" },
+  { id:"c16", member:"I.N", era:"THIS & THAT", title:"Festival Ver.", rare:"RARE" },
+
+  { id:"c17", member:"Bang Chan", era:"SUIATSU", title:"SUIATSU", rare:"HOLO" },
+  { id:"c18", member:"Lee Know", era:"SUIATSU", title:"TEMPLE", rare:"COMMON" },
+  { id:"c19", member:"Changbin", era:"SUIATSU", title:"Deep Ver.", rare:"RARE" },
+  { id:"c20", member:"Hyunjin", era:"SUIATSU", title:"Lonely Night", rare:"HOLO" },
+  { id:"c21", member:"HAN", era:"SUIATSU", title:"LAST TAKE", rare:"COMMON" },
+  { id:"c22", member:"Felix", era:"SUIATSU", title:"Boost Ver.", rare:"RARE" },
+  { id:"c23", member:"Seungmin", era:"SUIATSU", title:"Party Ver.", rare:"COMMON" },
+  { id:"c24", member:"I.N", era:"SUIATSU", title:"Ocean Tank", rare:"HOLO" },
+
+  { id:"c25", member:"Bang Chan", era:"SKZOO", title:"Wolf Chan", rare:"RARE" },
+  { id:"c26", member:"Lee Know", era:"SKZOO", title:"Leebit", rare:"COMMON" },
+  { id:"c27", member:"Changbin", era:"SKZOO", title:"DWAEKKI", rare:"COMMON" },
+  { id:"c28", member:"Hyunjin", era:"SKZOO", title:"Jiniret", rare:"RARE" },
+  { id:"c29", member:"HAN", era:"SKZOO", title:"HAN QUOKKA", rare:"HOLO" },
+  { id:"c30", member:"Felix", era:"SKZOO", title:"BbokAri", rare:"RARE" },
+  { id:"c31", member:"Seungmin", era:"SKZOO", title:"PuppyM", rare:"COMMON" },
+  { id:"c32", member:"I.N", era:"SKZOO", title:"FoxI.Ny", rare:"HOLO" }
 ];
 
+/* 18 Stray Kids songs across 3 levels */
 const MISSION_LEVELS = [
   [
-    { song: "Irreplaceable", goal: 5, key: "irreplaceable" },
-    { song: "This & That", goal: 3, key: "this & that" },
-    { song: "RUN IT", goal: 3, key: "run it" }
+    { song: "Irreplaceable (Title)", goal: 15, keys: ["irreplaceable"] },
+    { song: "This & That (Title)", goal: 10, keys: ["this & that"] },
+    { song: "RUN IT", goal: 7, keys: ["run it"] },
+    { song: "SUIATSU (JP Single)", goal: 5, keys: ["suiatsu"] },
+    { song: "After You", goal: 3, keys: ["after you"] },
+    { song: "FARMING", goal: 3, keys: ["farming"] }
   ],
   [
-    { song: "Do It", goal: 6, key: "do it" },
-    { song: "CEREMONY", goal: 5, key: "ceremony" },
-    { song: "DIVINE", goal: 4, key: "divine" }
+    { song: "I Do", goal: 3, keys: ["i do"] },
+    { song: "Way Out", goal: 3, keys: ["way out"] },
+    { song: "Back Then (그 날)", goal: 3, keys: ["back then", "그 날", "그날"] },
+    { song: "TEMPLE", goal: 3, keys: ["temple"] },
+    { song: "Lonely Night", goal: 3, keys: ["lonely night"] },
+    { song: "LAST TAKE", goal: 3, keys: ["last take"] }
   ],
   [
-    { song: "Chk Chk Boom", goal: 7, key: "chk chk boom" },
-    { song: "God's Menu", goal: 5, key: "god's menu" },
-    { song: "Irreplaceable", goal: 8, key: "irreplaceable" }
+    { song: "Christmas Love (Korean Ver.)", goal: 3, keys: ["christmas love"] },
+    { song: "VOLCANO", goal: 3, keys: ["volcano"] },
+    { song: "Hold On", goal: 3, keys: ["hold on"] },
+    { song: "Want So Bad", goal: 3, keys: ["want so bad"] },
+    { song: "Miserable (You & Me)", goal: 3, keys: ["miserable"] },
+    { song: "This & That (Festival Ver.)", goal: 3, keys: ["festival"] }
   ]
 ];
 
-const CITY_BUILDINGS = [
-  { id:"b1", name:"Channie's Room Studio", icon:"🎙️", cost:3, stars:25, cards:0, desc:"Daily +25 Stars" },
-  { id:"b2", name:"God's Menu Kitchen", icon:"🍳", cost:4, stars:35, cards:1, desc:"Daily +35 Stars & +1 PC" },
-  { id:"b3", name:"Hellevator Tower", icon:"🛗", cost:5, stars:50, cards:1, desc:"Daily +50 Stars & +1 PC" },
-  { id:"b4", name:"RUN IT Stadium", icon:"🏟️", cost:7, stars:80, cards:2, desc:"Daily +80 Stars & +2 PCs" }
+const MV_SETS = [
+  { id:"b1", name:"God's Menu Kitchen Set", icon:"👨‍🍳", cost:3, xp:35, stars:20, cards:1, desc:"Daily +35 XP · +1 PC · +20 ⭐" },
+  { id:"b2", name:"Thunderous Palace Set", icon:"🏮", cost:4, xp:45, stars:25, cards:1, desc:"Daily +45 XP · +1 PC · +25 ⭐" },
+  { id:"b3", name:"MANIAC Neon Street Set", icon:"⚡", cost:4, xp:50, stars:30, cards:1, desc:"Daily +50 XP · +1 PC · +30 ⭐" },
+  { id:"b4", name:"S-Class Space Rooftop Set", icon:"🌟", cost:5, xp:65, stars:35, cards:1, desc:"Daily +65 XP · +1 PC · +35 ⭐" },
+  { id:"b5", name:"Chk Chk Boom Street Set", icon:"💥", cost:5, xp:70, stars:40, cards:1, desc:"Daily +70 XP · +1 PC · +40 ⭐" },
+  { id:"b6", name:"THIS & THAT Diner Set", icon:"☕", cost:6, xp:85, stars:50, cards:2, desc:"Daily +85 XP · +2 PCs · +50 ⭐" },
+  { id:"b7", name:"SUIATSU Deep-Sea Tank Set", icon:"🌊", cost:6, xp:90, stars:55, cards:2, desc:"Daily +90 XP · +2 PCs · +55 ⭐" },
+  { id:"b8", name:"Irreplaceable Winter Set", icon:"❄️", cost:7, xp:110, stars:70, cards:2, desc:"Daily +110 XP · +2 PCs · +70 ⭐" }
 ];
 
 const TODAY = new Date().toISOString().slice(0,10);
@@ -664,13 +834,18 @@ const TODAY = new Date().toISOString().slice(0,10);
 function defaultState() {
   return {
     nick: "STAY",
+    bio: "",
+    birthday: "",
     bias: "Bang Chan",
     lbUser: "",
+    avatar: "",
+    wallImage: "",
+    xp: 0,
     stars: 60,
-    cards: { c1: 1, c17: 1 },
+    cards: { c1: 1, c25: 1 },
     day: TODAY,
     level: 0,
-    counts: [0, 0, 0],
+    counts: [0,0,0,0,0,0],
     claimedLevels: [false, false, false],
     gamesWon: {},
     votedDay: "",
@@ -681,15 +856,18 @@ function defaultState() {
   };
 }
 
-let state = JSON.parse(localStorage.getItem("skzcd_save_v1") || "null") || defaultState();
+let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem("skzcd_save_v1") || "{}"));
 if (state.day !== TODAY) {
   state.day = TODAY;
   state.level = 0;
-  state.counts = [0, 0, 0];
+  state.counts = [0,0,0,0,0,0];
   state.claimedLevels = [false, false, false];
   state.gamesWon = {};
 }
 
+function escHTML(str) {
+  return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
 function save() { localStorage.setItem("skzcd_save_v1", JSON.stringify(state)); }
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -699,8 +877,11 @@ function toast(msg) {
   toast._tm = setTimeout(() => t.classList.remove("show"), 2600);
 }
 function totalCardCount() { return Object.values(state.cards).reduce((a,b)=>a+b, 0); }
-function totalDupes() {
-  return Object.values(state.cards).reduce((a,b)=>a + Math.max(0, b-1), 0);
+function uniqueCardCount() { return CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0).length; }
+function totalDupes() { return Object.values(state.cards).reduce((a,b)=>a + Math.max(0, b-1), 0); }
+function getLevelInfo() {
+  const xp = state.xp || 0;
+  return { lvl: Math.floor(xp / 100) + 1, rem: xp % 100 };
 }
 
 function goTab(id, btn) {
@@ -711,7 +892,62 @@ function goTab(id, btn) {
   renderAll();
 }
 
+function applyVisuals() {
+  const hdrAvatar = document.getElementById("hdrAvatar");
+  if (state.avatar) {
+    hdrAvatar.src = state.avatar;
+    hdrAvatar.style.display = "block";
+  } else {
+    hdrAvatar.style.display = "none";
+  }
+  const wall = document.getElementById("meWallBanner");
+  wall.style.backgroundImage = state.wallImage
+    ? `url('${state.wallImage}')`
+    : "linear-gradient(135deg, #4c0519, #1e1b4b, #0f172a)";
+}
+
+function handleImageUpload(input, field) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxSize = field === "avatar" ? 240 : 900;
+      let w = img.width, h = img.height;
+      if (w > h && w > maxSize) { h = Math.round(h * (maxSize / w)); w = maxSize; }
+      else if (h >= w && h > maxSize) { w = Math.round(w * (maxSize / h)); h = maxSize; }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      const prev = state[field];
+      state[field] = dataUrl;
+      try {
+        save(); renderAll();
+        toast(field === "avatar" ? "Profile picture updated!" : "Wall picture updated!");
+      } catch (err) {
+        state[field] = prev;
+        toast("Image too large for browser storage—try another!");
+      }
+      input.value = "";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImage(field) {
+  state[field] = "";
+  save(); renderAll();
+  toast(field === "avatar" ? "Profile picture removed." : "Wall picture reset.");
+}
+
 function renderAll() {
+  applyVisuals();
+  const lv = getLevelInfo();
+  document.getElementById("hdrLvl").textContent = `Lv.${lv.lvl}`;
+  document.getElementById("hdrXP").textContent = state.xp;
   document.getElementById("hdrStars").textContent = state.stars;
   document.getElementById("hdrCards").textContent = totalCardCount();
   renderStream();
@@ -728,7 +964,7 @@ function renderStream() {
   const lvl = Math.min(state.level, 2);
   const missions = MISSION_LEVELS[lvl];
   const allDone = state.claimedLevels.every(Boolean);
-  document.getElementById("lvlTitle").textContent = allDone ? "All 3 Levels Complete Today!" : `Level ${lvl+1} of 3`;
+  document.getElementById("lvlTitle").textContent = allDone ? "All 18 Songs Complete Today!" : `Level ${lvl+1} of 3`;
   document.getElementById("lvlBadge").textContent = allDone ? "Completed" : "Active";
   for (let i=0;i<3;i++) {
     const ch = document.getElementById("chip"+(i+1));
@@ -738,7 +974,7 @@ function renderStream() {
   list.innerHTML = missions.map((m, idx) => {
     const c = Math.min(state.counts[idx] || 0, m.goal);
     const pct = Math.round((c / m.goal) * 100);
-    return `<div style="margin-bottom:10px;">
+    return `<div style="margin-bottom:9px;">
       <div class="row" style="font-size:13px;font-weight:700;">
         <span>Play "${m.song}"</span>
         <span style="text-align:right;color:${c>=m.goal?'#6ee7b7':'#cbd5e1'}">${c}/${m.goal}</span>
@@ -773,7 +1009,7 @@ async function syncStreams() {
 
     const lvl = Math.min(state.level, 2);
     MISSION_LEVELS[lvl].forEach((m, idx) => {
-      const hits = todayTracks.filter(t => t.includes(m.key)).length;
+      const hits = todayTracks.filter(t => m.keys.some(k => t.includes(k))).length;
       state.counts[idx] = Math.max(state.counts[idx] || 0, hits);
     });
     state.lastSync = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
@@ -799,13 +1035,14 @@ function claimLevel() {
   const lvl = Math.min(state.level, 2);
   state.claimedLevels[lvl] = true;
   state.stars += 30;
+  state.xp += 100;
   if (state.level < 2) {
     state.level += 1;
-    state.counts = [0, 0, 0];
+    state.counts = [0,0,0,0,0,0];
   }
   const card = pullRandomCard(lvl === 2 ? "RARE" : "ANY");
   save(); renderAll();
-  showCardModal(card, `Level ${lvl+1} Clear! (+30 ⭐)`);
+  showCardModal(card, `Level ${lvl+1} Clear! (+100 ⚡ XP, +30 ⭐)`);
 }
 
 /* --- CARDS --- */
@@ -814,6 +1051,11 @@ function pullRandomCard(mode = "ANY", biasName = null) {
   if (mode === "HOLO") pool = pool.filter(c => c.rare === "HOLO");
   else if (mode === "RARE") pool = pool.filter(c => c.rare !== "COMMON");
   else if (mode === "BIAS" && biasName) pool = pool.filter(c => c.member === biasName);
+  else if (mode === "NEW") {
+    const missing = pool.filter(c => !(state.cards[c.id] > 0));
+    if (missing.length) pool = missing;
+    else pool = pool.filter(c => c.rare !== "COMMON");
+  }
   const picked = pool[Math.floor(Math.random() * pool.length)];
   state.cards[picked.id] = (state.cards[picked.id] || 0) + 1;
   return picked;
@@ -834,11 +1076,21 @@ function cardHTML(card, qty, locked=false) {
 }
 
 function renderCards() {
+  document.getElementById("statUnique").textContent = `${uniqueCardCount()}/${CARD_CATALOG.length}`;
+  document.getElementById("statTotal").textContent = totalCardCount();
+  document.getElementById("statDupes").textContent = totalDupes();
+
   const fm = document.getElementById("filterMember").value;
   const fe = document.getElementById("filterEra").value;
+  const fr = document.getElementById("filterRare").value;
+  const fd = document.getElementById("filterDupes").value;
+
   const owned = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0)
     .filter(c => fm==="ALL" || c.member===fm)
-    .filter(c => fe==="ALL" || c.era===fe);
+    .filter(c => fe==="ALL" || c.era===fe)
+    .filter(c => fr==="ALL" || c.rare===fr)
+    .filter(c => fd==="ALL" || (state.cards[c.id]||0) > 1);
+
   const grid = document.getElementById("myCardsGrid");
   grid.innerHTML = owned.length
     ? owned.map(c => cardHTML(c, state.cards[c.id])).join("")
@@ -862,16 +1114,16 @@ function openCardView(id) {
 }
 function closeModal() { document.getElementById("modalBg").classList.remove("show"); }
 
-/* --- CITY --- */
+/* --- MV SET CITY --- */
 function renderCity() {
   const dupes = totalDupes();
   document.getElementById("cityDupes").textContent = `${dupes} Dupes Ready`;
-  let stars = 0, cards = 0;
-  CITY_BUILDINGS.forEach(b => { if (state.cityBuilt.includes(b.id)) { stars += b.stars; cards += b.cards; } });
-  document.getElementById("cityYield").textContent = `Daily Income: +${stars} ⭐ Stars · +${cards} 🃏 Cards`;
+  let xp = 0, stars = 0, cards = 0;
+  MV_SETS.forEach(b => { if (state.cityBuilt.includes(b.id)) { xp += b.xp; stars += b.stars; cards += b.cards; } });
+  document.getElementById("cityYield").textContent = `Daily Rewards: +${xp} ⚡ XP · +${cards} 🃏 PCs · +${stars} ⭐`;
   document.getElementById("btnCollectCity").disabled = (state.cityBuilt.length === 0 || state.cityClaimDay === TODAY);
 
-  document.getElementById("cityList").innerHTML = CITY_BUILDINGS.map(b => {
+  document.getElementById("cityList").innerHTML = MV_SETS.map(b => {
     const built = state.cityBuilt.includes(b.id);
     return `<div class="box">
       <div class="box-head">
@@ -880,14 +1132,14 @@ function renderCity() {
       </div>
       <p class="sub" style="margin-bottom:8px;">${b.desc}</p>
       <button class="btn ${built?'sec':''}" ${built || dupes < b.cost ? 'disabled':''} onclick="buildCity('${b.id}')">
-        ${built ? '✓ Active in District 9' : `Build (${b.cost} Dupes)`}
+        ${built ? '✓ Active in MV City' : `Build MV Set (${b.cost} Dupes)`}
       </button>
     </div>`;
   }).join("");
 }
 
 function buildCity(id) {
-  const b = CITY_BUILDINGS.find(x => x.id === id);
+  const b = MV_SETS.find(x => x.id === id);
   if (!b || state.cityBuilt.includes(id) || totalDupes() < b.cost) return;
   let left = b.cost;
   for (const cid of Object.keys(state.cards)) {
@@ -897,21 +1149,23 @@ function buildCity(id) {
     }
   }
   state.cityBuilt.push(id);
+  state.xp += 50;
   save(); renderAll();
-  toast(`Built ${b.name}!`);
+  toast(`Built ${b.name}! (+50 XP)`);
 }
 
 function collectCity() {
   if (state.cityClaimDay === TODAY) return;
-  let stars = 0, cards = 0;
-  CITY_BUILDINGS.forEach(b => { if (state.cityBuilt.includes(b.id)) { stars += b.stars; cards += b.cards; } });
+  let xp = 0, stars = 0, cards = 0;
+  MV_SETS.forEach(b => { if (state.cityBuilt.includes(b.id)) { xp += b.xp; stars += b.stars; cards += b.cards; } });
+  state.xp += xp;
   state.stars += stars;
   state.cityClaimDay = TODAY;
   let lastCard = null;
   for (let i=0;i<cards;i++) lastCard = pullRandomCard();
   save(); renderAll();
-  if (lastCard) showCardModal(lastCard, `Town Income: +${stars} ⭐ & +${cards} Card(s)!`);
-  else toast(`Collected +${stars} ⭐ from District 9!`);
+  if (lastCard) showCardModal(lastCard, `MV City Rewards: +${xp} ⚡ XP, +${cards} PCs & +${stars} ⭐!`);
+  else toast(`Collected +${xp} XP & +${stars} ⭐!`);
 }
 
 /* --- GAMES --- */
@@ -928,10 +1182,11 @@ function winGame(gName) {
   state.gamesWon[gName] = true;
   if (first) {
     state.stars += 25;
+    state.xp += 40;
     const card = pullRandomCard();
     save(); renderAll();
     closeGame();
-    showCardModal(card, `You Won ${gName.toUpperCase()}! (+25 ⭐)`);
+    showCardModal(card, `You Won ${gName.toUpperCase()}! (+40 ⚡ XP, +25 ⭐)`);
   } else {
     save(); renderAll(); closeGame();
     toast("Nice win! (Daily reward already claimed today)");
@@ -953,7 +1208,7 @@ function startGame(type) {
     let open = [], matched = 0, lock = false;
     c.innerHTML = `<h3>🎲 Domino · SKZOO Match</h3><p class="sub">Find all 8 pairs!</p><div class="mem-grid" id="memGrid"></div>`;
     const grid = document.getElementById("memGrid");
-    deck.forEach((ico, idx) => {
+    deck.forEach((ico) => {
       const btn = document.createElement("button");
       btn.className = "mem-card"; btn.textContent = "❓";
       btn.onclick = () => {
@@ -981,10 +1236,10 @@ function startGame(type) {
   if (type === "question") {
     const qs = [
       { q: "Which 3 members make up Stray Kids' producing unit 3RACHA?", a: ["Bang Chan, Changbin, HAN","Lee Know, Hyunjin, Felix","Seungmin, I.N, Bang Chan"], ok: 0 },
-      { q: "What is Stray Kids' official fandom name?", a: ["STAY","STEP","STARS"], ok: 0 },
-      { q: "Which 2026 album features the title track 'Irreplaceable'?", a: ["SKZ-REPLAY 2026 Pt.2","KARMA","NOEASY"], ok: 0 },
-      { q: "Who is represented by the SKZOO mascot BbokAri?", a: ["HAN","Felix","Hyunjin"], ok: 1 },
-      { q: "Which album features 'CEREMONY' and 'BLEEP'?", a: ["ATE","KARMA","MAXIDENT"], ok: 1 }
+      { q: "What is Stray Kids' 2026 Japanese mini album called?", a: ["GIANT","SUIATSU","CIRCUS"], ok: 1 },
+      { q: "Which 2026 album features the title track 'Irreplaceable'?", a: ["SKZ-REPLAY 2026 Pt.2","THIS & THAT","KARMA"], ok: 0 },
+      { q: "Which pre-release single came out before THIS & THAT?", a: ["FARMING","RUN IT","TEMPLE"], ok: 1 },
+      { q: "Who is represented by the SKZOO mascot BbokAri?", a: ["HAN","Felix","Hyunjin"], ok: 1 }
     ];
     let qi = 0, score = 0;
     function drawQ() {
@@ -1038,7 +1293,7 @@ function startGame(type) {
   }
 
   if (type === "sound") {
-    const tracks = ["MANIAC","THUNDEROUS","CEREMONY","IRREPLACEABLE","MIROH","DOMINO","BACK DOOR"];
+    const tracks = ["SUIATSU","FARMING","VOLCANO","IRREPLACEABLE","RUN IT","MANIAC","TEMPLE"];
     let round = 0;
     function drawS() {
       const word = tracks[Math.floor(Math.random()*tracks.length)];
@@ -1061,12 +1316,12 @@ function startGame(type) {
 
   if (type === "view") {
     const mvs = [
-      { clues: ["👨‍🍳 5-star Michelin chef concept", "⚡ 'DU DU DU DU DU DU'", "📅 2020 iconic viral hit"], ans: ["God's Menu","S-Class","MANIAC"], ok: 0 },
-      { clues: ["🍀 Fortune cookie & lucky charms", "💥 'Boom boom chk chk boom'", "📅 2024 ATE era"], ans: ["LALALALA","Chk Chk Boom","CASE 143"], ok: 1 },
-      { clues: ["❄️ Cold winter nostalgia & memories", "🎂 Recreating survival show moments", "📅 Dec 2026 SKZ-REPLAY Pt.2"], ans: ["Irreplaceable","This & That","Do It"], ok: 0 }
+      { clues: ["👨‍🍳 5-star Michelin kitchen set", "⚡ 'DU DU DU DU DU DU'", "📅 2020 iconic viral hit"], ans: ["God's Menu","S-Class","MANIAC"], ok: 0 },
+      { clues: ["🌊 Deep-sea water pressure concept", "🎷 Jazz-meets-rock sound", "📅 Nov 2026 Japanese mini album"], ans: ["Hollow","SUIATSU","GIANT"], ok: 1 },
+      { clues: ["❄️ Winter memories & nostalgia", "🎂 Recreating survival show sets", "📅 Dec 2026 SKZ-REPLAY Pt.2"], ans: ["Irreplaceable","This & That","RUN IT"], ok: 0 }
     ];
     const pick = mvs[Math.floor(Math.random()*mvs.length)];
-    c.innerHTML = `<h3>👁️ The View · MV Guesser</h3><p class="sub">Which Stray Kids Music Video fits these clues?</p>
+    c.innerHTML = `<h3>👁️ The View · MV Set Guesser</h3><p class="sub">Which Stray Kids Music Video fits these clues?</p>
       <div style="background:#0d0d16;padding:12px;border-radius:12px;margin-bottom:12px;line-height:1.7;font-size:14px;">
         ${pick.clues.map(cl=>`<div>• ${cl}</div>`).join("")}
       </div>` +
@@ -1074,15 +1329,23 @@ function startGame(type) {
   }
 }
 
-/* --- BOOK / TRADE / VOTE --- */
+/* --- PHOTOBOOK / TRADE / VOTE --- */
 function renderBook() {
-  const uniqueOwned = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0).length;
-  document.getElementById("binderCount").textContent = `${uniqueOwned} / ${CARD_CATALOG.length}`;
-  document.getElementById("binderGrid").innerHTML = CARD_CATALOG.map(c => cardHTML(c, state.cards[c.id]||0, !(state.cards[c.id]>0))).join("");
+  document.getElementById("binderCount").textContent = `${uniqueCardCount()} / ${CARD_CATALOG.length}`;
+
+  const eras = ["SKZ-REPLAY 2026 Pt.2", "THIS & THAT", "SUIATSU", "SKZOO"];
+  document.getElementById("photobookSections").innerHTML = eras.map(era => {
+    const cards = CARD_CATALOG.filter(c => c.era === era);
+    const have = cards.filter(c => (state.cards[c.id]||0) > 0).length;
+    return `<div style="margin-bottom:14px;">
+      <div class="box-head"><strong>${era}</strong><span class="tag">${have} / ${cards.length}</span></div>
+      <div class="pc-grid">${cards.map(c => cardHTML(c, state.cards[c.id]||0, !(state.cards[c.id]>0))).join("")}</div>
+    </div>`;
+  }).join("");
 
   const voted = state.votedDay === TODAY;
   document.getElementById("btnVote").disabled = voted;
-  document.getElementById("voteTag").textContent = voted ? "Claimed Today ✓" : "+1 PC Today";
+  document.getElementById("voteTag").textContent = voted ? "Claimed Today ✓" : "+1 PC & +30 XP";
 
   const dupes = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 1);
   const sel = document.getElementById("tradeSelect");
@@ -1095,9 +1358,10 @@ function claimVote() {
   if (state.votedDay === TODAY) return;
   state.votedDay = TODAY;
   state.stars += 20;
+  state.xp += 30;
   const card = pullRandomCard();
   save(); renderAll();
-  showCardModal(card, "Daily Vote Verified! (+20 ⭐)");
+  showCardModal(card, "Daily Vote Verified! (+30 ⚡ XP, +20 ⭐)");
 }
 
 function makeTradeCode() {
@@ -1116,55 +1380,7 @@ function redeemTradeCode() {
   const parts = raw.split("-");
   if (parts.length !== 4 || parts[0] !== "SKZ" || parts[1] !== "TRADE") return toast("Invalid trade code.");
   const cid = parts[2];
-  const card = CARD_CATALOG.find(c => c.id === cid);
-  if (!card) return toast("Unknown card in trade code.");
-  if (state.usedTrades.includes(raw)) return toast("Code already claimed!");
-  state.usedTrades.push(raw);
-  state.cards[cid] = (state.cards[cid]||0) + 1;
-  document.getElementById("tradeIn").value = "";
-  save(); renderAll();
-  showCardModal(card, "Trade Received!");
-}
+  const card = CARD_CATALOG.find(c =>
+...
 
-/* --- SHOP --- */
-function renderShop() { document.getElementById("shopBiasName").textContent = state.bias; }
-function buyPack(type, cost) {
-  if (state.stars < cost) return toast(`Need ${cost} ⭐ Stars!`);
-  state.stars -= cost;
-  let card;
-  if (type === "std") card = pullRandomCard(Math.random() < 0.25 ? "HOLO" : "ANY");
-  else if (type === "bias") card = pullRandomCard("BIAS", state.bias);
-  else card = pullRandomCard("HOLO");
-  save(); renderAll();
-  showCardModal(card, "Shop Pack Opened!");
-}
-
-/* --- ME --- */
-function renderMe() {
-  const mem = MEMBERS.find(m => m.name === state.bias) || MEMBERS[0];
-  document.getElementById("meGreeting").textContent = state.nick || "STAY";
-  document.getElementById("meSkzoo").textContent = mem.skzoo;
-  document.getElementById("inpNick").value = state.nick;
-  document.getElementById("inpBias").value = state.bias;
-  document.getElementById("inpLB").value = state.lbUser;
-}
-function saveProfile() {
-  state.nick = document.getElementById("inpNick").value.trim() || "STAY";
-  state.bias = document.getElementById("inpBias").value;
-  state.lbUser = document.getElementById("inpLB").value.trim();
-  save(); renderAll();
-  toast("Profile saved!");
-}
-function resetSave() {
-  if (confirm("Reset all SKZ-CD progress and cards?")) {
-    localStorage.removeItem("skzcd_save_v1");
-    state = defaultState();
-    save(); renderAll();
-    toast("Reset complete.");
-  }
-}
-
-renderAll();
-</script>
-</body>
-</html>
+[Message clipped]  View entire message
