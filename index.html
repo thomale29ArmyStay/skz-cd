@@ -41,5 +41,764 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
     }
     .glass-nav {
-      background: rgba(16, 16, 20, 0.82
+      background: rgba(16, 16, 20, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 18px rgba(220, 38, 38, 0.16);
+    }
+    .glass-drawer {
+      background: rgba(12, 12, 16, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 36px rgba(220, 38, 38, 0.28);
+    }
+    .holo-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,0.22) 45%, rgba(239,68,68,0.24) 55%, transparent 75%);
+      transform: translateX(-100%);
+      animation: shine 3.4s infinite;
+      pointer-events: none;
+    }
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+    }
+    .btn-red:active { transform: scale(0.97); }
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .city-tile {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, #1b1b22, #121216);
+      border: 1px solid #2b2b36;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .city-tile.placed {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(145deg, #2b1215, #141418);
+    }
+    .city-tile:active { transform: scale(0.95); }
+    .pc-img {
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#0a0a0c]/90 backdrop-blur border-b border-red-950/60">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-black border border-red-500/60 flex items-center justify-center font-black text-xs tracking-tighter">
+          SKZ
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight tracking-wide">SKZ-CD</div>
+          <div class="text-[10px] text-red-400 font-semibold">LV.<span id="hdr-level">1</span> • <span id="hdr-xp">0</span> XP</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openGamesModal()" class="px-2.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[11px] font-semibold">
+          🎮 Games
+        </button>
+        <button onclick="switchTab('profile')" class="w-8 h-8 rounded-full overflow-hidden border border-red-500/60 bg-zinc-800 flex items-center justify-center text-xs font-bold">
+          <img id="hdr-avatar" class="w-full h-full object-cover hidden" alt="avatar" />
+          <span id="hdr-avatar-fallback">S</span>
+        </button>
+      </div>
+    </header>
 
+    <!-- Main Content -->
+    <main class="px-3.5 pt-3 pb-4 space-y-4">
+
+      <!-- 1. PROFILE TAB -->
+      <section id="tab-profile" class="tab-pane active space-y-4">
+        <div class="rounded-2xl overflow-hidden bg-[#141418] border border-zinc-800">
+          <!-- Banner -->
+          <div class="relative h-28 bg-gradient-to-r from-red-950 via-zinc-900 to-red-900">
+            <img id="profile-banner" class="w-full h-full object-cover hidden" alt="banner" />
+            <label class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-[10px] font-medium cursor-pointer">
+              Change Banner
+              <input type="file" accept="image/*" class="hidden" onchange="uploadImage(event, 'banner')" />
+            </label>
+          </div>
+          <!-- Avatar & Name -->
+          <div class="px-4 pb-4">
+            <div class="flex items-end justify-between -mt-10 mb-3">
+              <div class="relative w-20 h-20 rounded-full border-4 border-[#141418] bg-zinc-800 overflow-hidden flex items-center justify-center text-2xl font-black text-red-500">
+                <img id="profile-avatar" class="w-full h-full object-cover hidden" alt="profile pic" />
+                <span id="profile-avatar-fallback">STAY</span>
+                <label class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center text-[10px] font-bold cursor-pointer transition">
+                  Edit
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadImage(event, 'avatar')" />
+                </label>
+              </div>
+              <label class="px-3 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
+                📷 Upload PFP
+                <input type="file" accept="image/*" class="hidden" onchange="uploadImage(event, 'avatar')" />
+              </label>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 id="profile-name" class="text-lg font-bold">@stay_eight</h2>
+                <p class="text-xs text-zinc-400">OT8 Collector • This &amp; That Era</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold">
+                Level <span id="prof-level">1</span>
+              </span>
+            </div>
+            <!-- XP Bar -->
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                <span>XP Progress</span>
+                <span><span id="prof-xp-cur">0</span> / <span id="prof-xp-max">200</span> XP</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden">
+                <div id="prof-xp-bar" class="h-full bg-gradient-to-r from-red-700 to-red-400 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-3 rounded-xl bg-[#141418] border border-zinc-800 text-center">
+            <div id="stat-unique" class="text-lg font-black text-red-400">0</div>
+            <div class="text-[10px] text-zinc-400">Unique Cards</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#141418] border border-zinc-800 text-center">
+            <div id="stat-total" class="text-lg font-black text-white">0</div>
+            <div class="text-[10px] text-zinc-400">Total Cards</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#141418] border border-zinc-800 text-center">
+            <div id="stat-streams" class="text-lg font-black text-emerald-400">0</div>
+            <div class="text-[10px] text-zinc-400">Missions Done</div>
+          </div>
+        </div>
+
+        <!-- Games Banner -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-red-950/80 to-[#141418] border border-red-700/40 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold">Daily SKZ Mini-Games</div>
+            <div class="text-xs text-zinc-300 mt-0.5">Play to earn XP &amp; random photocards</div>
+          </div>
+          <button onclick="openGamesModal()" class="btn-red px-4 py-2 rounded-xl text-xs font-bold">Play</button>
+        </div>
+      </section>
+
+      <!-- 2. MISSIONS TAB (16 Songs, Levels 1–3) -->
+      <section id="tab-missions" class="tab-pane space-y-3">
+        <div class="p-3.5 rounded-2xl bg-[#141418] border border-zinc-800">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Streaming Missions</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-600/20 text-red-400 font-semibold">16 Tracks</span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-1">Complete Level 1, 2, and 3 on each track (including the <b>THIS &amp; THAT</b> album) to claim a photocard every level.</p>
+        </div>
+        <div id="missions-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 3. ALBUMS TAB -->
+      <section id="tab-albums" class="tab-pane space-y-3">
+        <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+          <h3 class="text-sm font-bold mb-3">STAY Progress</h3>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="p-2.5 rounded-xl bg-red-950/30 border border-red-900/40">
+              <div class="text-base font-black text-red-400">18,402</div>
+              <div class="text-[10px] text-zinc-400">Users</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
+              <div class="text-base font-black text-zinc-100">194,210</div>
+              <div class="text-[10px] text-zinc-400">Selected</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-900/40">
+              <div class="text-base font-black text-emerald-400">121,880</div>
+              <div class="text-[10px] text-zinc-400">Completed</div>
+            </div>
+          </div>
+          <h4 class="text-xs font-semibold text-zinc-400 mb-2">Popular albums today</h4>
+          <div id="popular-albums" class="space-y-2"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-black border border-red-500/40 flex items-center justify-center font-black text-[10px] text-center leading-tight">THIS<br/>&amp; THAT</div>
+            <div>
+              <div class="text-sm font-bold">THIS &amp; THAT</div>
+              <div class="text-xs text-zinc-400">Stray Kids • Active Album</div>
+            </div>
+          </div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-zinc-400">Progress</span>
+            <span id="album-progress-text" class="font-semibold text-red-400">0 / 16 tracks</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden">
+            <div id="album-progress-bar" class="h-full bg-gradient-to-r from-red-700 to-red-400" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CARDS TAB -->
+      <section id="tab-cards" class="tab-pane space-y-3">
+        <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+          <h2 class="text-base font-bold mb-3">My Photocard Collection</h2>
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="p-3 rounded-xl bg-red-950/25 border border-red-900/40">
+              <div id="cards-unique" class="text-xl font-black text-red-400">0</div>
+              <div class="text-[11px] text-zinc-400">Unique cards</div>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800">
+              <div id="cards-total" class="text-xl font-black">0</div>
+              <div class="text-[11px] text-zinc-400">Total collected</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterCards('all')" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-red-600 text-white whitespace-nowrap" data-filter="all">All Cards</button>
+          <button onclick="filterCards('spare')" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-300 whitespace-nowrap" data-filter="spare">Duplicates</button>
+          <button onclick="filterCards('holo')" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-300 whitespace-nowrap" data-filter="holo">Holo</button>
+          <button onclick="filterCards('fav')" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-300 whitespace-nowrap" data-filter="fav">Favorites</button>
+        </div>
+        <div id="cards-grid" class="grid grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 5. TRADES TAB -->
+      <section id="tab-trades" class="tab-pane space-y-3">
+        <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Duplicate Exchange</h2>
+            <p class="text-xs text-zinc-400">Trade 3 spare (non-holo) cards for a SKZ City MV set.</p>
+          </div>
+          <button onclick="openExchangeModal()" class="btn-red px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Exchange</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+          <h3 class="text-sm font-bold mb-2">Pending Trade Requests</h3>
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex items-center justify-between">
+            <div>
+              <div class="font-semibold">@bangchan_stay8</div>
+              <div class="text-zinc-400 mt-0.5">Offer: spare MV card • Want: Hyunjin THIS &amp; THAT</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Pending</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SKZ CITY TAB -->
+      <section id="tab-city" class="tab-pane space-y-3">
+        <!-- Segmented Sub-tabs -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setCityTab('my')" class="city-sub px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white" data-sub="my">My City</button>
+          <button onclick="setCityTab('shop')" class="city-sub px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-400" data-sub="shop">Shop</button>
+          <button onclick="setCityTab('explore')" class="city-sub px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-400" data-sub="explore">Explore</button>
+        </div>
+
+        <div id="city-my" class="space-y-3">
+          <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+            <div class="flex justify-between items-center mb-2">
+              <div class="text-sm font-bold">Daily City Rewards</div>
+              <button onclick="claimCityDaily()" class="btn-red px-3 py-1 rounded-lg text-[11px] font-bold">Collect XP + PC</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-zinc-900 border border-zinc-800">✨ XP: <span id="city-xp-daily" class="text-red-400 font-bold">0 / 700</span></div>
+              <div class="p-2 rounded-lg bg-zinc-900 border border-zinc-800">🃏 Cards: <span id="city-pc-daily" class="text-emerald-400 font-bold">0 / 20</span></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800">
+            <div class="text-sm font-bold mb-1">SKZ MV Set District</div>
+            <p class="text-[11px] text-zinc-400 mb-3">Tap any placed MV set to collect daily XP.</p>
+            <div id="city-grid" class="city-grid"></div>
+          </div>
+        </div>
+
+        <div id="city-shop" class="hidden space-y-2.5"></div>
+        <div id="city-explore" class="hidden p-4 rounded-2xl bg-[#141418] border border-zinc-800 text-center space-y-2">
+          <div class="text-2xl">🏙️</div>
+          <div class="text-sm font-bold">Explore STAY Cities</div>
+          <p class="text-xs text-zinc-400">Visit another city to earn +25 XP daily.</p>
+          <button onclick="visitCity()" class="btn-red px-4 py-2 rounded-xl text-xs font-bold">Visit Random City (+25 XP)</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Glass Navigation -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-20px)] max-w-[420px] z-40 glass-nav rounded-2xl px-1.5 py-2">
+      <div class="grid grid-cols-7 gap-0.5 text-center">
+        <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1 text-red-400" data-tab="profile">
+          <span class="text-base leading-none">👤</span><span class="text-[9px] mt-1 font-semibold">Profile</span>
+        </button>
+        <button onclick="switchTab('missions')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="missions">
+          <span class="text-base leading-none">🎵</span><span class="text-[9px] mt-1 font-semibold">Missions</span>
+        </button>
+        <button onclick="switchTab('albums')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="albums">
+          <span class="text-base leading-none">💿</span><span class="text-[9px] mt-1 font-semibold">Albums</span>
+        </button>
+        <button onclick="switchTab('cards')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="cards">
+          <span class="text-base leading-none">🃏</span><span class="text-[9px] mt-1 font-semibold">Cards</span>
+        </button>
+        <button onclick="switchTab('trades')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="trades">
+          <span class="text-base leading-none">⇄</span><span class="text-[9px] mt-1 font-semibold">Trades</span>
+        </button>
+        <button onclick="switchTab('city')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="city">
+          <span class="text-base leading-none">🏙️</span><span class="text-[9px] mt-1 font-semibold">SKZ City</span>
+        </button>
+        <button onclick="toggleMore()" class="flex flex-col items-center py-1 text-zinc-400">
+          <span class="text-base leading-none">⋯</span><span class="text-[9px] mt-1 font-semibold">More</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- More Drawer -->
+    <div id="more-drawer" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/65 p-3" onclick="if(event.target===this) toggleMore()">
+      <div class="w-full max-w-[420px] glass-drawer rounded-2xl p-4 mb-16">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-bold tracking-wider text-red-400 uppercase">More</span>
+          <button onclick="toggleMore()" class="text-zinc-400 text-sm">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+          <button onclick="toggleMore(); openGamesModal()" class="p-3 rounded-xl bg-red-600/20 border border-red-500/40 text-left">🎮 Mini-Games</button>
+          <button onclick="toggleMore(); switchTab('city'); setCityTab('shop')" class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-left">🛍️ MV Set Shop</button>
+          <button onclick="toggleMore(); openExchangeModal()" class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-left">♻️ Exchange 3 Dupes</button>
+          <button onclick="toggleMore(); switchTab('cards')" class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-left">❤️ Favorites</button>
+          <button onclick="toggleMore(); resetDemo()" class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-left col-span-2 text-zinc-400">↺ Reset Saved Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Games Modal -->
+    <div id="games-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+      <div class="w-full max-w-[390px] rounded-2xl bg-[#141418] border border-red-500/40 p-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="text-base font-bold">SKZ Song Guesser</h3>
+          <button onclick="closeGamesModal()" class="text-zinc-400">✕</button>
+        </div>
+        <div id="game-clue" class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-center font-medium"></div>
+        <div id="game-options" class="space-y-2"></div>
+        <div id="game-feedback" class="text-xs text-center font-semibold"></div>
+      </div>
+    </div>
+
+    <!-- Exchange 3 Duplicates Modal -->
+    <div id="exchange-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+      <div class="w-full max-w-[390px] rounded-2xl bg-[#141418] border border-red-500/40 p-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-base font-bold">Exchange 3 Duplicates</h3>
+            <p class="text-[11px] text-zinc-400">Unlock a random Stray Kids MV Set</p>
+          </div>
+          <button onclick="closeExchangeModal()" class="text-zinc-400">✕</button>
+        </div>
+        <div id="exchange-list" class="max-h-60 overflow-y-auto space-y-2"></div>
+        <button id="exchange-confirm" onclick="confirmExchange()" class="w-full btn-red py-2.5 rounded-xl text-xs font-bold opacity-50" disabled>Pick 3 spare cards</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-red-600 text-white text-xs font-bold shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const MEMBERS = ["Bang Chan", "Lee Know", "Changbin", "Hyunjin", "HAN", "Felix", "Seungmin", "I.N"];
+    const TRACKS = [
+      { id: 1, title: "This & That", album: "THIS & THAT" },
+      { id: 2, title: "Break the Mold", album: "THIS & THAT" },
+      { id: 3, title: "Redline", album: "THIS & THAT" },
+      { id: 4, title: "Overdrive", album: "THIS & THAT" },
+      { id: 5, title: "Midnight Drive", album: "THIS & THAT" },
+      { id: 6, title: "No Limits", album: "THIS & THAT" },
+      { id: 7, title: "Chk Chk Boom", album: "ATE" },
+      { id: 8, title: "JJAM", album: "ATE" },
+      { id: 9, title: "Mountains", album: "ATE" },
+      { id: 10, title: "Runners", album: "ATE" },
+      { id: 11, title: "LALALALA", album: "ROCK-STAR" },
+      { id: 12, title: "MEGAVERSE", album: "ROCK-STAR" },
+      { id: 13, title: "S-Class", album: "5-STAR" },
+      { id: 14, title: "MANIAC", album: "ODDINARY" },
+      { id: 15, title: "God's Menu", album: "GO LIVE" },
+      { id: 16, title: "Thunderous", album: "NOEASY" }
+    ];
+    const MV_SETS = [
+      { id: "set_menu", name: "God's Menu Kitchen", icon: "🍳", xp: 20, owned: true, placed: true },
+      { id: "set_maniac", name: "MANIAC Subway", icon: "🚇", xp: 25, owned: false, placed: false },
+      { id: "set_sclass", name: "S-Class Vault", icon: "💎", xp: 30, owned: false, placed: false },
+      { id: "set_chk", name: "Chk Chk Boom Studio", icon: "🎬", xp: 30, owned: false, placed: false },
+      { id: "set_lala", name: "LALALALA Stage", icon: "🔥", xp: 35, owned: false, placed: false },
+      { id: "set_tt", name: "THIS & THAT Diner", icon: "🚗", xp: 40, owned: false, placed: false }
+    ];
+
+    const STORE_KEY = "skz_cd_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORE_KEY)) || {
+      xp: 0,
+      level: 1,
+      cityDailyXp: 0,
+      cityDailyPc: 0,
+      avatar: null,
+      banner: null,
+      missions: {},
+      cards: [
+        { id: "c1", member: "Bang Chan", era: "THIS & THAT", count: 2, holo: false, fav: true },
+        { id: "c2", member: "Felix", era: "THIS & THAT", count: 1, holo: true, fav: true },
+        { id: "c3", member: "Hyunjin", era: "ATE", count: 2, holo: false, fav: false },
+        { id: "c4", member: "Lee Know", era: "5-STAR", count: 2, holo: false, fav: false }
+      ],
+      sets: MV_SETS
+    };
+    let currentCardFilter = "all";
+    let selectedExchange = [];
+
+    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2300);
+    }
+    function addXp(amount) {
+      state.xp += amount;
+      const needed = state.level * 200;
+      if (state.xp >= needed) {
+        state.xp -= needed;
+        state.level += 1;
+        toast(`🎉 LEVEL UP! You reached Level ${state.level}!`);
+      }
+      save();
+      renderHeader();
+      renderProfile();
+    }
+    function giveRandomCard(era = "THIS & THAT") {
+      const member = MEMBERS[Math.floor(Math.random() * MEMBERS.length)];
+      const holo = Math.random() < 0.18;
+      const existing = state.cards.find(c => c.member === member && c.era === era && c.holo === holo);
+      if (existing) existing.count += 1;
+      else state.cards.unshift({ id: "c_" + Date.now() + Math.random(), member, era, count: 1, holo, fav: false });
+      save();
+      renderCards();
+      renderProfile();
+      return `${holo ? "✨ Holo " : ""}${member} (${era})`;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("text-red-400", b.dataset.tab === tab);
+        b.classList.toggle("text-zinc-400", b.dataset.tab !== tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleMore() {
+      const d = document.getElementById("more-drawer");
+      d.classList.toggle("hidden");
+      d.classList.toggle("flex");
+    }
+    function uploadImage(e, type) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        state[type] = r.result;
+        save();
+        renderProfile();
+        renderHeader();
+        toast(type === "avatar" ? "Profile picture updated!" : "Banner updated!");
+      };
+      r.readAsDataURL(file);
+    }
+
+    function renderHeader() {
+      document.getElementById("hdr-level").textContent = state.level;
+      document.getElementById("hdr-xp").textContent = state.xp;
+      const av = document.getElementById("hdr-avatar");
+      const fb = document.getElementById("hdr-avatar-fallback");
+      if (state.avatar) { av.src = state.avatar; av.classList.remove("hidden"); fb.classList.add("hidden"); }
+      else { av.classList.add("hidden"); fb.classList.remove("hidden"); }
+    }
+
+    function renderProfile() {
+      const max = state.level * 200;
+      document.getElementById("prof-level").textContent = state.level;
+      document.getElementById("prof-xp-cur").textContent = state.xp;
+      document.getElementById("prof-xp-max").textContent = max;
+      document.getElementById("prof-xp-bar").style.width = Math.min(100, (state.xp / max) * 100) + "%";
+      document.getElementById("stat-unique").textContent = state.cards.length;
+      document.getElementById("stat-total").textContent = state.cards.reduce((s, c) => s + c.count, 0);
+      const done = Object.values(state.missions).reduce((s, v) => s + v, 0);
+      document.getElementById("stat-streams").textContent = done;
+
+      const av = document.getElementById("profile-avatar");
+      const fb = document.getElementById("profile-avatar-fallback");
+      if (state.avatar) { av.src = state.avatar; av.classList.remove("hidden"); fb.classList.add("hidden"); }
+      else { av.classList.add("hidden"); fb.classList.remove("hidden"); }
+
+      const bn = document.getElementById("profile-banner");
+      if (state.banner) { bn.src = state.banner; bn.classList.remove("hidden"); }
+      else bn.classList.add("hidden");
+    }
+
+    function renderMissions() {
+      const wrap = document.getElementById("missions-list");
+      wrap.innerHTML = TRACKS.map(t => {
+        const lvl = state.missions[t.id] || 0;
+        return `
+          <div class="p-3 rounded-2xl bg-[#141418] border border-zinc-800 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">${t.title}</div>
+              <div class="text-[11px] text-zinc-400">${t.album} • Level ${lvl}/3</div>
+              <div class="flex gap-1 mt-1.5">
+                ${[1,2,3].map(n => `<span class="w-6 h-1.5 rounded-full ${lvl >= n ? "bg-red-500" : "bg-zinc-800"}"></span>`).join("")}
+              </div>
+            </div>
+            <button onclick="completeMission(${t.id})" ${lvl >= 3 ? "disabled" : ""} class="${lvl >= 3 ? "bg-emerald-600/20 text-emerald-400 border border-emerald-500/40" : "btn-red text-white"} px-3 py-2 rounded-xl text-[11px] font-bold whitespace-nowrap">
+              ${lvl >= 3 ? "✓ Done" : `Claim L${lvl + 1}`}
+            </button>
+          </div>`;
+      }).join("");
+      const completedTracks = TRACKS.filter(t => (state.missions[t.id] || 0) >= 3).length;
+      document.getElementById("album-progress-text").textContent = `${completedTracks} / 16 tracks`;
+      document.getElementById("album-progress-bar").style.width = `${(completedTracks / 16) * 100}%`;
+    }
+    function completeMission(id) {
+      const cur = state.missions[id] || 0;
+      if (cur >= 3) return;
+      state.missions[id] = cur + 1;
+      const track = TRACKS.find(t => t.id === id);
+      const pc = giveRandomCard(track.album);
+      addXp(30);
+      renderMissions();
+      toast(`Level ${cur + 1} complete! Got ${pc}`);
+    }
+
+    function renderPopularAlbums() {
+      const list = [
+        { name: "THIS & THAT", stat: "96,420 selected • 68,110 completed" },
+        { name: "ATE", stat: "14,205 selected • 9,840 completed" },
+        { name: "ROCK-STAR", stat: "8,312 selected • 5,421 completed" },
+        { name: "5-STAR", stat: "6,904 selected • 4,782 completed" }
+      ];
+      document.getElementById("popular-albums").innerHTML = list.map((a, i) => `
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-zinc-900 border border-zinc-800">
+          <span class="w-5 text-center text-xs font-black text-red-400">${i+1}</span>
+          <div>
+            <div class="text-xs font-bold">${a.name}</div>
+            <div class="text-[10px] text-zinc-400">${a.stat}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    function filterCards(f) {
+      currentCardFilter = f;
+      document.querySelectorAll(".card-filter").forEach(b => {
+        b.className = `card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${b.dataset.filter === f ? "bg-red-600 text-white" : "bg-zinc-800 text-zinc-300"}`;
+      });
+      renderCards();
+    }
+    function toggleFav(id) {
+      const c = state.cards.find(x => x.id === id);
+      if (c) { c.fav = !c.fav; save(); renderCards(); }
+    }
+    function renderCards() {
+      document.getElementById("cards-unique").textContent = state.cards.length;
+      document.getElementById("cards-total").textContent = state.cards.reduce((s, c) => s + c.count, 0);
+      let items = state.cards;
+      if (currentCardFilter === "spare") items = items.filter(c => c.count > 1);
+      if (currentCardFilter === "holo") items = items.filter(c => c.holo);
+      if (currentCardFilter === "fav") items = items.filter(c => c.fav);
+
+      document.getElementById("cards-grid").innerHTML = items.map(c => `
+        <div class="rounded-xl bg-[#141418] border ${c.holo ? "border-red-400/70" : "border-zinc-800"} p-2">
+          <div class="pc-img ${c.holo ? "holo-card" : ""} bg-gradient-to-br from-red-950 via-zinc-900 to-black border border-red-900/50">
+            <div class="flex justify-between items-start">
+              <span class="px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold">×${c.count}</span>
+              <button onclick="toggleFav('${c.id}')" class="text-sm">${c.fav ? "❤️" : "🤍"}</button>
+            </div>
+            <div>
+              ${c.holo ? `<span class="inline-block mb-1 px-1.5 py-0.5 rounded bg-red-600 text-[9px] font-bold">✨ HOLO</span>` : ""}
+              <div class="text-sm font-black leading-tight">${c.member}</div>
+              <div class="text-[10px] text-zinc-300">${c.era}</div>
+            </div>
+          </div>
+        </div>`).join("") || `<div class="col-span-2 text-center text-xs text-zinc-500 py-8">No cards match this filter.</div>`;
+    }
+
+    function setCityTab(sub) {
+      document.querySelectorAll(".city-sub").forEach(b => {
+        b.className = `city-sub px-3 py-1.5 rounded-xl text-xs font-bold ${b.dataset.sub === sub ? "bg-red-600 text-white" : "bg-zinc-900 text-zinc-400"}`;
+      });
+      ["my", "shop", "explore"].forEach(k => document.getElementById("city-" + k).classList.toggle("hidden", k !== sub));
+    }
+    function renderCity() {
+      document.getElementById("city-xp-daily").textContent = `${state.cityDailyXp} / 700`;
+      document.getElementById("city-pc-daily").textContent = `${state.cityDailyPc} / 20`;
+      document.getElementById("city-grid").innerHTML = state.sets.map(s => `
+        <div onclick="tapSet('${s.id}')" class="city-tile ${s.owned ? "placed" : "opacity-50"}">
+          <div class="text-2xl mb-1">${s.owned ? s.icon : "🔒"}</div>
+          <div class="text-[10px] font-bold leading-tight">${s.name}</div>
+          <div class="text-[9px] text-red-400 mt-0.5">${s.owned ? `+${s.xp} XP` : "Locked"}</div>
+        </div>`).join("");
+      document.getElementById("city-shop").innerHTML = state.sets.map(s => `
+        <div class="p-3 rounded-2xl bg-[#141418] border border-zinc-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-red-950/40 border border-red-900/50 flex items-center justify-center text-xl">${s.icon}</div>
+            <div>
+              <div class="text-sm font-bold">${s.name}</div>
+              <div class="text-[11px] text-zinc-400">Gives ${s.xp} XP daily • 3 duplicates</div>
+            </div>
+          </div>
+          ${s.owned ? `<span class="text-xs font-bold text-emerald-400">Owned</span>` : `<button onclick="openExchangeModal()" class="btn-red px-3 py-1.5 rounded-lg text-[11px] font-bold">Trade</button>`}
+        </div>`).join("");
+    }
+    function tapSet(id) {
+      const s = state.sets.find(x => x.id === id);
+      if (!s.owned) return toast("Unlock this set with 3 duplicates!");
+      if (state.cityDailyXp >= 700) return toast("Daily city XP limit reached!");
+      state.cityDailyXp = Math.min(700, state.cityDailyXp + s.xp);
+      addXp(s.xp);
+      renderCity();
+      toast(`${s.icon} ${s.name}: +${s.xp} XP!`);
+    }
+    function claimCityDaily() {
+      if (state.cityDailyPc >= 20) return toast("Daily card limit reached!");
+      state.cityDailyPc += 1;
+      state.cityDailyXp = Math.min(700, state.cityDailyXp + 25);
+      const pc = giveRandomCard();
+      addXp(25);
+      renderCity();
+      toast(`City Reward: +25 XP & ${pc}`);
+    }
+    function visitCity() {
+      addXp(25);
+      toast("Visited a STAY's city! +25 XP");
+    }
+
+    function openExchangeModal() {
+      selectedExchange = [];
+      const spares = state.cards.filter(c => c.count > 1 && !c.holo);
+      const list = document.getElementById("exchange-list");
+      list.innerHTML = spares.map(c => `
+        <button onclick="toggleExchange('${c.id}')" id="ex_${c.id}" class="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between items-center text-xs">
+          <span><b>${c.member}</b> • ${c.era}</span>
+          <span class="text-zinc-400">${c.count - 1} spare</span>
+        </button>`).join("") || `<p class="text-xs text-zinc-400 text-center py-4">Need at least 3 spare (non-holo) cards.</p>`;
+      updateExchangeBtn();
+      const m = document.getElementById("exchange-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeExchangeModal() {
+      const m = document.getElementById("exchange-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function toggleExchange(id) {
+      const idx = selectedExchange.indexOf(id);
+      if (idx >= 0) selectedExchange.splice(idx, 1);
+      else if (selectedExchange.length < 3) selectedExchange.push(id);
+      document.querySelectorAll("[id^='ex_']").forEach(el => {
+        el.classList.toggle("border-red-500", selectedExchange.includes(el.id.replace("ex_", "")));
+      });
+      updateExchangeBtn();
+    }
+    function updateExchangeBtn() {
+      const btn = document.getElementById("exchange-confirm");
+      const ok = selectedExchange.length === 3;
+      btn.disabled = !ok;
+      btn.classList.toggle("opacity-50", !ok);
+      btn.textContent = ok ? "Confirm Exchange (Unlock MV Set)" : `Pick ${3 - selectedExchange.length} more`;
+    }
+    function confirmExchange() {
+      selectedExchange.forEach(id => {
+        const c = state.cards.find(x => x.id === id);
+        if (c && c.count > 1) c.count -= 1;
+      });
+      const locked = state.sets.find(s => !s.owned);
+      if (locked) {
+        locked.owned = true; locked.placed = true;
+        toast(`Unlocked ${locked.name}!`);
+      } else {
+        addXp(100);
+        toast("All sets owned! Bonus +100 XP!");
+      }
+      save(); renderCards(); renderCity(); closeExchangeModal();
+    }
+
+    const QUIZ = [
+      { clue: "“Cookin’ like a chef, I’m a 5-star Michelin”", ans: "God's Menu", opts: ["God's Menu", "MANIAC", "Thunderous"] },
+      { clue: "“S-Class, yeah we’re the best in the city”", ans: "S-Class", opts: ["MEGAVERSE", "S-Class", "JJAM"] },
+      { clue: "“Feel the rhythm, just feel the rhythm, rock & roll”", ans: "LALALALA", opts: ["LALALALA", "Chk Chk Boom", "This & That"] }
+    ];
+    function openGamesModal() {
+      const q = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+      document.getElementById("game-clue").textContent = q.clue;
+      document.getElementById("game-feedback").textContent = "";
+      document.getElementById("game-options").innerHTML = q.opts.map(o => `
+        <button onclick="answerGame('${o}', '${q.ans}')" class="w-full p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-red-500 text-xs font-bold">${o}</button>
+      `).join("");
+      const m = document.getElementById("games-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeGamesModal() {
+      const m = document.getElementById("games-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function answerGame(pick, ans) {
+      const fb = document.getElementById("game-feedback");
+      if (pick === ans) {
+        const pc = giveRandomCard();
+        addXp(40);
+        fb.className = "text-xs text-center font-bold text-emerald-400";
+        fb.textContent = `Correct! +40 XP & ${pc}`;
+      } else {
+        fb.className = "text-xs text-center font-bold text-red-400";
+        fb.textContent = `Not quite — it was ${ans}.`;
+      }
+    }
+    function resetDemo() {
+      localStorage.removeItem(STORE_KEY);
+      location.reload();
+    }
+
+    renderHeader();
+    renderProfile();
+    renderMissions();
+    renderPopularAlbums();
+    renderCards();
+    renderCity();
+  </script>
+</body>
+</html>
