@@ -3,28 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0b12" />
+  <meta name="theme-color" content="#080a11" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SKZ-CD · Stay Streaming & Cards</title>
   <style>
     :root {
-      --bg: #0b0b12;
-      --card: rgba(21,21,33,0.92);
-      --card2: rgba(30,30,48,0.95);
-      --border: rgba(255,255,255,0.1);
+      --bg: #080a11;
+      --panel: #101422;
+      --card: #131828;
+      --card2: #1a2136;
+      --border: rgba(255,255,255,0.09);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --red: #e11d48;
-      --red-glow: rgba(225,29,72,0.35);
-      --gold: #f59e0b;
-      --green: #10b981;
       --purple: #8b5cf6;
+      --purple2: #7c3aed;
+      --orange: #f97316;
+      --orange-border: rgba(249,115,22,0.58);
+      --green: #10b981;
+      --green-bg: rgba(16,185,129,0.12);
+      --gold: #f59e0b;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background: #050509;
+      background: #040509;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
@@ -39,435 +42,375 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 78px;
+      padding-bottom: 92px;
     }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11,11,18,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
+      z-index: 25;
+      background: linear-gradient(90deg, #5b21b6, #7c3aed, #6d28d9);
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.4);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 900;
-      font-size: 16px;
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 16px; color: #fff; }
+    .logo-hex {
+      width: 28px; height: 30px; background: #fff; color: #6d28d9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--red), #9f1239);
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      box-shadow: 0 0 12px var(--red-glow);
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
+    .hdr-pill {
+      background: rgba(15,15,30,0.48); border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff;
     }
-    .avatar-sm {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--red);
+    .hdr-avatar {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff;
+      background: #1e1b4b; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; overflow: hidden; cursor: pointer;
     }
-    .top-stats {
-      display: flex;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .pill {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-    main { padding: 14px; flex: 1; }
-    .tab-page { display: none; animation: fadeIn 0.18s ease; }
+    .hdr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    main { padding: 12px; flex: 1; }
+    .tab-page { display: none; animation: fadeIn 0.16s ease; }
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    h2 { margin: 0 0 4px; font-size: 21px; }
-    h3 { margin: 0 0 8px; font-size: 16px; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
-
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .box-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(225,29,72,0.18);
-      color: #fda4af;
-      border: 1px solid rgba(225,29,72,0.35);
-      white-space: nowrap;
-    }
-    .tag.gold { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
-    .tag.green { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
-    .tag.purple { background: rgba(139,92,246,0.18); color: #c4b5fd; border-color: rgba(139,92,246,0.35); }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, var(--red), #be123c);
-      transition: transform 0.1s, opacity 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
-    .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
-    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-    .btn.sm { padding: 8px 11px; font-size: 12px; width: auto; }
-
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 13px; margin-bottom: 10px; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .row { display: flex; gap: 8px; align-items: center; }
     .row > * { flex: 1; }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .stat-num { font-size: 18px; font-weight: 900; color: #fff; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
+    h2 { margin: 0 0 4px; font-size: 20px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; line-height: 1.4; }
 
-    .progress-wrap {
-      background: #0a0a10;
-      border-radius: 999px;
-      height: 9px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin: 6px 0;
+    .pill-tag {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(139,92,246,0.2); color: #ddd6fe; border: 1px solid rgba(139,92,246,0.45); white-space: nowrap;
     }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--red), var(--gold));
-      width: 0%;
-      transition: width 0.3s ease;
+    .pill-tag.green { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+    .pill-tag.gold { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.45); }
+
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 10px 14px;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, var(--purple), var(--purple2)); transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.outline { background: transparent; border: 1px solid rgba(139,92,246,0.45); color: #e2e8f0; }
+    .btn.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
+    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
+    .btn.sm { padding: 7px 11px; font-size: 12px; width: auto; }
+
+    .p-wrap { height: 6px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .p-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .p-fill.purple { background: linear-gradient(90deg, #8b5cf6, #c084fc); }
+    .p-fill.orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .p-fill.green { background: linear-gradient(90deg, #10b981, #34d399); }
+
+    /* Missions */
+    .mission-card {
+      background: #121626; border: 1.5px solid var(--orange-border);
+      border-radius: 15px; padding: 13px; margin-bottom: 10px; transition: all 0.2s ease;
+    }
+    .mission-card.done { background: var(--green-bg); border-color: rgba(16,185,129,0.65); }
+    .m-top { display: flex; align-items: flex-start; gap: 11px; }
+    .m-ico {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(249,115,22,0.16); border: 1px solid rgba(249,115,22,0.35);
+      color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .mission-card.done .m-ico { background: var(--green); border-color: var(--green); color: #052e16; font-weight: 900; }
+    .m-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .m-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(139,92,246,0.28); color: #ddd6fe; }
+    .m-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .m-stats { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-top: 10px; color: #fb923c; }
+    .mission-card.done .m-stats { color: #34d399; }
+    .m-stats .cnt { color: #cbd5e1; font-weight: 600; }
+
+    .fab-sync {
+      position: fixed; right: 16px; bottom: 86px; width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #9333ea, #7c3aed); color: #fff; font-size: 20px;
+      box-shadow: 0 6px 20px rgba(124,58,237,0.55); cursor: pointer; z-index: 28;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    .levels { display: flex; gap: 6px; margin: 10px 0 12px; }
-    .lvl-chip {
-      flex: 1;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 4px;
-      border-radius: 10px;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+    /* Albums */
+    .album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .album-slot { background: #14192b; border: 1px solid var(--border); border-radius: 14px; padding: 8px; text-align: center; position: relative; cursor: pointer; }
+    .album-slot.empty { border-style: dashed; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 142px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .album-cover {
+      width: 100%; aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 11px; padding: 6px;
+      color: #fff; margin-bottom: 6px; text-shadow: 0 2px 6px rgba(0,0,0,0.6);
     }
-    .lvl-chip.done { background: rgba(16,185,129,0.18); border-color: var(--green); color: #6ee7b7; }
-    .lvl-chip.current { border-color: var(--red); color: #fff; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(13,13,22,0.92);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 8px;
-      font-family: inherit;
+    .album-x {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(8,10,17,0.85); color: #fff; font-size: 12px; cursor: pointer; z-index: 3;
     }
-    textarea { resize: vertical; min-height: 66px; }
-    input[type="file"] { padding: 8px; font-size: 12px; margin-bottom: 0; }
+    .album-name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .album-pct { font-size: 11px; font-weight: 800; margin-top: 2px; color: #cbd5e1; }
+    .album-pct.done { color: #34d399; }
 
-    /* Profile Wall Card */
-    .profile-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    /* Profile */
+    .prof-wall { height: 140px; border-radius: 14px; background: linear-gradient(135deg, #4c1d95, #be123c, #1e293b); background-size: cover; background-position: center; position: relative; overflow: hidden; }
+    .prof-head-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px; margin-top: -36px; margin-bottom: 10px; position: relative; z-index: 2; }
+    .prof-avatar-sq {
+      width: 78px; height: 78px; border-radius: 16px; border: 3px solid var(--bg); background: var(--card2);
+      display: flex; align-items: center; justify-content: center; font-size: 34px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+    }
+    .prof-avatar-sq img { width: 100%; height: 100%; object-fit: cover; }
+    .prof-actions { display: flex; gap: 6px; margin-bottom: 4px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--card2); border: 1px solid var(--border); color: #fff; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .hex-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 12px 0; }
+    .hex-badge {
+      aspect-ratio: 0.92; background: linear-gradient(145deg, #4c1d95, #2e1065);
+      clip-path: polygon(50% 0%, 98% 25%, 98% 75%, 50% 100%, 2% 75%, 2% 25%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 15px; padding: 4px;
+    }
+    .hex-num { font-size: 10px; font-weight: 900; color: #fff; margin-top: 1px; }
+
+    /* Ma City / SKZ MV Isometric Canvas */
+    .city-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .city-subbtn {
+      padding: 8px 6px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .city-subbtn.active { background: var(--purple2); color: #fff; border-color: var(--purple); }
+    .iso-wrap {
+      position: relative;
       border-radius: 18px;
       overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at 50% 35%, #2a1f47 0%, #121626 70%, #090b12 100%);
+      height: 360px;
+      touch-action: none;
       margin-bottom: 12px;
     }
-    .wall-banner {
-      height: 130px;
-      background: linear-gradient(135deg, #4c0519, #1e1b4b, #0f172a);
-      background-size: cover;
-      background-position: center;
-      position: relative;
+    #cityCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    .iso-hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
     }
-    .wall-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11,11,18,0.85), transparent 60%);
+    .iso-hud-top .pill {
+      pointer-events: auto; background: rgba(10,13,24,0.82); border: 1px solid rgba(255,255,255,0.14);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff;
     }
-    .profile-body {
-      padding: 0 14px 14px;
-      position: relative;
+    .iso-controls {
+      position: absolute; right: 10px; top: 46px; display: flex; flex-direction: column; gap: 6px;
     }
-    .avatar-lg {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--card2);
-      border: 3px solid var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      overflow: hidden;
-      margin-top: -36px;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 2;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    .iso-ctrl-btn {
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,18,32,0.88); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer;
     }
-    .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .iso-hud-bottom {
+      position: absolute; bottom: 8px; left: 10px; right: 10px;
+      text-align: center; font-size: 11px; color: #cbd5e1;
+      background: rgba(10,13,24,0.72); padding: 4px 8px; border-radius: 999px; pointer-events: none;
+    }
 
-    /* Photocard Grid */
-    .pc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
+    /* Photocards */
+    .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .pc {
-      aspect-ratio: 2 / 3;
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.18);
-      cursor: pointer;
-      transition: transform 0.15s;
-      user-select: none;
+      aspect-ratio: 2 / 3; border-radius: 12px; padding: 8px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2); cursor: pointer; user-select: none;
     }
-    .pc:active { transform: scale(0.96); }
-    .pc.locked {
-      background: #12121b !important;
-      border: 1px dashed rgba(255,255,255,0.14);
-      opacity: 0.45;
-      filter: grayscale(1);
-    }
+    .pc.locked { background: #121521 !important; border: 1px dashed rgba(139,92,246,0.45); opacity: 0.72; }
     .pc.holo::after {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.32) 50%, transparent 65%);
-      animation: holoShine 3.2s infinite linear;
-      pointer-events: none;
+      content: ""; position: absolute; inset: -40%;
+      background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.34) 50%, transparent 65%);
+      animation: holoShine 3.2s infinite linear; pointer-events: none;
     }
-    @keyframes holoShine {
-      0% { transform: translateX(-60%) translateY(-20%); }
-      100% { transform: translateX(60%) translateY(20%); }
-    }
+    @keyframes holoShine { 0%{transform:translateX(-60%) translateY(-20%);} 100%{transform:translateX(60%) translateY(20%);} }
     .pc-top { display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; z-index: 1; }
-    .pc-emoji { font-size: 30px; text-align: center; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+    .pc-emoji { font-size: 28px; text-align: center; z-index: 1; }
     .pc-bottom { z-index: 1; }
     .pc-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
     .pc-era { font-size: 9px; opacity: 0.88; }
-    .pc-qty {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(0,0,0,0.75);
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      z-index: 2;
-    }
+    .pc-qty { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.75); padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; z-index: 2; }
+    .pc-trade-hint { font-size: 9px; color: #c4b5fd; font-weight: 800; text-align: center; }
 
-    /* Bottom Nav */
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-tile { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: 900; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0a0d17; color: var(--text); font-size: 13.5px; margin-bottom: 8px; font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    input[type="file"] { padding: 8px; font-size: 12px; margin-bottom: 0; }
+
+    /* Bottom Glass Nav */
     nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(15,15,24,0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      padding: 6px 4px 10px;
-      z-index: 30;
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 16px); max-width: 464px;
+      background: rgba(14,17,30,0.88); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 26px;
+      display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 4px; z-index: 30;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
     }
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 2px;
-      cursor: pointer;
-      border-radius: 10px;
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 9.5px; font-weight: 700; padding: 4px 1px; cursor: pointer;
     }
-    .nav-btn span.ico { font-size: 17px; }
-    .nav-btn.active { color: #fff; background: rgba(225,29,72,0.18); }
+    .nav-btn .ico { font-size: 16px; height: 20px; display: flex; align-items: center; justify-content: center; }
+    .nav-btn.active { color: #c084fc; }
+    .nav-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1.5px solid #c084fc; }
 
     /* Mini-Games */
     .wordle-grid { display: grid; gap: 6px; margin: 10px 0; }
     .wordle-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .w-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      background: #0d0d16;
-    }
+    .w-cell { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; background: #0a0d17; }
     .w-cell.correct { background: var(--green); border-color: var(--green); }
     .w-cell.present { background: var(--gold); color: #111; border-color: var(--gold); }
     .w-cell.absent { background: #272738; color: #94a3b8; }
-
     .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
-    .mem-card {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      cursor: pointer;
-    }
-    .mem-card.open { background: rgba(225,29,72,0.22); border-color: var(--red); }
+    .mem-card { aspect-ratio: 1; border-radius: 12px; background: var(--card2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; }
+    .mem-card.open { background: rgba(139,92,246,0.28); border-color: var(--purple); }
     .mem-card.matched { background: rgba(16,185,129,0.2); border-color: var(--green); }
 
-    /* Modal & Toast */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 18px;
     }
     .modal-bg.show { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 340px;
-      background: #151521;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      text-align: center;
+      width: 100%; max-width: 390px; max-height: 85vh; overflow-y: auto;
+      background: #131828; border: 1px solid var(--border); border-radius: 20px; padding: 18px; text-align: left;
     }
     .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      border: 1px solid var(--gold);
-      color: #fff;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 60;
-      display: none;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; border: 1px solid var(--purple); color: #fff;
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      z-index: 60; display: none; box-shadow: 0 8px 25px rgba(0,0,0,0.55); white-space: nowrap;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-<div class="app" id="appRoot">
+<div class="app">
   <header>
     <div class="brand">
-      <img id="hdrAvatar" class="avatar-sm" style="display:none;" alt="Avatar" />
-      <span class="brand-badge">SKZ-CD</span>
-      <span id="hdrLvl" style="font-size:12px;color:#fcd34d;">Lv.1</span>
+      <div class="logo-hex">SKZ</div>
+      <span>SKZ-CD</span>
     </div>
-    <div class="top-stats">
-      <div class="pill">⚡ <span id="hdrXP">0</span></div>
-      <div class="pill">⭐ <span id="hdrStars">0</span></div>
-      <div class="pill">🃏 <span id="hdrCards">0</span></div>
+    <div class="hdr-right">
+      <div class="hdr-pill">⭐ <span id="hdrStars">0</span></div>
+      <div class="hdr-pill">🃏 <span id="hdrCards">0</span></div>
+      <div class="hdr-avatar" id="hdrAvatarBox" onclick="goTab('profile', document.querySelectorAll('.nav-btn')[0])">🐺</div>
     </div>
   </header>
 
   <main>
-    <!-- 1. STREAM -->
-    <section id="tab-stream" class="tab-page active">
-      <h2>Daily Streaming</h2>
-      <p class="sub">18 Stray Kids tracks across 3 levels! Clear each level for Photocards & XP.</p>
-
-      <div class="box">
-        <div class="box-head">
-          <strong>🔥 STAY Comeback Goal</strong>
-          <span class="tag gold">THIS & THAT · SUIATSU · REPLAY</span>
+    <!-- 1. PROFILE -->
+    <section id="tab-profile" class="tab-page">
+      <div class="panel">
+        <div class="prof-wall" id="profWall"></div>
+        <div class="prof-head-row">
+          <div class="prof-avatar-sq" id="profAvatarSq">🐺</div>
+          <div class="prof-actions">
+            <button class="icon-btn" onclick="openMoreSub('photobook')" title="Photobook">📖</button>
+            <button class="icon-btn" onclick="copyProfileSummary()" title="Share">🔗</button>
+            <button class="icon-btn" onclick="openEditProfile()" title="Edit Profile">✏️</button>
+          </div>
         </div>
-        <div class="progress-wrap"><div class="progress-bar" id="commBar"></div></div>
-        <div class="row" style="font-size:12px;color:var(--muted);">
-          <span id="commText">42,180 / 50,000 tracked plays</span>
-          <span style="text-align:right;" id="syncStatus">Not synced today</span>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-size:21px;" id="profHandle">@stay_skz</strong>
+          <span class="pill-tag" id="profLvlPill">💜 Lvl 1</span>
+        </div>
+
+        <div class="row-between" style="font-size:12px;color:var(--muted);">
+          <span id="profXpText">0 / 100 XP to level 2</span>
+          <span id="profTotalXp">Total: 0 XP</span>
+        </div>
+        <div class="p-wrap" style="margin-bottom:10px;"><div class="p-fill purple" id="profXpBar"></div></div>
+
+        <div class="hex-row" id="profHexBadges"></div>
+
+        <div class="row-between" style="font-size:12px;color:#cbd5e1;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+          <span>📅 Joined <span id="profJoined">Dec 2026</span></span>
+          <span id="profBdayText">🎂 Birthday not set</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          ⚡ ListenBrainz: <span id="profLbShow" style="color:#6ee7b7;">Not linked</span> · Bias: <span id="profBiasShow" style="color:#fde68a;">Bang Chan</span>
+        </div>
+
+        <div style="font-size:13.5px;line-height:1.45;margin-bottom:12px;white-space:pre-line;" id="profBioText">No bio yet — tap ✏️ to customize your STAY profile!</div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="pill-tag" id="profUniquePill">🃏 0/32 Unique</span>
+          <span class="pill-tag gold" id="profTotalPill">📦 0 Total</span>
+          <span class="pill-tag green" id="profDupesPill">♻️ 0 Dupes</span>
         </div>
       </div>
 
-      <div class="box">
-        <div class="box-head">
-          <strong id="lvlTitle">Level 1 of 3</strong>
-          <span class="tag" id="lvlBadge">Active</span>
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong>📲 Install as App (No App Store)</strong>
+          <span class="pill-tag green">PWA Ready</span>
         </div>
-        <div class="levels">
-          <div class="lvl-chip current" id="chip1">Level 1 (6)</div>
-          <div class="lvl-chip" id="chip2">Level 2 (6)</div>
-          <div class="lvl-chip" id="chip3">Level 3 (6)</div>
+        <p class="sub" style="margin-bottom:0;">
+          On Android Chrome: tap <strong>⋮ → Add to Home screen</strong>.<br>
+          On iPhone Safari: tap <strong>Share → Add to Home Screen</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. MISSIONS -->
+    <section id="tab-missions" class="tab-page active">
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:18px;">✨</span>
+            <strong style="font-size:19px;">Daily Missions</strong>
+            <span class="pill-tag" id="misLvlTag">L1</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:13px;font-weight:800;color:#cbd5e1;" id="misCountFrac">0/6</span>
+            <button class="btn sm" style="padding:6px 10px;" onclick="syncAllStreams()">🔄</button>
+          </div>
         </div>
-        <div id="missionList"></div>
-        <div class="row" style="margin-top:10px;">
-          <button class="btn" id="btnVerifyStreams" onclick="syncStreams()">🔄 Sync ListenBrainz</button>
-          <button class="btn sec sm" onclick="practiceTick()">+1 Practice</button>
+
+        <div class="box" style="margin-bottom:10px;padding:11px;">
+          <div class="row-between" style="font-size:13px;margin-bottom:8px;">
+            <span style="color:var(--muted);">Resets in</span>
+            <strong id="resetTimer" style="font-variant-numeric:tabular-nums;">--:--:--</strong>
+          </div>
+          <button class="btn outline sm" style="width:100%;" onclick="previewMissions()">👁️ Preview Upcoming Missions (All 18 Songs)</button>
         </div>
-        <button class="btn green" id="btnClaimLevel" style="margin-top:8px;" disabled onclick="claimLevel()">🎁 Claim Level Card & +100 XP</button>
+
+        <div class="row-between" style="font-size:12px;color:var(--muted);">
+          <span id="misProgressLbl">Level 1 progress</span>
+          <strong id="misProgressPct" style="color:#fff;">0%</strong>
+        </div>
+        <div class="p-wrap" style="margin-bottom:14px;"><div class="p-fill purple" id="misLevelBar"></div></div>
+
+        <div id="missionCardsWrap"></div>
+
+        <div class="row" style="margin-top:8px;">
+          <button class="btn sec sm" onclick="practiceMissionTick()">+1 Practice Stream</button>
+          <button class="btn green" id="btnClaimLevel" disabled onclick="claimLevel()">🎁 Claim Level Card & +100 XP</button>
+        </div>
       </div>
 
-      <div class="box">
-        <div class="box-head"><strong>🎧 Stream Platforms</strong><span class="tag green">Counts toward missions</span></div>
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong>🎧 Quick Stream Links</strong>
+          <span class="pill-tag green" id="syncStatusText">Ready</span>
+        </div>
         <div class="row">
           <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://open.spotify.com/search/Stray%20Kids">Spotify</a>
           <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.apple.com/search?term=Stray%20Kids">Apple Music</a>
@@ -476,10 +419,29 @@
       </div>
     </section>
 
-    <!-- 2. CARDS -->
+    <!-- 3. ALBUMS -->
+    <section id="tab-albums" class="tab-page">
+      <div class="panel">
+        <h2>Album Streaming</h2>
+        <p class="sub">Select up to 12 Stray Kids albums per day to stream and earn photocards. Tap an album to jump to its tracks.</p>
+
+        <div class="box" style="padding:11px;">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <strong style="font-size:15px;">Today's slots</strong>
+              <div style="font-size:11.5px;color:var(--muted);" id="albSlotCount">Selected 6 of 12</div>
+            </div>
+            <span class="pill-tag" id="albSlotsOpen">6 slots open</span>
+          </div>
+          <div class="album-grid" id="albumSlotsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARDS -->
     <section id="tab-cards" class="tab-page">
       <h2>My Photocards</h2>
-      <p class="sub">Filter your collection and tap any card to flip & read the member note.</p>
+      <p class="sub">Tap owned cards to flip, or tap any <strong>🔒 empty slot</strong> to see traders!</p>
 
       <div class="stat-grid">
         <div class="stat-tile"><div class="stat-num" id="statUnique">0/32</div><div class="stat-lbl">Unique Cards</div></div>
@@ -487,7 +449,7 @@
         <div class="stat-tile"><div class="stat-num" id="statDupes">0</div><div class="stat-lbl">Duplicates</div></div>
       </div>
 
-      <div class="box">
+      <div class="panel">
         <div class="row">
           <select id="filterMember" onchange="renderCards()">
             <option value="ALL">All Members</option>
@@ -498,8 +460,8 @@
           <select id="filterEra" onchange="renderCards()">
             <option value="ALL">All Eras</option>
             <option>SKZ-REPLAY 2026 Pt.2</option>
-            <option>SUIATSU</option>
             <option>THIS & THAT</option>
+            <option>SUIATSU</option>
             <option>SKZOO</option>
           </select>
         </div>
@@ -511,7 +473,9 @@
             <option value="HOLO">Holo Foil</option>
           </select>
           <select id="filterDupes" onchange="renderCards()" style="margin-bottom:0;">
-            <option value="ALL">All Owned</option>
+            <option value="ALL">All (With Empty Slots)</option>
+            <option value="OWNED">Owned Only</option>
+            <option value="MISSING">Empty Slots Only (Trade)</option>
             <option value="DUPES">Duplicates Only</option>
           </select>
         </div>
@@ -519,216 +483,210 @@
       <div class="pc-grid" id="myCardsGrid"></div>
     </section>
 
-    <!-- 3. MV CITY -->
-    <section id="tab-city" class="tab-page">
-      <h2>SKZ MV Set City</h2>
-      <p class="sub">Build iconic Stray Kids Music Video sets with duplicate cards for daily XP & Photocards!</p>
+    <!-- 5. TRADES & MAGIC SHOP -->
+    <section id="tab-trades" class="tab-page">
+      <h2>Trades & Magic Shop</h2>
+      <p class="sub">Exchange 6 duplicate photocards for a redraw, trade codes with STAYs, or open packs.</p>
 
-      <div class="box">
-        <div class="box-head">
-          <strong>🎬 Your Studio Lot</strong>
-          <span class="tag purple" id="cityDupes">0 Dupes Ready</span>
+      <div class="panel" style="border-color:rgba(139,92,246,0.5);">
+        <div class="row-between" style="margin-bottom:6px;">
+          <strong>🔮 SKZ Magic Shop · 6-Dupe Redraw</strong>
+          <span class="pill-tag" id="shopDupesTag">0 Dupes Ready</span>
         </div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="cityYield">
-          Daily Rewards: +0 ⚡ XP · +0 🃏 PCs · +0 ⭐ Stars
-        </div>
-        <button class="btn gold" id="btnCollectCity" onclick="collectCity()">✨ Collect Daily MV Set Rewards</button>
+        <p class="sub">Exchange <strong>6 duplicate photocards</strong> for a brand-new card redraw (+30 XP)! Prioritizes missing cards.</p>
+        <button class="btn" id="btnMagicRedraw" onclick="exchangeSixDupes()">✨ Exchange 6 Dupes for New Card</button>
       </div>
 
-      <div id="cityList"></div>
-    </section>
-
-    <!-- 4. GAMES -->
-    <section id="tab-games" class="tab-page">
-      <h2>SKZ Arcade</h2>
-      <p class="sub">Win each game daily for +1 Photocard, +40 XP, and +25 Stars!</p>
-
-      <div id="gameMenu">
-        <div class="box">
-          <div class="box-head"><strong>🎲 Domino · SKZOO Memory</strong><span class="tag" id="gTag-domino">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Match all 8 SKZOO mascot pairs.</p>
-          <button class="btn" onclick="startGame('domino')">Play Domino</button>
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:6px;">
+          <strong>🤝 Friend Dupe Swap</strong>
+          <span class="pill-tag">Trade Code</span>
         </div>
-        <div class="box">
-          <div class="box-head"><strong>❓ Question · STAY Trivia</strong><span class="tag" id="gTag-question">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Score 4/5 on Stray Kids albums & lore.</p>
-          <button class="btn" onclick="startGame('question')">Play Question</button>
-        </div>
-        <div class="box">
-          <div class="box-head"><strong>🪞 Mirror · SKZ-dle (5 Letters)</strong><span class="tag" id="gTag-mirror">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Guess the 5-letter SKZ word in 6 tries.</p>
-          <button class="btn" onclick="startGame('mirror')">Play Mirror</button>
-        </div>
-        <div class="box">
-          <div class="box-head"><strong>🔊 The Sound · Title Scramble</strong><span class="tag" id="gTag-sound">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Unscramble 3 Stray Kids songs.</p>
-          <button class="btn" onclick="startGame('sound')">Play The Sound</button>
-        </div>
-        <div class="box">
-          <div class="box-head"><strong>👁️ The View · MV Set Guesser</strong><span class="tag" id="gTag-view">Reward Ready</span></div>
-          <p class="sub" style="margin-bottom:8px;">Identify the Stray Kids Music Video from clues.</p>
-          <button class="btn" onclick="startGame('view')">Play The View</button>
-        </div>
-      </div>
-
-      <div id="gameStage" style="display:none;">
-        <button class="btn sec sm" style="margin-bottom:10px;" onclick="closeGame()">← Back to Games</button>
-        <div class="box" id="gameContainer"></div>
-      </div>
-    </section>
-
-    <!-- 5. PHOTOBOOK -->
-    <section id="tab-book" class="tab-page">
-      <h2>Photobook & Trading</h2>
-      <p class="sub">Complete every Stray Kids era photobook, verify daily votes, or swap dupes!</p>
-
-      <div class="box">
-        <div class="box-head"><strong>🏆 Daily Voting Check-In</strong><span class="tag gold" id="voteTag">+1 PC & +30 XP</span></div>
-        <p class="sub" style="margin-bottom:8px;">Voted for Stray Kids on music shows or award polls today?</p>
-        <button class="btn" id="btnVote" onclick="claimVote()">🗳️ Confirm Daily Vote (+1 PC)</button>
-      </div>
-
-      <div class="box">
-        <div class="box-head"><strong>🤝 STAY Trade Post</strong><span class="tag purple">Dupe Swap</span></div>
-        <p class="sub" style="margin-bottom:8px;">Send a duplicate card code to a friend, or claim theirs:</p>
         <div class="row" style="margin-bottom:6px;">
           <select id="tradeSelect" style="margin:0;"></select>
           <button class="btn sm" onclick="makeTradeCode()">Make Code</button>
         </div>
-        <div id="tradeOut" style="font-size:12px;color:#fcd34d;margin-bottom:8px;word-break:break-all;"></div>
+        <div id="tradeOut" style="font-size:12px;color:#fde68a;margin-bottom:8px;word-break:break-all;"></div>
         <div class="row">
           <input id="tradeIn" placeholder="Paste friend's SKZ-TRADE-... code" style="margin:0;" />
           <button class="btn green sm" onclick="redeemTradeCode()">Claim</button>
         </div>
       </div>
 
-      <div class="box">
-        <div class="box-head"><strong>📖 Era Photobook</strong><span class="tag" id="binderCount">0 / 32</span></div>
-        <div id="photobookSections"></div>
-      </div>
-    </section>
-
-    <!-- 6. MAGIC SHOP -->
-    <section id="tab-shop" class="tab-page">
-      <h2>SKZ Magic Shop</h2>
-      <p class="sub">Exchange 6 duplicate photocards for a redraw, or spend STAY Stars!</p>
-
-      <div class="box" style="border-color:rgba(139,92,246,0.5);">
-        <div class="box-head">
-          <strong>🔮 6-Dupe Magic Redraw</strong>
-          <span class="tag purple" id="shopDupesTag">0 Dupes Ready</span>
-        </div>
-        <p class="sub" style="margin-bottom:10px;">
-          Exchange <strong>6 duplicate photocards</strong> for a brand-new card redraw (+30 XP)! Prioritizes cards missing from your Photobook.
-        </p>
-        <button class="btn purple" id="btnMagicRedraw" onclick="exchangeSixDupes()">✨ Exchange 6 Dupes for Redraw</button>
-      </div>
-
-      <div class="box">
-        <div class="box-head"><strong>💿 Standard Era Pack</strong><span class="tag gold">50 ⭐</span></div>
-        <p class="sub" style="margin-bottom:8px;">1 random SKZ card (chance of Holo Foil).</p>
-        <button class="btn gold" onclick="buyPack('std', 50)">Buy Pack (50 ⭐)</button>
-      </div>
-      <div class="box">
-        <div class="box-head"><strong>💘 Bias Selector Ticket</strong><span class="tag">110 ⭐</span></div>
-        <p class="sub" style="margin-bottom:8px;">Guaranteed card of your Bias (<span id="shopBiasName">Bang Chan</span>)!</p>
-        <button class="btn" onclick="buyPack('bias', 110)">Buy Bias Card (110 ⭐)</button>
-      </div>
-      <div class="box">
-        <div class="box-head"><strong>✨ Guaranteed Holo Foil Pack</strong><span class="tag purple">160 ⭐</span></div>
-        <p class="sub" style="margin-bottom:8px;">1 guaranteed Rare Holographic SKZ card.</p>
-        <button class="btn purple" onclick="buyPack('holo', 160)">Buy Holo Pack (160 ⭐)</button>
-      </div>
-    </section>
-
-    <!-- 7. ME (PROFILE) -->
-    <section id="tab-me" class="tab-page">
-      <h2>STAY Profile</h2>
-
-      <div class="profile-card">
-        <div class="wall-banner" id="meWallBanner">
-          <div class="wall-overlay"></div>
-        </div>
-        <div class="profile-body">
-          <div class="avatar-lg" id="meAvatarBox">🐺</div>
-          <div class="box-head" style="margin-bottom:4px;">
-            <div>
-              <strong style="font-size:19px;" id="meGreeting">STAY</strong>
-              <span class="tag gold" id="meLevelBadge" style="margin-left:6px;">Level 1</span>
-            </div>
-            <span class="tag" id="meSkzoo">🐺 Wolf Chan</span>
-          </div>
-          <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;" id="meBirthdayShow"></div>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.4;" id="meBioShow">No bio yet.</div>
-          <div class="row" style="font-size:11px;color:var(--muted);">
-            <span id="meXpText">0 / 100 XP to next level</span>
-          </div>
-          <div class="progress-wrap"><div class="progress-bar" id="meXpBar"></div></div>
-        </div>
-      </div>
-
-      <div class="box">
-        <div class="box-head"><strong>✏️ Edit Profile Details</strong></div>
-        <label style="font-size:12px;color:var(--muted);">Nickname</label>
-        <input id="inpNick" placeholder="e.g. Stay8" />
-
-        <label style="font-size:12px;color:var(--muted);">Birthday</label>
-        <input id="inpBday" type="date" />
-
-        <label style="font-size:12px;color:var(--muted);">Bio</label>
-        <textarea id="inpBio" maxlength="160" placeholder="Write your STAY bio, favorite era, or bias line..."></textarea>
-
-        <label style="font-size:12px;color:var(--muted);">Your Bias</label>
-        <select id="inpBias">
-          <option>Bang Chan</option><option>Lee Know</option><option>Changbin</option>
-          <option>Hyunjin</option><option>HAN</option><option>Felix</option>
-          <option>Seungmin</option><option>I.N</option>
-        </select>
-
-        <label style="font-size:12px;color:var(--muted);">ListenBrainz Username (for real stream verification)</label>
-        <input id="inpLB" placeholder="e.g. my_listenbrainz_name" />
-        <button class="btn" onclick="saveProfile()">💾 Save Profile</button>
-      </div>
-
-      <div class="box">
-        <div class="box-head"><strong>🖼️ Profile Picture & Wall Picture</strong><span class="tag purple">Saved on device</span></div>
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Profile Picture</label>
-        <div class="row" style="margin-bottom:10px;">
-          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'avatar')" />
-          <button class="btn sec sm" style="flex:0;" onclick="clearImage('avatar')">Remove</button>
-        </div>
-
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Wall Picture (Profile Banner)</label>
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:8px;"><strong>🛍️ STAY Star Packs</strong><span class="pill-tag gold" id="shopStarsLbl">0 ⭐</span></div>
         <div class="row">
-          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'wallImage')" />
-          <button class="btn sec sm" style="flex:0;" onclick="clearImage('wallImage')">Remove</button>
+          <button class="btn gold sm" onclick="buyPack('std', 50)">Era Pack (50⭐)</button>
+          <button class="btn sm" onclick="buyPack('bias', 110)">Bias (110⭐)</button>
+          <button class="btn sm" style="background:linear-gradient(135deg,#ec4899,#9d174d);" onclick="buyPack('holo', 160)">Holo (160⭐)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SKZ CITY (Isometric MV Sets!) -->
+    <section id="tab-city" class="tab-page">
+      <div class="city-subtabs">
+        <button class="city-subbtn active" id="cSub-my" onclick="switchCitySub('my')">🏙️ My City</button>
+        <button class="city-subbtn" id="cSub-shop" onclick="switchCitySub('shop')">🛍️ Set Shop</button>
+        <button class="city-subbtn" id="cSub-explore" onclick="switchCitySub('explore')">🌍 Explore</button>
+      </div>
+
+      <!-- City Sub: My City -->
+      <div id="cityView-my">
+        <div class="panel" style="padding:12px;">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong style="font-size:15px;">🎁 Daily rewards</strong>
+            <span class="pill-tag" id="cityResetTimer">Resets at midnight</span>
+          </div>
+          <div class="row" style="gap:8px;margin-bottom:8px;">
+            <div class="box" style="margin:0;padding:8px;">
+              <div class="row-between" style="font-size:11.5px;"><span>⚡ XP</span><strong id="cityDailyXpTxt">0 / 700</strong></div>
+              <div class="p-wrap"><div class="p-fill green" id="cityDailyXpBar"></div></div>
+            </div>
+            <div class="box" style="margin:0;padding:8px;">
+              <div class="row-between" style="font-size:11.5px;"><span>🃏 Cards</span><strong id="cityDailyCardTxt">0 / 20</strong></div>
+              <div class="p-wrap"><div class="p-fill purple" id="cityDailyCardBar"></div></div>
+            </div>
+          </div>
+          <div class="box" style="margin:0;padding:9px;">
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Daily City Missions</div>
+            <div class="row-between" style="font-size:11.5px;margin-bottom:4px;">
+              <span>Visit 5 STAY cities</span>
+              <span id="cityMisVisit">0 / 5 (+25 XP)</span>
+            </div>
+            <div class="row-between" style="font-size:11.5px;">
+              <span>Like 5 STAY cities</span>
+              <span id="cityMisLike">0 / 5 (+25 XP)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-between" style="margin:6px 2px 8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:20px;" id="cityNameTitle">District 9</strong>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:13px;" onclick="renameCity()">✏️</button>
+          </div>
+          <span class="pill-tag gold" id="cityReadyBadge">Tap sets!</span>
+        </div>
+
+        <div class="iso-wrap">
+          <canvas id="cityCanvas"></canvas>
+          <div class="iso-hud-top">
+            <span class="pill" id="isoCityOwner">@stay_skz</span>
+            <span class="pill" id="isoCityLvl">Lv. 1</span>
+          </div>
+          <div class="iso-controls">
+            <button class="iso-ctrl-btn" onclick="zoomCity(0.15)">＋</button>
+            <button class="iso-ctrl-btn" onclick="zoomCity(-0.15)">－</button>
+            <button class="iso-ctrl-btn" onclick="resetCityCam()">⌖</button>
+          </div>
+          <div class="iso-hud-bottom" id="isoPlotInfo">Drag to move · Tap any MV Set to get XP & Cards!</div>
         </div>
       </div>
 
-      <div class="box">
-        <div class="box-head"><strong>📲 Install as App on Phone</strong><span class="tag green">No App Store</span></div>
-        <p class="sub" style="margin-bottom:0;">
-          In Chrome (Android), tap <strong>⋮ → Add to Home screen / Install app</strong>.<br>
-          In Safari (iPhone), tap <strong>Share → Add to Home Screen</strong>.
-        </p>
+      <!-- City Sub: Shop -->
+      <div id="cityView-shop" style="display:none;">
+        <div class="panel">
+          <div class="row-between">
+            <strong>🎬 Stray Kids MV Sets</strong>
+            <span class="pill-tag" id="cityDupes">0 Dupes Ready</span>
+          </div>
+          <p class="sub" style="margin:4px 0 0;">Build MV Sets with duplicates to place them on your isometric city map!</p>
+        </div>
+        <div id="cityList"></div>
       </div>
 
-      <div class="box">
-        <div class="box-head"><strong>⚠️ Unofficial Fan Project</strong></div>
-        <p class="sub" style="margin-bottom:8px;">Non-commercial STAY fan app. Not affiliated with JYP Entertainment or Stray Kids.</p>
-        <button class="btn sec sm" onclick="resetSave()">Reset My Data</button>
+      <!-- City Sub: Explore -->
+      <div id="cityView-explore" style="display:none;">
+        <div class="panel">
+          <strong>🌍 Explore STAY Cities</strong>
+          <p class="sub" style="margin:4px 0 0;">Visit & Like 5 cities daily to earn +50 XP!</p>
+        </div>
+        <div id="exploreList"></div>
+      </div>
+    </section>
+
+    <!-- 7. MORE -->
+    <section id="tab-more" class="tab-page">
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn sm" id="moreBtn-photobook" onclick="openMoreSub('photobook')">📖 Photobook</button>
+        <button class="btn sec sm" id="moreBtn-games" onclick="openMoreSub('games')">🎮 Games</button>
+        <button class="btn sec sm" id="moreBtn-vote" onclick="openMoreSub('vote')">🗳️ Vote</button>
+      </div>
+
+      <div id="more-photobook">
+        <div class="panel">
+          <div class="row-between" style="margin-bottom:4px;">
+            <strong>📖 Stray Kids Photobook</strong>
+            <span class="pill-tag" id="binderCount">0 / 32</span>
+          </div>
+          <p class="sub">Tap any locked <strong>🔒</strong> space to view STAYs you can trade with!</p>
+          <div id="photobookSections"></div>
+        </div>
+      </div>
+
+      <div id="more-games" style="display:none;">
+        <div id="gameMenu">
+          <div class="box">
+            <div class="row-between"><strong>🎲 Domino · SKZOO Memory</strong><span class="pill-tag" id="gTag-domino">Reward Ready</span></div>
+            <p class="sub" style="margin:4px 0 8px;">Match all 8 SKZOO mascot pairs (+1 PC, +40 XP).</p>
+            <button class="btn sm" onclick="startGame('domino')">Play Domino</button>
+          </div>
+          <div class="box">
+            <div class="row-between"><strong>❓ Question · STAY Trivia</strong><span class="pill-tag" id="gTag-question">Reward Ready</span></div>
+            <p class="sub" style="margin:4px 0 8px;">Score 4/5 on Stray Kids albums & lore.</p>
+            <button class="btn sm" onclick="startGame('question')">Play Question</button>
+          </div>
+          <div class="box">
+            <div class="row-between"><strong>🪞 Mirror · SKZ-dle</strong><span class="pill-tag" id="gTag-mirror">Reward Ready</span></div>
+            <p class="sub" style="margin:4px 0 8px;">Guess the 5-letter SKZ word in 6 tries.</p>
+            <button class="btn sm" onclick="startGame('mirror')">Play Mirror</button>
+          </div>
+          <div class="box">
+            <div class="row-between"><strong>🔊 The Sound · Title Scramble</strong><span class="pill-tag" id="gTag-sound">Reward Ready</span></div>
+            <p class="sub" style="margin:4px 0 8px;">Unscramble 3 Stray Kids song titles.</p>
+            <button class="btn sm" onclick="startGame('sound')">Play The Sound</button>
+          </div>
+          <div class="box">
+            <div class="row-between"><strong>👁️ The View · MV Guesser</strong><span class="pill-tag" id="gTag-view">Reward Ready</span></div>
+            <p class="sub" style="margin:4px 0 8px;">Guess the Stray Kids Music Video from clues.</p>
+            <button class="btn sm" onclick="startGame('view')">Play The View</button>
+          </div>
+        </div>
+        <div id="gameStage" style="display:none;">
+          <button class="btn sec sm" style="margin-bottom:10px;" onclick="closeGame()">← Back to Games</button>
+          <div class="panel" id="gameContainer"></div>
+        </div>
+      </div>
+
+      <div id="more-vote" style="display:none;">
+        <div class="panel">
+          <div class="row-between" style="margin-bottom:6px;">
+            <strong>🏆 Daily Voting Check-In</strong>
+            <span class="pill-tag gold" id="voteTag">+1 PC & +30 XP</span>
+          </div>
+          <p class="sub">Voted for Stray Kids on music shows or award polls today?</p>
+          <button class="btn" id="btnVote" onclick="claimVote()">🗳️ Confirm Daily Vote (+1 PC)</button>
+        </div>
+        <div class="panel">
+          <div class="row-between" style="margin-bottom:6px;"><strong>⚠️ Unofficial Fan Project</strong></div>
+          <p class="sub">Non-commercial STAY fan app. Not affiliated with JYP Entertainment or Stray Kids.</p>
+          <button class="btn sec sm" onclick="resetSave()">Reset All My Data</button>
+        </div>
       </div>
     </section>
   </main>
 
+  <button class="fab-sync" onclick="syncAllStreams()" title="Sync ListenBrainz">🔄</button>
+
   <nav>
-    <button class="nav-btn active" onclick="goTab('stream',this)"><span class="ico">🎧</span>Stream</button>
+    <button class="nav-btn" onclick="goTab('profile',this)"><span class="ico" id="navProfIco">🐺</span>Profile</button>
+    <button class="nav-btn active" onclick="goTab('missions',this)"><span class="ico">📊</span>Missions</button>
+    <button class="nav-btn" onclick="goTab('albums',this)"><span class="ico">💿</span>Albums</button>
     <button class="nav-btn" onclick="goTab('cards',this)"><span class="ico">🃏</span>Cards</button>
-    <button class="nav-btn" onclick="goTab('city',this)"><span class="ico">🎬</span>City</button>
-    <button class="nav-btn" onclick="goTab('games',this)"><span class="ico">🎮</span>Games</button>
-    <button class="nav-btn" onclick="goTab('book',this)"><span class="ico">📖</span>Book</button>
-    <button class="nav-btn" onclick="goTab('shop',this)"><span class="ico">🔮</span>Shop</button>
-    <button class="nav-btn" onclick="goTab('me',this)"><span class="ico">🐺</span>Me</button>
+    <button class="nav-btn" onclick="goTab('trades',this)"><span class="ico">⇄</span>Trades</button>
+    <button class="nav-btn" onclick="goTab('city',this)"><span class="ico">🏢</span>SKZ City</button>
+    <button class="nav-btn" onclick="goTab('more',this)"><span class="ico">•••</span>More</button>
   </nav>
 </div>
 
@@ -790,52 +748,89 @@ const CARD_CATALOG = [
   { id:"c32", member:"I.N", era:"SKZOO", title:"FoxI.Ny", rare:"HOLO" }
 ];
 
-/* 18 Stray Kids songs across 3 levels */
 const MISSION_LEVELS = [
   [
-    { song: "Irreplaceable (Title)", goal: 15, keys: ["irreplaceable"] },
-    { song: "This & That (Title)", goal: 10, keys: ["this & that"] },
+    { song: "Irreplaceable", goal: 15, keys: ["irreplaceable"] },
+    { song: "This & That", goal: 10, keys: ["this & that"] },
     { song: "RUN IT", goal: 7, keys: ["run it"] },
-    { song: "SUIATSU (JP Single)", goal: 5, keys: ["suiatsu"] },
+    { song: "SUIATSU", goal: 5, keys: ["suiatsu"] },
     { song: "After You", goal: 3, keys: ["after you"] },
     { song: "FARMING", goal: 3, keys: ["farming"] }
   ],
   [
     { song: "I Do", goal: 3, keys: ["i do"] },
     { song: "Way Out", goal: 3, keys: ["way out"] },
-    { song: "Back Then (그 날)", goal: 3, keys: ["back then", "그 날", "그날"] },
+    { song: "Back Then", goal: 3, keys: ["back then", "그 날", "그날"] },
     { song: "TEMPLE", goal: 3, keys: ["temple"] },
     { song: "Lonely Night", goal: 3, keys: ["lonely night"] },
     { song: "LAST TAKE", goal: 3, keys: ["last take"] }
   ],
   [
-    { song: "Christmas Love (Korean Ver.)", goal: 3, keys: ["christmas love"] },
+    { song: "Christmas Love", goal: 3, keys: ["christmas love"] },
     { song: "VOLCANO", goal: 3, keys: ["volcano"] },
     { song: "Hold On", goal: 3, keys: ["hold on"] },
     { song: "Want So Bad", goal: 3, keys: ["want so bad"] },
     { song: "Miserable (You & Me)", goal: 3, keys: ["miserable"] },
-    { song: "This & That (Festival Ver.)", goal: 3, keys: ["festival"] }
+    { song: "This & That (Fest)", goal: 3, keys: ["festival"] }
   ]
 ];
 
+const ALBUM_CATALOG = [
+  { id:"a1", name:"REPLAY Pt.2", full:"SKZ-REPLAY 2026 Pt.2", grad:"linear-gradient(135deg,#0f172a,#e11d48)", tracks:[{t:"Irreplaceable",k:"irreplaceable",g:5},{t:"VOLCANO",k:"volcano",g:3},{t:"Hold On",k:"hold on",g:3}] },
+  { id:"a2", name:"THIS & THAT", full:"THIS & THAT (2026)", grad:"linear-gradient(135deg,#ea580c,#7c2d12)", tracks:[{t:"This & That",k:"this & that",g:5},{t:"RUN IT",k:"run it",g:4},{t:"FARMING",k:"farming",g:3}] },
+  { id:"a3", name:"SUIATSU", full:"SUIATSU (JP Mini)", grad:"linear-gradient(135deg,#0284c7,#1e1b4b)", tracks:[{t:"SUIATSU",k:"suiatsu",g:5},{t:"TEMPLE",k:"temple",g:3},{t:"Lonely Night",k:"lonely night",g:3}] },
+  { id:"a4", name:"DO IT", full:"DO IT (2025)", grad:"linear-gradient(135deg,#be123c,#4c0519)", tracks:[{t:"Do It",k:"do it",g:4},{t:"DIVINE",k:"divine",g:3},{t:"Photobook",k:"photobook",g:3}] },
+  { id:"a5", name:"KARMA", full:"KARMA (2025)", grad:"linear-gradient(135deg,#7c3aed,#1e1b4b)", tracks:[{t:"CEREMONY",k:"ceremony",g:4},{t:"BLEEP",k:"bleep",g:3},{t:"CREED",k:"creed",g:3}] },
+  { id:"a6", name:"ATE", full:"ATE (2024)", grad:"linear-gradient(135deg,#15803d,#052e16)", tracks:[{t:"Chk Chk Boom",k:"chk chk boom",g:4},{t:"MOUNTAINS",k:"mountains",g:3},{t:"JJAM",k:"jjam",g:3}] },
+  { id:"a7", name:"ROCK-STAR", full:"樂-STAR (2023)", grad:"linear-gradient(135deg,#db2777,#500724)", tracks:[{t:"LALALALA",k:"lalalala",g:4},{t:"MEGAVERSE",k:"megaverse",g:3},{t:"COMFLEX",k:"comflex",g:3}] },
+  { id:"a8", name:"5-STAR", full:"★★★★★ (5-STAR)", grad:"linear-gradient(135deg,#ca8a04,#422006)", tracks:[{t:"S-Class",k:"s-class",g:4},{t:"ITEM",k:"item",g:3},{t:"Hall of Fame",k:"hall of fame",g:3}] },
+  { id:"a9", name:"MAXIDENT", full:"MAXIDENT", grad:"linear-gradient(135deg,#ec4899,#831843)", tracks:[{t:"CASE 143",k:"case 143",g:4},{t:"CHILL",k:"chill",g:3},{t:"SUPER BOARD",k:"super board",g:3}] },
+  { id:"a10", name:"ODDINARY", full:"ODDINARY", grad:"linear-gradient(135deg,#059669,#064e3b)", tracks:[{t:"MANIAC",k:"maniac",g:4},{t:"VENOM",k:"venom",g:3},{t:"Charmer",k:"charmer",g:3}] },
+  { id:"a11", name:"NOEASY", full:"NOEASY", grad:"linear-gradient(135deg,#dc2626,#450a0a)", tracks:[{t:"Thunderous",k:"thunderous",g:4},{t:"DOMINO",k:"domino",g:3},{t:"Red Lights",k:"red lights",g:3}] },
+  { id:"a12", name:"GO LIVE", full:"GO生 (GO LIVE)", grad:"linear-gradient(135deg,#2563eb,#172554)", tracks:[{t:"God's Menu",k:"god's menu",g:4},{t:"Easy",k:"easy",g:3},{t:"TOP",k:"top",g:3}] }
+];
+
 const MV_SETS = [
-  { id:"b1", name:"God's Menu Kitchen Set", icon:"👨‍🍳", cost:3, xp:35, stars:20, cards:1, desc:"Daily +35 XP · +1 PC · +20 ⭐" },
-  { id:"b2", name:"Thunderous Palace Set", icon:"🏮", cost:4, xp:45, stars:25, cards:1, desc:"Daily +45 XP · +1 PC · +25 ⭐" },
-  { id:"b3", name:"MANIAC Neon Street Set", icon:"⚡", cost:4, xp:50, stars:30, cards:1, desc:"Daily +50 XP · +1 PC · +30 ⭐" },
-  { id:"b4", name:"S-Class Space Rooftop Set", icon:"🌟", cost:5, xp:65, stars:35, cards:1, desc:"Daily +65 XP · +1 PC · +35 ⭐" },
-  { id:"b5", name:"Chk Chk Boom Street Set", icon:"💥", cost:5, xp:70, stars:40, cards:1, desc:"Daily +70 XP · +1 PC · +40 ⭐" },
-  { id:"b6", name:"THIS & THAT Diner Set", icon:"☕", cost:6, xp:85, stars:50, cards:2, desc:"Daily +85 XP · +2 PCs · +50 ⭐" },
-  { id:"b7", name:"SUIATSU Deep-Sea Tank Set", icon:"🌊", cost:6, xp:90, stars:55, cards:2, desc:"Daily +90 XP · +2 PCs · +55 ⭐" },
-  { id:"b8", name:"Irreplaceable Winter Set", icon:"❄️", cost:7, xp:110, stars:70, cards:2, desc:"Daily +110 XP · +2 PCs · +70 ⭐" }
+  { id:"b1", name:"God's Menu Kitchen", short:"God's Menu", icon:"👨‍🍳", cost:0, xp:35, pc:1, cTop:"#ef4444", cLeft:"#b91c1c", cRight:"#7f1d1d", gx:1, gy:1, desc:"Tappable MV set · +35 XP & +1 Card per tap" },
+  { id:"b2", name:"THIS & THAT Diner", short:"This & That", icon:"☕", cost:0, xp:40, pc:1, cTop:"#f97316", cLeft:"#c2410c", cRight:"#9a3412", gx:2, gy:1, desc:"Tappable MV set · +40 XP & +1 Card per tap" },
+  { id:"b3", name:"Irreplaceable Winter Set", short:"Irreplaceable", icon:"❄️", cost:0, xp:50, pc:1, cTop:"#38bdf8", cLeft:"#0284c7", cRight:"#0369a1", gx:1, gy:2, desc:"Tappable MV set · +50 XP & +1 Card per tap" },
+  { id:"b4", name:"Thunderous Palace", short:"Thunderous", icon:"🏮", cost:3, xp:55, pc:1, cTop:"#eab308", cLeft:"#a16207", cRight:"#713f12", gx:2, gy:2, desc:"Cost: 3 Dupes · +55 XP & +1 Card per tap" },
+  { id:"b5", name:"MANIAC Neon Street", short:"MANIAC", icon:"⚡", cost:4, xp:60, pc:1, cTop:"#22c55e", cLeft:"#15803d", cRight:"#14532d", gx:0, gy:2, desc:"Cost: 4 Dupes · +60 XP & +1 Card per tap" },
+  { id:"b6", name:"S-Class Rooftop", short:"S-Class", icon:"🌟", cost:4, xp:70, pc:1, cTop:"#a855f7", cLeft:"#7e22ce", cRight:"#581c87", gx:2, gy:0, desc:"Cost: 4 Dupes · +70 XP & +1 Card per tap" },
+  { id:"b7", name:"SUIATSU Ocean Tank", short:"SUIATSU", icon:"🌊", cost:5, xp:85, pc:2, cTop:"#06b6d4", cLeft:"#0e7490", cRight:"#164e63", gx:3, gy:1, desc:"Cost: 5 Dupes · +85 XP & +2 Cards per tap" },
+  { id:"b8", name:"Chk Chk Boom Plaza", short:"Chk Chk Boom", icon:"💥", cost:5, xp:90, pc:2, cTop:"#ec4899", cLeft:"#be185d", cRight:"#831843", gx:3, gy:2, desc:"Cost: 5 Dupes · +90 XP & +2 Cards per tap" },
+  { id:"b9", name:"MIROH Jungle Dome", short:"MIROH", icon:"🌴", cost:6, xp:100, pc:2, cTop:"#10b981", cLeft:"#047857", cRight:"#064e3b", gx:0, gy:3, desc:"Cost: 6 Dupes · +100 XP & +2 Cards per tap" },
+  { id:"b10", name:"CASE 143 Heart Lab", short:"CASE 143", icon:"💗", cost:6, xp:110, pc:2, cTop:"#f43f5e", cLeft:"#be123c", cRight:"#881337", gx:3, gy:3, desc:"Cost: 6 Dupes · +110 XP & +2 Cards per tap" }
+];
+
+const SAMPLE_TRADERS = [
+  { handle:"@wolfchan_97", reply:"under 30 mins", wants:["Irreplaceable","RUN IT","Wolf Chan"], bias:"Bang Chan" },
+  { handle:"@leebit_dancer", reply:"under an hour", wants:["VOLCANO","TEMPLE","Leebit"], bias:"Lee Know" },
+  { handle:"@dwaekki_beats", reply:"fast trader", wants:["FARMING","Hold On","DWAEKKI"], bias:"Changbin" },
+  { handle:"@jiniret_art", reply:"under an hour", wants:["Contradicting","Lonely Night","Jiniret"], bias:"Hyunjin" },
+  { handle:"@quokka_3racha", reply:"active now", wants:["Want So Bad","I Do","HAN QUOKKA"], bias:"HAN" },
+  { handle:"@bbokari_sun", reply:"under 15 mins", wants:["Way Out","Christmas Love","BbokAri"], bias:"Felix" },
+  { handle:"@puppym_vocals", reply:"under an hour", wants:["Back Then","Miserable","PuppyM"], bias:"Seungmin" },
+  { handle:"@foxiny_maknae", reply:"active now", wants:["Ocean Tank","Festival Ver.","FoxI.Ny"], bias:"I.N" }
+];
+
+const EXPLORE_CITIES = [
+  { id:"ec1", name:"WolfChan Town", owner:"@wolfchan_97", sets:8, lvl:18 },
+  { id:"ec2", name:"3RACHA Studio", owner:"@quokka_3racha", sets:10, lvl:24 },
+  { id:"ec3", name:"BbokAri Beach", owner:"@bbokari_sun", sets:7, lvl:15 },
+  { id:"ec4", name:"Leebit Villa", owner:"@leebit_dancer", sets:9, lvl:21 },
+  { id:"ec5", name:"FoxI.Ny Hills", owner:"@foxiny_maknae", sets:6, lvl:12 },
+  { id:"ec6", name:"Jiniret Gallery", owner:"@jiniret_art", sets:8, lvl:19 }
 ];
 
 const TODAY = new Date().toISOString().slice(0,10);
 
 function defaultState() {
   return {
-    nick: "STAY",
+    nick: "stay_skz",
     bio: "",
     birthday: "",
+    joined: "Dec 2026",
     bias: "Bang Chan",
     lbUser: "",
     avatar: "",
@@ -847,22 +842,40 @@ function defaultState() {
     level: 0,
     counts: [0,0,0,0,0,0],
     claimedLevels: [false, false, false],
+    selectedAlbums: ["a1","a2","a3","a4","a5","a6"],
+    albumCounts: {},
+    claimedAlbums: [],
     gamesWon: {},
     votedDay: "",
-    cityBuilt: [],
-    cityClaimDay: "",
+    cityName: "District 9",
+    cityBuilt: ["b1","b2","b3"],
+    cityTapped: [],
+    cityDailyXp: 0,
+    cityDailyCards: 0,
+    cityVisited: [],
+    cityLiked: [],
     usedTrades: [],
-    lastSync: ""
+    lastSync: "",
+    missionsClearedTotal: 0,
+    tradesDone: 0
   };
 }
 
 let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem("skzcd_save_v1") || "{}"));
+if (!state.cityBuilt || state.cityBuilt.length === 0) state.cityBuilt = ["b1","b2","b3"];
 if (state.day !== TODAY) {
   state.day = TODAY;
   state.level = 0;
   state.counts = [0,0,0,0,0,0];
   state.claimedLevels = [false, false, false];
+  state.albumCounts = {};
+  state.claimedAlbums = [];
   state.gamesWon = {};
+  state.cityTapped = [];
+  state.cityDailyXp = 0;
+  state.cityDailyCards = 0;
+  state.cityVisited = [];
+  state.cityLiked = [];
 }
 
 function escHTML(str) {
@@ -890,20 +903,127 @@ function goTab(id, btn) {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
   renderAll();
+  if (id === "city") setTimeout(drawCityCanvas, 40);
 }
 
-function applyVisuals() {
-  const hdrAvatar = document.getElementById("hdrAvatar");
+function openMoreSub(sub) {
+  goTab("more", document.querySelectorAll(".nav-btn")[6]);
+  ["photobook","games","vote"].forEach(s => {
+    document.getElementById("more-"+s).style.display = (s===sub) ? "block" : "none";
+    document.getElementById("moreBtn-"+s).className = (s===sub) ? "btn sm" : "btn sec sm";
+  });
+}
+
+function renderAll() {
+  document.getElementById("hdrStars").textContent = state.stars;
+  document.getElementById("hdrCards").textContent = totalCardCount();
+
+  const mem = MEMBERS.find(m => m.name === state.bias) || MEMBERS[0];
+  const emoji = mem.skzoo.split(" ")[0];
+  const hdrAv = document.getElementById("hdrAvatarBox");
+  const navIco = document.getElementById("navProfIco");
   if (state.avatar) {
-    hdrAvatar.src = state.avatar;
-    hdrAvatar.style.display = "block";
+    hdrAv.innerHTML = `<img src="${state.avatar}" alt="Av" />`;
+    navIco.innerHTML = `<img src="${state.avatar}" class="nav-avatar" alt="Me" />`;
   } else {
-    hdrAvatar.style.display = "none";
+    hdrAv.textContent = emoji;
+    navIco.textContent = emoji;
   }
-  const wall = document.getElementById("meWallBanner");
-  wall.style.backgroundImage = state.wallImage
+
+  renderProfile();
+  renderMissions();
+  renderAlbums();
+  renderCards();
+  renderTrades();
+  renderCityUI();
+  renderPhotobook();
+  renderGamesTags();
+  renderVote();
+}
+
+/* --- PROFILE --- */
+function renderProfile() {
+  const mem = MEMBERS.find(m => m.name === state.bias) || MEMBERS[0];
+  const lv = getLevelInfo();
+  document.getElementById("profWall").style.backgroundImage = state.wallImage
     ? `url('${state.wallImage}')`
-    : "linear-gradient(135deg, #4c0519, #1e1b4b, #0f172a)";
+    : "linear-gradient(135deg, #4c1d95, #be123c, #1e293b)";
+  document.getElementById("profAvatarSq").innerHTML = state.avatar
+    ? `<img src="${state.avatar}" alt="Avatar" />`
+    : mem.skzoo.split(" ")[0];
+
+  const cleanNick = (state.nick || "stay_skz").replace(/^@+/, "");
+  document.getElementById("profHandle").textContent = `@${cleanNick}`;
+  document.getElementById("profLvlPill").textContent = `💜 Lvl ${lv.lvl}`;
+  document.getElementById("profXpText").textContent = `${lv.rem} / 100 XP to level ${lv.lvl + 1}`;
+  document.getElementById("profTotalXp").textContent = `Total: ${state.xp} XP`;
+  document.getElementById("profXpBar").style.width = `${lv.rem}%`;
+
+  const badges = [
+    { ico:"🃏", val: totalCardCount() },
+    { ico:"✨", val: uniqueCardCount() },
+    { ico:"🔥", val: state.missionsClearedTotal || 0 },
+    { ico:"💿", val: state.claimedAlbums.length },
+    { ico:"🎬", val: state.cityBuilt.length },
+    { ico:"🤝", val: state.tradesDone || 0 }
+  ];
+  document.getElementById("profHexBadges").innerHTML = badges.map(b =>
+    `<div class="hex-badge"><span>${b.ico}</span><span class="hex-num">${b.val}</span></div>`
+  ).join("");
+
+  document.getElementById("profJoined").textContent = state.joined || "Dec 2026";
+  document.getElementById("profBdayText").textContent = state.birthday ? `🎂 Birthday ${state.birthday}` : "🎂 Birthday not set";
+  document.getElementById("profLbShow").textContent = state.lbUser ? state.lbUser : "Not linked";
+  document.getElementById("profBiasShow").textContent = mem.skzoo;
+  document.getElementById("profBioText").innerHTML = state.bio ? escHTML(state.bio) : "No bio yet — tap ✏️ to customize your STAY profile!";
+
+  document.getElementById("profUniquePill").textContent = `🃏 ${uniqueCardCount()}/${CARD_CATALOG.length} Unique`;
+  document.getElementById("profTotalPill").textContent = `📦 ${totalCardCount()} Total`;
+  document.getElementById("profDupesPill").textContent = `♻️ ${totalDupes()} Dupes`;
+}
+
+function openEditProfile() {
+  document.getElementById("modalBody").innerHTML = `
+    <h3 style="margin-bottom:10px;">✏️ Edit STAY Profile</h3>
+    <label style="font-size:12px;color:var(--muted);">Username / Handle</label>
+    <input id="edNick" value="${escHTML(state.nick)}" placeholder="stay_skz" />
+    <label style="font-size:12px;color:var(--muted);">Birthday (e.g. March 25)</label>
+    <input id="edBday" value="${escHTML(state.birthday)}" placeholder="e.g. March 25" />
+    <label style="font-size:12px;color:var(--muted);">Bio</label>
+    <textarea id="edBio" maxlength="200" placeholder="Write your STAY bio...">${escHTML(state.bio)}</textarea>
+    <label style="font-size:12px;color:var(--muted);">Bias</label>
+    <select id="edBias">${MEMBERS.map(m => `<option ${state.bias===m.name?'selected':''}>${m.name}</option>`).join("")}</select>
+    <label style="font-size:12px;color:var(--muted);">ListenBrainz Username</label>
+    <input id="edLB" value="${escHTML(state.lbUser)}" placeholder="your_listenbrainz_name" />
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Profile Picture</label>
+    <div class="row" style="margin-bottom:8px;">
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'avatar')" />
+      <button class="btn sec sm" style="flex:0;" onclick="clearImage('avatar')">Clear</button>
+    </div>
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Wall Picture (Banner)</label>
+    <div class="row" style="margin-bottom:12px;">
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'wallImage')" />
+      <button class="btn sec sm" style="flex:0;" onclick="clearImage('wallImage')">Clear</button>
+    </div>
+    <button class="btn" onclick="saveProfileEdits()">💾 Save Profile</button>
+  `;
+  document.getElementById("modalBg").classList.add("show");
+}
+
+function saveProfileEdits() {
+  state.nick = document.getElementById("edNick").value.trim() || "stay_skz";
+  state.birthday = document.getElementById("edBday").value.trim();
+  state.bio = document.getElementById("edBio").value.trim();
+  state.bias = document.getElementById("edBias").value;
+  state.lbUser = document.getElementById("edLB").value.trim();
+  save(); renderAll(); closeModal();
+  toast("Profile updated!");
+}
+
+function copyProfileSummary() {
+  const txt = `@${state.nick} · Lvl ${getLevelInfo().lvl} · ${uniqueCardCount()}/${CARD_CATALOG.length} Cards on SKZ-CD`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  toast("Copied profile stats!");
 }
 
 function handleImageUpload(input, field) {
@@ -913,7 +1033,7 @@ function handleImageUpload(input, field) {
   reader.onload = (e) => {
     const img = new Image();
     img.onload = () => {
-      const maxSize = field === "avatar" ? 240 : 900;
+      const maxSize = field === "avatar" ? 260 : 900;
       let w = img.width, h = img.height;
       if (w > h && w > maxSize) { h = Math.round(h * (maxSize / w)); w = maxSize; }
       else if (h >= w && h > maxSize) { w = Math.round(w * (maxSize / h)); h = maxSize; }
@@ -925,10 +1045,10 @@ function handleImageUpload(input, field) {
       state[field] = dataUrl;
       try {
         save(); renderAll();
-        toast(field === "avatar" ? "Profile picture updated!" : "Wall picture updated!");
+        toast(field === "avatar" ? "Profile picture saved!" : "Wall picture saved!");
       } catch (err) {
         state[field] = prev;
-        toast("Image too large for browser storage—try another!");
+        toast("Image too large—try another!");
       }
       input.value = "";
     };
@@ -940,95 +1060,83 @@ function handleImageUpload(input, field) {
 function clearImage(field) {
   state[field] = "";
   save(); renderAll();
-  toast(field === "avatar" ? "Profile picture removed." : "Wall picture reset.");
+  toast("Removed image.");
 }
 
-function renderAll() {
-  applyVisuals();
-  const lv = getLevelInfo();
-  document.getElementById("hdrLvl").textContent = `Lv.${lv.lvl}`;
-  document.getElementById("hdrXP").textContent = state.xp;
-  document.getElementById("hdrStars").textContent = state.stars;
-  document.getElementById("hdrCards").textContent = totalCardCount();
-  renderStream();
-  renderCards();
-  renderCity();
-  renderGamesTags();
-  renderBook();
-  renderShop();
-  renderMe();
+/* --- MISSIONS --- */
+function updateCountdown() {
+  const now = new Date();
+  const tom = new Date(now); tom.setHours(24,0,0,0);
+  const diff = Math.max(0, Math.floor((tom - now)/1000));
+  const h = String(Math.floor(diff/3600)).padStart(2,"0");
+  const m = String(Math.floor((diff%3600)/60)).padStart(2,"0");
+  const s = String(diff%60).padStart(2,"0");
+  const el = document.getElementById("resetTimer");
+  if (el) el.textContent = `${h}:${m}:${s}`;
+  const cEl = document.getElementById("cityResetTimer");
+  if (cEl) cEl.textContent = `Resets in ${h}h ${m}m`;
 }
+setInterval(updateCountdown, 1000);
 
-/* --- STREAM --- */
-function renderStream() {
+function renderMissions() {
+  updateCountdown();
   const lvl = Math.min(state.level, 2);
   const missions = MISSION_LEVELS[lvl];
   const allDone = state.claimedLevels.every(Boolean);
-  document.getElementById("lvlTitle").textContent = allDone ? "All 18 Songs Complete Today!" : `Level ${lvl+1} of 3`;
-  document.getElementById("lvlBadge").textContent = allDone ? "Completed" : "Active";
-  for (let i=0;i<3;i++) {
-    const ch = document.getElementById("chip"+(i+1));
-    ch.className = "lvl-chip" + (state.claimedLevels[i] ? " done" : (i===lvl ? " current" : ""));
-  }
-  const list = document.getElementById("missionList");
-  list.innerHTML = missions.map((m, idx) => {
-    const c = Math.min(state.counts[idx] || 0, m.goal);
-    const pct = Math.round((c / m.goal) * 100);
-    return `<div style="margin-bottom:9px;">
-      <div class="row" style="font-size:13px;font-weight:700;">
-        <span>Play "${m.song}"</span>
-        <span style="text-align:right;color:${c>=m.goal?'#6ee7b7':'#cbd5e1'}">${c}/${m.goal}</span>
+
+  document.getElementById("misLvlTag").textContent = allDone ? "ALL CLEAR" : `L${lvl+1}`;
+  let doneCount = 0, pctSum = 0;
+
+  document.getElementById("missionCardsWrap").innerHTML = missions.map((m, idx) => {
+    const cur = Math.min(state.counts[idx] || 0, m.goal);
+    const pct = Math.round((cur / m.goal) * 100);
+    const isDone = cur >= m.goal;
+    if (isDone) doneCount++;
+    pctSum += pct;
+    return `<div class="mission-card ${isDone ? 'done' : ''}">
+      <div class="m-top">
+        <div class="m-ico">${isDone ? '✓' : '🎵'}</div>
+        <div style="flex:1;">
+          <div class="m-title"><span>Listen to ${m.song}</span><span class="m-badge">L${lvl+1}</span></div>
+          <div class="m-sub">Stream ${m.song} ${m.goal} times today</div>
+        </div>
       </div>
-      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div class="m-stats"><span class="cnt">${cur} / ${m.goal} streams</span><span>${pct}%</span></div>
+      <div class="p-wrap"><div class="p-fill ${isDone ? 'green' : 'orange'}" style="width:${pct}%"></div></div>
     </div>`;
   }).join("");
 
-  const ready = !allDone && missions.every((m, i) => (state.counts[i]||0) >= m.goal);
-  document.getElementById("btnClaimLevel").disabled = !ready;
-  document.getElementById("commBar").style.width = Math.min(100, 84 + totalCardCount()*0.2) + "%";
-  document.getElementById("syncStatus").textContent = state.lastSync ? `Synced: ${state.lastSync}` : "Not synced yet";
+  const lvlPct = Math.round(pctSum / missions.length);
+  document.getElementById("misCountFrac").textContent = `${doneCount}/${missions.length}`;
+  document.getElementById("misProgressLbl").textContent = `Level ${lvl+1} progress`;
+  document.getElementById("misProgressPct").textContent = `${lvlPct}%`;
+  document.getElementById("misLevelBar").style.width = `${lvlPct}%`;
+  document.getElementById("btnClaimLevel").disabled = allDone || doneCount < missions.length;
+  document.getElementById("syncStatusText").textContent = state.lastSync ? `Synced ${state.lastSync}` : "ListenBrainz Ready";
 }
 
-async function syncStreams() {
-  if (!state.lbUser.trim()) {
-    toast("Add your ListenBrainz username in the Me tab first!");
-    return;
-  }
-  const btn = document.getElementById("btnVerifyStreams");
-  btn.disabled = true; btn.textContent = "Checking...";
-  try {
-    const res = await fetch(`https://api.listenbrainz.org/1/user/${encodeURIComponent(state.lbUser.trim())}/listens?count=100`);
-    if (!res.ok) throw new Error("User not found");
-    const data = await res.json();
-    const listens = data?.payload?.listens || [];
-    const midnight = new Date(); midnight.setHours(0,0,0,0);
-    const startSec = Math.floor(midnight.getTime()/1000);
-    const todayTracks = listens
-      .filter(l => l.listened_at >= startSec)
-      .map(l => (l.track_metadata?.track_name || "").toLowerCase());
-
-    const lvl = Math.min(state.level, 2);
-    MISSION_LEVELS[lvl].forEach((m, idx) => {
-      const hits = todayTracks.filter(t => m.keys.some(k => t.includes(k))).length;
-      state.counts[idx] = Math.max(state.counts[idx] || 0, hits);
-    });
-    state.lastSync = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
-    save(); renderStream();
-    toast("Synced today's ListenBrainz streams!");
-  } catch (e) {
-    toast("Could not reach ListenBrainz username.");
-  } finally {
-    btn.disabled = false; btn.textContent = "🔄 Sync ListenBrainz";
-  }
+function previewMissions() {
+  document.getElementById("modalBody").innerHTML = `
+    <h3 style="margin-bottom:8px;">👁️ All 18 Daily Songs</h3>
+    ${MISSION_LEVELS.map((lv, i) => `
+      <div style="margin-bottom:10px;">
+        <div class="pill-tag" style="display:inline-block;margin-bottom:6px;">Level ${i+1}</div>
+        ${lv.map(m => `<div style="font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+          <span>${m.song}</span><strong>${m.goal}x</strong>
+        </div>`).join("")}
+      </div>
+    `).join("")}
+  `;
+  document.getElementById("modalBg").classList.add("show");
 }
 
-function practiceTick() {
-  if (state.claimedLevels.every(Boolean)) return toast("All 3 levels already done today!");
+function practiceMissionTick() {
+  if (state.claimedLevels.every(Boolean)) return toast("All 3 levels cleared today!");
   const lvl = Math.min(state.level, 2);
   MISSION_LEVELS[lvl].forEach((m, i) => {
     if ((state.counts[i]||0) < m.goal) state.counts[i] = (state.counts[i]||0) + 1;
   });
-  save(); renderStream();
+  save(); renderMissions();
 }
 
 function claimLevel() {
@@ -1036,351 +1144,10 @@ function claimLevel() {
   state.claimedLevels[lvl] = true;
   state.stars += 30;
   state.xp += 100;
+  state.missionsClearedTotal = (state.missionsClearedTotal || 0) + 1;
   if (state.level < 2) {
     state.level += 1;
-    state.counts = [0,0,0,0,0,0];
-  }
-  const card = pullRandomCard(lvl === 2 ? "RARE" : "ANY");
-  save(); renderAll();
-  showCardModal(card, `Level ${lvl+1} Clear! (+100 ⚡ XP, +30 ⭐)`);
-}
-
-/* --- CARDS --- */
-function pullRandomCard(mode = "ANY", biasName = null) {
-  let pool = CARD_CATALOG;
-  if (mode === "HOLO") pool = pool.filter(c => c.rare === "HOLO");
-  else if (mode === "RARE") pool = pool.filter(c => c.rare !== "COMMON");
-  else if (mode === "BIAS" && biasName) pool = pool.filter(c => c.member === biasName);
-  else if (mode === "NEW") {
-    const missing = pool.filter(c => !(state.cards[c.id] > 0));
-    if (missing.length) pool = missing;
-    else pool = pool.filter(c => c.rare !== "COMMON");
-  }
-  const picked = pool[Math.floor(Math.random() * pool.length)];
-  state.cards[picked.id] = (state.cards[picked.id] || 0) + 1;
-  return picked;
-}
-
-function cardHTML(card, qty, locked=false) {
-  const mem = MEMBERS.find(m => m.name === card.member);
-  const isHolo = card.rare === "HOLO" && !locked;
-  return `<div class="pc ${locked?'locked':''} ${isHolo?'holo':''}" style="background:${mem.grad}" onclick="${locked ? '' : `openCardView('${card.id}')`}">
-    ${qty > 1 ? `<div class="pc-qty">x${qty}</div>` : ''}
-    <div class="pc-top"><span>${card.rare}</span><span>${mem.skzoo.split(' ')[0]}</span></div>
-    <div class="pc-emoji">${locked ? '🔒' : mem.skzoo.split(' ')[0]}</div>
-    <div class="pc-bottom">
-      <div class="pc-name">${locked ? '???' : card.member}</div>
-      <div class="pc-era">${locked ? card.era : card.title}</div>
-    </div>
-  </div>`;
-}
-
-function renderCards() {
-  document.getElementById("statUnique").textContent = `${uniqueCardCount()}/${CARD_CATALOG.length}`;
-  document.getElementById("statTotal").textContent = totalCardCount();
-  document.getElementById("statDupes").textContent = totalDupes();
-
-  const fm = document.getElementById("filterMember").value;
-  const fe = document.getElementById("filterEra").value;
-  const fr = document.getElementById("filterRare").value;
-  const fd = document.getElementById("filterDupes").value;
-
-  const owned = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0)
-    .filter(c => fm==="ALL" || c.member===fm)
-    .filter(c => fe==="ALL" || c.era===fe)
-    .filter(c => fr==="ALL" || c.rare===fr)
-    .filter(c => fd==="ALL" || (state.cards[c.id]||0) > 1);
-
-  const grid = document.getElementById("myCardsGrid");
-  grid.innerHTML = owned.length
-    ? owned.map(c => cardHTML(c, state.cards[c.id])).join("")
-    : `<p class="sub" style="grid-column:1/-1;">No matching photocards yet. Complete missions or play games!</p>`;
-}
-
-function showCardModal(card, heading) {
-  const mem = MEMBERS.find(m => m.name === card.member);
-  document.getElementById("modalBody").innerHTML = `
-    <div style="font-size:13px;font-weight:800;color:#fcd34d;margin-bottom:10px;">${heading}</div>
-    <div style="max-width:170px;margin:0 auto 12px;">${cardHTML(card, state.cards[card.id] || 1)}</div>
-    <div style="font-weight:800;font-size:16px;">${card.member} · ${card.title}</div>
-    <div style="font-size:12px;color:var(--muted);margin:4px 0 8px;">${card.era} · ${card.rare}</div>
-    <div style="font-size:13px;font-style:italic;background:#0d0d16;padding:10px;border-radius:10px;border:1px solid var(--border);">"${mem.quote}"</div>
-  `;
-  document.getElementById("modalBg").classList.add("show");
-}
-function openCardView(id) {
-  const card = CARD_CATALOG.find(c => c.id === id);
-  if (card) showCardModal(card, `Owned: x${state.cards[id]}`);
-}
-function closeModal() { document.getElementById("modalBg").classList.remove("show"); }
-
-/* --- MV SET CITY --- */
-function renderCity() {
-  const dupes = totalDupes();
-  document.getElementById("cityDupes").textContent = `${dupes} Dupes Ready`;
-  let xp = 0, stars = 0, cards = 0;
-  MV_SETS.forEach(b => { if (state.cityBuilt.includes(b.id)) { xp += b.xp; stars += b.stars; cards += b.cards; } });
-  document.getElementById("cityYield").textContent = `Daily Rewards: +${xp} ⚡ XP · +${cards} 🃏 PCs · +${stars} ⭐`;
-  document.getElementById("btnCollectCity").disabled = (state.cityBuilt.length === 0 || state.cityClaimDay === TODAY);
-
-  document.getElementById("cityList").innerHTML = MV_SETS.map(b => {
-    const built = state.cityBuilt.includes(b.id);
-    return `<div class="box">
-      <div class="box-head">
-        <strong>${b.icon} ${b.name}</strong>
-        <span class="tag ${built?'green':'gold'}">${built ? 'Built' : `${b.cost} Dupes`}</span>
-      </div>
-      <p class="sub" style="margin-bottom:8px;">${b.desc}</p>
-      <button class="btn ${built?'sec':''}" ${built || dupes < b.cost ? 'disabled':''} onclick="buildCity('${b.id}')">
-        ${built ? '✓ Active in MV City' : `Build MV Set (${b.cost} Dupes)`}
-      </button>
-    </div>`;
-  }).join("");
-}
-
-function buildCity(id) {
-  const b = MV_SETS.find(x => x.id === id);
-  if (!b || state.cityBuilt.includes(id) || totalDupes() < b.cost) return;
-  let left = b.cost;
-  for (const cid of Object.keys(state.cards)) {
-    while (state.cards[cid] > 1 && left > 0) {
-      state.cards[cid] -= 1;
-      left--;
-    }
-  }
-  state.cityBuilt.push(id);
-  state.xp += 50;
-  save(); renderAll();
-  toast(`Built ${b.name}! (+50 XP)`);
-}
-
-function collectCity() {
-  if (state.cityClaimDay === TODAY) return;
-  let xp = 0, stars = 0, cards = 0;
-  MV_SETS.forEach(b => { if (state.cityBuilt.includes(b.id)) { xp += b.xp; stars += b.stars; cards += b.cards; } });
-  state.xp += xp;
-  state.stars += stars;
-  state.cityClaimDay = TODAY;
-  let lastCard = null;
-  for (let i=0;i<cards;i++) lastCard = pullRandomCard();
-  save(); renderAll();
-  if (lastCard) showCardModal(lastCard, `MV City Rewards: +${xp} ⚡ XP, +${cards} PCs & +${stars} ⭐!`);
-  else toast(`Collected +${xp} XP & +${stars} ⭐!`);
-}
-
-/* --- GAMES --- */
-function renderGamesTags() {
-  ["domino","question","mirror","sound","view"].forEach(g => {
-    const el = document.getElementById("gTag-"+g);
-    const won = state.gamesWon[g];
-    el.textContent = won ? "Won Today ✓" : "Reward Ready";
-    el.className = "tag " + (won ? "green" : "");
-  });
-}
-function winGame(gName) {
-  const first = !state.gamesWon[gName];
-  state.gamesWon[gName] = true;
-  if (first) {
-    state.stars += 25;
-    state.xp += 40;
-    const card = pullRandomCard();
-    save(); renderAll();
-    closeGame();
-    showCardModal(card, `You Won ${gName.toUpperCase()}! (+40 ⚡ XP, +25 ⭐)`);
-  } else {
-    save(); renderAll(); closeGame();
-    toast("Nice win! (Daily reward already claimed today)");
-  }
-}
-function closeGame() {
-  document.getElementById("gameStage").style.display = "none";
-  document.getElementById("gameMenu").style.display = "block";
-}
-
-function startGame(type) {
-  document.getElementById("gameMenu").style.display = "none";
-  document.getElementById("gameStage").style.display = "block";
-  const c = document.getElementById("gameContainer");
-
-  if (type === "domino") {
-    const icons = ["🐺","🐰","🐷","🥟","🐿️","🐥","🐶","🦊"];
-    const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
-    let open = [], matched = 0, lock = false;
-    c.innerHTML = `<h3>🎲 Domino · SKZOO Match</h3><p class="sub">Find all 8 pairs!</p><div class="mem-grid" id="memGrid"></div>`;
-    const grid = document.getElementById("memGrid");
-    deck.forEach((ico) => {
-      const btn = document.createElement("button");
-      btn.className = "mem-card"; btn.textContent = "❓";
-      btn.onclick = () => {
-        if (lock || btn.classList.contains("open") || btn.classList.contains("matched")) return;
-        btn.textContent = ico; btn.classList.add("open");
-        open.push({ btn, ico });
-        if (open.length === 2) {
-          lock = true;
-          setTimeout(() => {
-            if (open[0].ico === open[1].ico) {
-              open.forEach(o => { o.btn.classList.remove("open"); o.btn.classList.add("matched"); });
-              matched++;
-              if (matched === 8) winGame("domino");
-            } else {
-              open.forEach(o => { o.btn.textContent = "❓"; o.btn.classList.remove("open"); });
-            }
-            open = []; lock = false;
-          }, 550);
-        }
-      };
-      grid.appendChild(btn);
-    });
-  }
-
-  if (type === "question") {
-    const qs = [
-      { q: "Which 3 members make up Stray Kids' producing unit 3RACHA?", a: ["Bang Chan, Changbin, HAN","Lee Know, Hyunjin, Felix","Seungmin, I.N, Bang Chan"], ok: 0 },
-      { q: "What is Stray Kids' 2026 Japanese mini album called?", a: ["GIANT","SUIATSU","CIRCUS"], ok: 1 },
-      { q: "Which 2026 album features the title track 'Irreplaceable'?", a: ["SKZ-REPLAY 2026 Pt.2","THIS & THAT","KARMA"], ok: 0 },
-      { q: "Which pre-release single came out before THIS & THAT?", a: ["FARMING","RUN IT","TEMPLE"], ok: 1 },
-      { q: "Who is represented by the SKZOO mascot BbokAri?", a: ["HAN","Felix","Hyunjin"], ok: 1 }
-    ];
-    let qi = 0, score = 0;
-    function drawQ() {
-      const cur = qs[qi];
-      c.innerHTML = `<h3>❓ Question (${qi+1}/5)</h3><p style="font-weight:700;">${cur.q}</p>` +
-        cur.a.map((opt, idx) => `<button class="btn sec" style="margin-bottom:8px;" onclick="ansQ(${idx})">${opt}</button>`).join("");
-    }
-    window.ansQ = (idx) => {
-      if (idx === qs[qi].ok) score++;
-      qi++;
-      if (qi < qs.length) drawQ();
-      else if (score >= 4) winGame("question");
-      else { toast(`Scored ${score}/5 — need 4/5 to win!`); closeGame(); }
-    };
-    drawQ();
-  }
-
-  if (type === "mirror") {
-    const words = ["MIROH","BLEEP","CREED","FELIX","SKZOO","KARMA","GHOST","SOUND","SLASH","STAYS"];
-    const target = words[Math.floor(Math.random()*words.length)];
-    let guesses = [];
-    function drawW() {
-      let html = `<h3>🪞 Mirror · SKZ-dle</h3><p class="sub">Guess the 5-letter Stray Kids word (${6-guesses.length} left).</p><div class="wordle-grid">`;
-      for (let r=0;r<6;r++) {
-        html += `<div class="wordle-row">`;
-        const g = guesses[r] || "";
-        for (let i=0;i<5;i++) {
-          const ch = g[i] || "";
-          let cls = "";
-          if (g) {
-            if (ch === target[i]) cls = "correct";
-            else if (target.includes(ch)) cls = "present";
-            else cls = "absent";
-          }
-          html += `<div class="w-cell ${cls}">${ch}</div>`;
-        }
-        html += `</div>`;
-      }
-      html += `</div><div class="row"><input id="wInp" maxlength="5" placeholder="5 letters..." style="margin:0;text-transform:uppercase;"/><button class="btn sm" onclick="subW()">Guess</button></div>`;
-      c.innerHTML = html;
-    }
-    window.subW = () => {
-      const val = document.getElementById("wInp").value.trim().toUpperCase();
-      if (val.length !== 5) return toast("Enter exactly 5 letters!");
-      guesses.push(val);
-      if (val === target) return winGame("mirror");
-      if (guesses.length >= 6) { toast(`Answer was ${target}!`); return closeGame(); }
-      drawW();
-    };
-    drawW();
-  }
-
-  if (type === "sound") {
-    const tracks = ["SUIATSU","FARMING","VOLCANO","IRREPLACEABLE","RUN IT","MANIAC","TEMPLE"];
-    let round = 0;
-    function drawS() {
-      const word = tracks[Math.floor(Math.random()*tracks.length)];
-      const scram = word.replace(/\s/g,"").split("").sort(()=>Math.random()-0.5).join(" ");
-      c.innerHTML = `<h3>🔊 The Sound (${round+1}/3)</h3><p class="sub">Unscramble this Stray Kids song:</p>
-        <div style="font-size:20px;font-weight:900;letter-spacing:2px;text-align:center;padding:12px;background:#0d0d16;border-radius:12px;margin-bottom:10px;">${scram}</div>
-        <input id="sInp" placeholder="Type song title..." />
-        <button class="btn" onclick="subS('${word}')">Submit</button>`;
-    }
-    window.subS = (ans) => {
-      const val = document.getElementById("sInp").value.trim().toUpperCase();
-      if (val === ans) {
-        round++;
-        if (round >= 3) winGame("sound");
-        else { toast("Correct! Next song..."); drawS(); }
-      } else toast("Not quite, try again!");
-    };
-    drawS();
-  }
-
-  if (type === "view") {
-    const mvs = [
-      { clues: ["👨‍🍳 5-star Michelin kitchen set", "⚡ 'DU DU DU DU DU DU'", "📅 2020 iconic viral hit"], ans: ["God's Menu","S-Class","MANIAC"], ok: 0 },
-      { clues: ["🌊 Deep-sea water pressure concept", "🎷 Jazz-meets-rock sound", "📅 Nov 2026 Japanese mini album"], ans: ["Hollow","SUIATSU","GIANT"], ok: 1 },
-      { clues: ["❄️ Winter memories & nostalgia", "🎂 Recreating survival show sets", "📅 Dec 2026 SKZ-REPLAY Pt.2"], ans: ["Irreplaceable","This & That","RUN IT"], ok: 0 }
-    ];
-    const pick = mvs[Math.floor(Math.random()*mvs.length)];
-    c.innerHTML = `<h3>👁️ The View · MV Set Guesser</h3><p class="sub">Which Stray Kids Music Video fits these clues?</p>
-      <div style="background:#0d0d16;padding:12px;border-radius:12px;margin-bottom:12px;line-height:1.7;font-size:14px;">
-        ${pick.clues.map(cl=>`<div>• ${cl}</div>`).join("")}
-      </div>` +
-      pick.ans.map((o,i)=>`<button class="btn sec" style="margin-bottom:8px;" onclick="${i===pick.ok ? `winGame('view')` : `toast('Wrong MV!');closeGame()`}">${o}</button>`).join("");
-  }
-}
-
-/* --- PHOTOBOOK / TRADE / VOTE --- */
-function renderBook() {
-  document.getElementById("binderCount").textContent = `${uniqueCardCount()} / ${CARD_CATALOG.length}`;
-
-  const eras = ["SKZ-REPLAY 2026 Pt.2", "THIS & THAT", "SUIATSU", "SKZOO"];
-  document.getElementById("photobookSections").innerHTML = eras.map(era => {
-    const cards = CARD_CATALOG.filter(c => c.era === era);
-    const have = cards.filter(c => (state.cards[c.id]||0) > 0).length;
-    return `<div style="margin-bottom:14px;">
-      <div class="box-head"><strong>${era}</strong><span class="tag">${have} / ${cards.length}</span></div>
-      <div class="pc-grid">${cards.map(c => cardHTML(c, state.cards[c.id]||0, !(state.cards[c.id]>0))).join("")}</div>
-    </div>`;
-  }).join("");
-
-  const voted = state.votedDay === TODAY;
-  document.getElementById("btnVote").disabled = voted;
-  document.getElementById("voteTag").textContent = voted ? "Claimed Today ✓" : "+1 PC & +30 XP";
-
-  const dupes = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 1);
-  const sel = document.getElementById("tradeSelect");
-  sel.innerHTML = dupes.length
-    ? dupes.map(c => `<option value="${c.id}">${c.member} - ${c.title} (x${state.cards[c.id]})</option>`).join("")
-    : `<option value="">No duplicates to trade</option>`;
-}
-
-function claimVote() {
-  if (state.votedDay === TODAY) return;
-  state.votedDay = TODAY;
-  state.stars += 20;
-  state.xp += 30;
-  const card = pullRandomCard();
-  save(); renderAll();
-  showCardModal(card, "Daily Vote Verified! (+30 ⚡ XP, +20 ⭐)");
-}
-
-function makeTradeCode() {
-  const id = document.getElementById("tradeSelect").value;
-  if (!id || (state.cards[id]||0) < 2) return toast("Need at least 2 of a card to trade!");
-  state.cards[id] -= 1;
-  const nonce = Math.random().toString(36).slice(2,6).toUpperCase();
-  const code = `SKZ-TRADE-${id}-${nonce}`;
-  save(); renderAll();
-  document.getElementById("tradeOut").textContent = `Send to friend: ${code}`;
-  toast("Trade code created!");
-}
-
-function redeemTradeCode() {
-  const raw = document.getElementById("tradeIn").value.trim();
-  const parts = raw.split("-");
-  if (parts.length !== 4 || parts[0] !== "SKZ" || parts[1] !== "TRADE") return toast("Invalid trade code.");
-  const cid = parts[2];
-  const card = CARD_CATALOG.find(c =>
+    state.counts = [0,0,0,0,0,0
 ...
 
 [Message clipped]  View entire message
