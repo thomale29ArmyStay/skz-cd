@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SKZ-CD · Stay Streaming & Cards</title>
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --card: #151521;
+      --card2: #1d1d2e;
+      --border: rgba(255,255,255,0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #e11d48;
+      --red-glow: rgba(225,29,72,0.35);
+      --gold: #f59e0b;
+      --green: #10b981;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: #050509;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 78px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,11,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      font-size: 18px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--red), #9f1239);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 0 12px var(--red-glow);
+    }
+    .top-stats {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    main {
+      padding: 14px;
+      flex: 1;
+    }
+    .tab-page { display: none; animation: fadeIn 0.18s ease; }
+    .tab-page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    h2 { margin: 0 0 4px; font-size: 21px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(225,29,72,0.18);
+      color: #fda4af;
+      border: 1px solid rgba(225,29,72,0.35);
+    }
+    .tag.gold { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    .tag.green { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .tag.purple { background: rgba(139,92,246,0.18); color: #c4b5fd; border-color: rgba(139,92,246,0.35); }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), #be123c);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
+    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn.sm { padding: 8px 11px; font-size: 12px; width: auto; }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+
+    .progress-wrap {
+      background: #0a0a10;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .levels { display: flex; gap: 6px; margin: 10px 0 12px; }
+    .lvl-chip {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 10px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .lvl-chip.done { background: rgba(16,185,129,0.18); border-color: var(--green); color: #6ee7b7; }
+    .lvl-chip.current { border-color: var(--red); color: #fff; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d0d16;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Photocard Grid */
+    .pc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .pc {
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      transition: transform 0.15s;
+      user-select: none;
+    }
+    .pc:active { transform: scale(0.96); }
+    .pc.locked {
+      background: #12121b !important;
+      border: 1px dashed rgba(255,255,255,0.14);
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+    .pc.holo::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.32) 50%, transparent 65%);
+      animation: holoShine 3.2s infinite linear;
+      pointer-events: none;
+    }
+    @keyframes holoShine {
+      0% { transform: translateX(-60%) translateY(-20%); }
+      100% { transform: translateX(60%) translateY(20%); }
+    }
+    .pc-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; z-index: 1; }
+    .pc-emoji { font-size: 32px; text-align: center; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+    .pc-bottom { z-index: 1; }
+    .pc-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
+    .pc-era { font-size: 9px; opacity: 0.85; }
+    .pc-qty {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.72);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(15,15,24,0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .nav-btn span.ico { font-size: 17px; }
+    .nav-btn.active { color: #fff; background: rgba(225,29,72,0.18); }
+
+    /* Mini-Games */
+    .wordle-grid { display: grid; gap: 6px; margin: 10px 0; }
+    .wordle-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .w-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      background: #0d0d16;
+    }
+    .w-cell.correct { background: var(--green); border-color: var(--green); }
+    .w-cell.present { background: var(--gold); color: #111; border-color: var(--gold); }
+    .w-cell.absent { background: #272738; color: #94a3b8; }
+
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    .mem-card {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .mem-card.open { background: rgba(225,29,72,0.22); border-color: var(--red); }
+    .mem-card.matched { background: rgba(16,185,129,0.2); border-color: var(--green); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="brand-badge">SKZ-CD</span>
+      <span>STAY APP</span>
+    </div>
+    <div class="top-stats">
+      <div class="pill">⭐ <span id="hdrStars">0</span></div>
+      <div class="pill">🃏 <span id="hdrCards">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. STREAM -->
+    <section id="tab-stream" class="tab-page active">
+      <h2>Daily Streaming</h2>
+      <p class="sub">Complete 3 levels of Stray Kids missions to pull digital photocards.</p>
+
+      <div class="box">
+        <div class="box-head">
+          <strong>🔥 STAY Community Goal</strong>
+          <span class="tag gold">SKZ-REPLAY 2026 Pt.2</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="commBar"></div></div>
+        <div class="row" style="font-size:12px;color:var(--muted);">
+          <span id="commText">42,180 / 50,000 tracked plays</span>
+          <span style="text-align:right;" id="syncStatus">Not synced today</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <strong id="lvlTitle">Level 1 of 3 · Warm Up</strong>
+          <span class="tag" id="lvlBadge">Active</span>
+        </div>
+        <div class="levels">
+          <div class="lvl-chip current" id="chip1">Level 1</div>
+          <div class="lvl-chip" id="chip2">Level 2</div>
+          <div class="lvl-chip" id="chip3">Level 3</div>
+        </div>
+        <div id="missionList"></div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn" id="btnVerifyStreams" onclick="syncStreams()">🔄 Sync ListenBrainz</button>
+          <button class="btn sec sm" onclick="practiceTick()">+1 Practice</button>
+        </div>
+        <button class="btn green" id="btnClaimLevel" style="margin-top:8px;" disabled onclick="claimLevel()">🎁 Claim Level Card</button>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>🎧 Quick Stream Links</strong><span class="tag green">Counts toward missions</span></div>
+        <div class="row">
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://open.spotify.com/search/Stray%20Kids%20Irreplaceable">Spotify</a>
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.apple.com/search?term=Stray%20Kids%20Irreplaceable">Apple Music</a>
+          <a class="btn sec sm" style="text-decoration:none;text-align:center;" target="_blank" href="https://music.youtube.com/search?q=Stray+Kids+Irreplaceable">YT Music</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CARDS -->
+    <section id="tab-cards" class="tab-page">
+      <h2>My Photocard Pulls</h2>
+      <p class="sub">Tap any card to flip it & read the member message. Holo cards shine!</p>
+      <div class="box">
+        <div class="row">
+          <select id="filterMember" onchange="renderCards()">
+            <option value="ALL">All Members</option>
+            <option>Bang Chan</option><option>Lee Know</option><option>Changbin</option>
+            <option>Hyunjin</option><option>HAN</option><option>Felix</option>
+            <option>Seungmin</option><option>I.N</option>
+          </select>
+          <select id="filterEra" onchange="renderCards()">
+            <option value="ALL">All Eras</option>
+            <option>SKZ-REPLAY 2026</option><option>THIS & THAT</option>
+            <option>DO IT</option><option>KARMA</option><option>SKZOO</option>
+          </select>
+        </div>
+      </div>
+      <div class="pc-grid" id="myCardsGrid"></div>
+    </section>
+
+    <!-- 3. CITY (District 9 / SKZOO Town) -->
+    <section id="tab-city" class="tab-page">
+      <h2>District 9 · SKZOO Town</h2>
+      <p class="sub">Spend duplicate photocards to build landmarks that generate daily Stars & PCs!</p>
+
+      <div class="box">
+        <div class="box-head">
+          <strong>🏙️ Your Town Stats</strong>
+          <span class="tag purple" id="cityDupes">0 Dupes Ready</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="cityYield">
+          Daily Income: +0 ⭐ Stars · +0 🃏 Cards
+        </div>
+        <button class="btn gold" id="btnCollectCity" onclick="collectCity()">✨ Collect Daily Town Rewards</button>
+      </div>
+
+      <div id="cityList"></div>
+    </section>
+
+    <!-- 4. GAMES -->
+    <section id="tab-games" class="tab-page">
+      <h2>SKZ Arcade</h2>
+      <p class="sub">Win each game once a day to earn a bonus photocard + Stars!</p>
+
+      <div id="gameMenu">
+        <div class="box">
+          <div class="box-head"><strong>🎲 Domino · SKZOO Memory</strong><span class="tag" id="gTag-domino">Reward Ready</span></div>
+          <p class="sub" style="margin-bottom:8px;">Match all 8 SKZOO mascot pairs.</p>
+          <button class="btn" onclick="startGame('domino')">Play Domino</button>
+        </div>
+        <div class="box">
+          <div class="box-head"><strong>❓ Question · STAY Trivia</strong><span class="tag" id="gTag-question">Reward Ready</span></div>
+          <p class="sub" style="margin-bottom:8px;">Score 4/5 on Stray Kids lore & music.</p>
+          <button class="btn" onclick="startGame('question')">Play Question</button>
+        </div>
+        <div class="box">
+          <div class="box-head"><strong>🪞 Mirror · SKZ-dle (5 Letters)</strong><span class="tag" id="gTag-mirror">Reward Ready</span></div>
+          <p class="sub" style="margin-bottom:8px;">Guess the 5-letter SKZ word in 6 tries.</p>
+          <button class="btn" onclick="startGame('mirror')">Play Mirror</button>
+        </div>
+        <div class="box">
+          <div class="box-head"><strong>🔊 The Sound · Title Scramble</strong><span class="tag" id="gTag-sound">Reward Ready</span></div>
+          <p class="sub" style="margin-bottom:8px;">Unscramble 3 iconic Stray Kids songs.</p>
+          <button class="btn" onclick="startGame('sound')">Play The Sound</button>
+        </div>
+        <div class="box">
+          <div class="box-head"><strong>👁️ The View · MV Clue Guesser</strong><span class="tag" id="gTag-view">Reward Ready</span></div>
+          <p class="sub" style="margin-bottom:8px;">Identify the Stray Kids Music Video from clues.</p>
+          <button class="btn" onclick="startGame('view')">Play The View</button>
+        </div>
+      </div>
+
+      <div id="gameStage" style="display:none;">
+        <button class="btn sec sm" style="margin-bottom:10px;" onclick="closeGame()">← Back to Games</button>
+        <div class="box" id="gameContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. BOOK (Binder + Trading + Voting) -->
+    <section id="tab-book" class="tab-page">
+      <h2>Binder, Trades & Voting</h2>
+      <p class="sub">Track your full collection, swap dupes with STAYs, and claim daily voting PCs.</p>
+
+      <div class="box">
+        <div class="box-head"><strong>🏆 Daily Voting Check-In</strong><span class="tag gold" id="voteTag">+1 PC Today</span></div>
+        <p class="sub" style="margin-bottom:8px;">Voted for Stray Kids on music shows / award polls today?</p>
+        <button class="btn" id="btnVote" onclick="claimVote()">🗳️ Confirm Daily Vote (+1 PC)</button>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>🤝 Friend Trade Post</strong><span class="tag purple">Dupe Swap</span></div>
+        <p class="sub" style="margin-bottom:8px;">Send a duplicate card code to a fellow STAY, or redeem theirs:</p>
+        <div class="row" style="margin-bottom:6px;">
+          <select id="tradeSelect" style="margin:0;"></select>
+          <button class="btn sm" onclick="makeTradeCode()">Make Code</button>
+        </div>
+        <div id="tradeOut" style="font-size:12px;color:#fcd34d;margin-bottom:8px;word-break:break-all;"></div>
+        <div class="row">
+          <input id="tradeIn" placeholder="Paste friend's SKZ-TRADE-... code" style="margin:0;" />
+          <button class="btn green sm" onclick="redeemTradeCode()">Claim</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>📖 Full Photocard Binder</strong><span class="tag" id="binderCount">0 / 24</span></div>
+        <div class="pc-grid" id="binderGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. SHOP -->
+    <section id="tab-shop" class="tab-page">
+      <h2>STAY Card Shop</h2>
+      <p class="sub">Spend ⭐ STAY Stars earned from streams, games, and District 9.</p>
+
+      <div class="box">
+        <div class="box-head"><strong>💿 Standard Era Pack</strong><span class="tag gold">50 ⭐</span></div>
+        <p class="sub" style="margin-bottom:8px;">1 random SKZ card (chance of Holo).</p>
+        <button class="btn gold" onclick="buyPack('std', 50)">Buy Pack (50 ⭐)</button>
+      </div>
+      <div class="box">
+        <div class="box-head"><strong>💘 Bias Selector Ticket</strong><span class="tag">110 ⭐</span></div>
+        <p class="sub" style="margin-bottom:8px;">Guaranteed card of your chosen Bias (<span id="shopBiasName">Bang Chan</span>)!</p>
+        <button class="btn" onclick="buyPack('bias', 110)">Buy Bias Card (110 ⭐)</button>
+      </div>
+      <div class="box">
+        <div class="box-head"><strong>✨ Guaranteed Holo Foil Pack</strong><span class="tag purple">160 ⭐</span></div>
+        <p class="sub" style="margin-bottom:8px;">1 guaranteed Rare Holographic SKZ card.</p>
+        <button class="btn" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="buyPack('holo', 160)">Buy Holo Pack (160 ⭐)</button>
+      </div>
+    </section>
+
+    <!-- 7. ME -->
+    <section id="tab-me" class="tab-page">
+      <h2>STAY Profile</h2>
+      <p class="sub">Connect ListenBrainz so the Stream tab counts your real Spotify / Apple Music plays.</p>
+
+      <div class="box">
+        <div class="box-head"><strong id="meGreeting">STAY</strong><span class="tag" id="meSkzoo">🐺 Wolf Chan</span></div>
+        <label style="font-size:12px;color:var(--muted);">Your Nickname</label>
+        <input id="inpNick" placeholder="e.g. Stay8" />
+        <label style="font-size:12px;color:var(--muted);">Your Bias</label>
+        <select id="inpBias">
+          <option>Bang Chan</option><option>Lee Know</option><option>Changbin</option>
+          <option>Hyunjin</option><option>HAN</option><option>Felix</option>
+          <option>Seungmin</option><option>I.N</option>
+        </select>
+        <label style="font-size:12px;color:var(--muted);">ListenBrainz Username (for real stream verification)</label>
+        <input id="inpLB" placeholder="e.g. my_listenbrainz_name" />
+        <button class="btn" onclick="saveProfile()">💾 Save Profile</button>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>📲 Install as App on Phone</strong><span class="tag green">No App Store</span></div>
+        <p class="sub" style="margin-bottom:0;">
+          In Chrome (Android), tap <strong>⋮ → Add to Home screen / Install app</strong>.<br>
+          In Safari (iPhone), tap <strong>Share → Add to Home Screen</strong>.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>⚠️ Unofficial Fan Project</strong></div>
+        <p class="sub" style="margin-bottom:8px;">Non-commercial STAY fan app. Not affiliated with JYP Entertainment or Stray Kids.</p>
+        <button class="btn sec sm" onclick="resetSave()">Reset My Data</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="goTab('stream',this)"><span class="ico">🎧</span>Stream</button>
+    <button class="nav-btn" onclick="goTab('cards',this)"><span class="ico">🃏</span>Cards</button>
+    <button class="nav-btn" onclick="goTab('city',this)"><span class="ico">🏙️</span>City</button>
+    <button class="nav-btn" onclick="goTab('games',this)"><span class="ico">🎮</span>Games</button>
+    <button class="nav-btn" onclick="goTab('book',this)"><span class="ico">📖</span>Book</button>
+    <button class="nav-btn" onclick="goTab('shop',this)"><span class="ico">🛍️</span>Shop</button>
+    <button class="nav-btn" onclick="goTab('me',this)"><span class="ico">🐺</span>Me</button>
+  </nav>
+</div>
+
+<!-- Modal for Card Reveal / Flip -->
+<div class="modal-bg" id="modalBg" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div id="modalBody"></div>
+    <button class="btn sec" style="margin-top:12px;" onclick="closeModal()">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MEMBERS = [
+  { name: "Bang Chan", skzoo: "🐺 Wolf Chan", grad: "linear-gradient(135deg,#1e293b,#475569)", quote: "You're doing great, STAY. Keep going!" },
+  { name: "Lee Know", skzoo: "🐰 Leebit", grad: "linear-gradient(135deg,#be123c,#881337)", quote: "Don't skip meals while streaming, okay?" },
+  { name: "Changbin", skzoo: "🐷 DWAEKKI", grad: "linear-gradient(135deg,#9d174d,#500724)", quote: "YOH! Jutdae mode activated!" },
+  { name: "Hyunjin", skzoo: "🥟 Jiniret", grad: "linear-gradient(135deg,#7c2d12,#b45309)", quote: "Every era looks brighter with STAY." },
+  { name: "HAN", skzoo: "🐿️ HAN QUOKKA", grad: "linear-gradient(135deg,#3f6212,#15803d)", quote: "Writing another song just for you!" },
+  { name: "Felix", skzoo: "🐥 BbokAri", grad: "linear-gradient(135deg,#ca8a04,#a16207)", quote: "Sunshine energy straight to your binder!" },
+  { name: "Seungmin", skzoo: "🐶 PuppyM", grad: "linear-gradient(135deg,#1d4ed8,#1e3a8a)", quote: "Wait till you hear the next live vocals!" },
+  { name: "I.N", skzoo: "🦊 FoxI.Ny", grad: "linear-gradient(135deg,#6d28d9,#4c1d95)", quote: "Maknae on top! Thanks for the streams!" }
+];
+
+const CARD_CATALOG = [
+  { id:"c1", member:"Bang Chan", era:"SKZ-REPLAY 2026", title:"Irreplaceable", rare:"HOLO" },
+  { id:"c2", member:"Lee Know", era:"SKZ-REPLAY 2026", title:"RUN IT", rare:"RARE" },
+  { id:"c3", member:"Changbin", era:"SKZ-REPLAY 2026", title:"3RACHA Mic", rare:"COMMON" },
+  { id:"c4", member:"Hyunjin", era:"SKZ-REPLAY 2026", title:"LOVER", rare:"HOLO" },
+  { id:"c5", member:"HAN", era:"SKZ-REPLAY 2026", title:"Raining Stars", rare:"RARE" },
+  { id:"c6", member:"Felix", era:"THIS & THAT", title:"This & That", rare:"HOLO" },
+  { id:"c7", member:"Seungmin", era:"SKZ-REPLAY 2026", title:"Still Here", rare:"COMMON" },
+  { id:"c8", member:"I.N", era:"SKZ-REPLAY 2026", title:"The Little Things", rare:"RARE" },
+  { id:"c9", member:"Bang Chan", era:"THIS & THAT", title:"Roman Empire", rare:"COMMON" },
+  { id:"c10", member:"Lee Know", era:"DO IT", title:"DIVINE", rare:"HOLO" },
+  { id:"c11", member:"Changbin", era:"KARMA", title:"BLEEP", rare:"RARE" },
+  { id:"c12", member:"Hyunjin", era:"DO IT", title:"Do It", rare:"RARE" },
+  { id:"c13", member:"HAN", era:"KARMA", title:"CREED", rare:"COMMON" },
+  { id:"c14", member:"Felix", era:"KARMA", title:"CEREMONY", rare:"HOLO" },
+  { id:"c15", member:"Seungmin", era:"DO IT", title:"Photobook", rare:"COMMON" },
+  { id:"c16", member:"I.N", era:"THIS & THAT", title:"After You", rare:"COMMON" },
+  { id:"c17", member:"Bang Chan", era:"SKZOO", title:"Wolf Chan", rare:"RARE" },
+  { id:"c18", member:"Lee Know", era:"SKZOO", title:"Leebit", rare:"COMMON" },
+  { id:"c19", member:"Changbin", era:"SKZOO", title:"DWAEKKI", rare:"COMMON" },
+  { id:"c20", member:"Hyunjin", era:"SKZOO", title:"Jiniret", rare:"RARE" },
+  { id:"c21", member:"HAN", era:"SKZOO", title:"HAN QUOKKA", rare:"HOLO" },
+  { id:"c22", member:"Felix", era:"SKZOO", title:"BbokAri", rare:"RARE" },
+  { id:"c23", member:"Seungmin", era:"SKZOO", title:"PuppyM", rare:"COMMON" },
+  { id:"c24", member:"I.N", era:"SKZOO", title:"FoxI.Ny", rare:"HOLO" }
+];
+
+const MISSION_LEVELS = [
+  [
+    { song: "Irreplaceable", goal: 5, key: "irreplaceable" },
+    { song: "This & That", goal: 3, key: "this & that" },
+    { song: "RUN IT", goal: 3, key: "run it" }
+  ],
+  [
+    { song: "Do It", goal: 6, key: "do it" },
+    { song: "CEREMONY", goal: 5, key: "ceremony" },
+    { song: "DIVINE", goal: 4, key: "divine" }
+  ],
+  [
+    { song: "Chk Chk Boom", goal: 7, key: "chk chk boom" },
+    { song: "God's Menu", goal: 5, key: "god's menu" },
+    { song: "Irreplaceable", goal: 8, key: "irreplaceable" }
+  ]
+];
+
+const CITY_BUILDINGS = [
+  { id:"b1", name:"Channie's Room Studio", icon:"🎙️", cost:3, stars:25, cards:0, desc:"Daily +25 Stars" },
+  { id:"b2", name:"God's Menu Kitchen", icon:"🍳", cost:4, stars:35, cards:1, desc:"Daily +35 Stars & +1 PC" },
+  { id:"b3", name:"Hellevator Tower", icon:"🛗", cost:5, stars:50, cards:1, desc:"Daily +50 Stars & +1 PC" },
+  { id:"b4", name:"RUN IT Stadium", icon:"🏟️", cost:7, stars:80, cards:2, desc:"Daily +80 Stars & +2 PCs" }
+];
+
+const TODAY = new Date().toISOString().slice(0,10);
+
+function defaultState() {
+  return {
+    nick: "STAY",
+    bias: "Bang Chan",
+    lbUser: "",
+    stars: 60,
+    cards: { c1: 1, c17: 1 },
+    day: TODAY,
+    level: 0,
+    counts: [0, 0, 0],
+    claimedLevels: [false, false, false],
+    gamesWon: {},
+    votedDay: "",
+    cityBuilt: [],
+    cityClaimDay: "",
+    usedTrades: [],
+    lastSync: ""
+  };
+}
+
+let state = JSON.parse(localStorage.getItem("skzcd_save_v1") || "null") || defaultState();
+if (state.day !== TODAY) {
+  state.day = TODAY;
+  state.level = 0;
+  state.counts = [0, 0, 0];
+  state.claimedLevels = [false, false, false];
+  state.gamesWon = {};
+}
+
+function save() { localStorage.setItem("skzcd_save_v1", JSON.stringify(state)); }
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function totalCardCount() { return Object.values(state.cards).reduce((a,b)=>a+b, 0); }
+function totalDupes() {
+  return Object.values(state.cards).reduce((a,b)=>a + Math.max(0, b-1), 0);
+}
+
+function goTab(id, btn) {
+  document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderAll();
+}
+
+function renderAll() {
+  document.getElementById("hdrStars").textContent = state.stars;
+  document.getElementById("hdrCards").textContent = totalCardCount();
+  renderStream();
+  renderCards();
+  renderCity();
+  renderGamesTags();
+  renderBook();
+  renderShop();
+  renderMe();
+}
+
+/* --- STREAM --- */
+function renderStream() {
+  const lvl = Math.min(state.level, 2);
+  const missions = MISSION_LEVELS[lvl];
+  const allDone = state.claimedLevels.every(Boolean);
+  document.getElementById("lvlTitle").textContent = allDone ? "All 3 Levels Complete Today!" : `Level ${lvl+1} of 3`;
+  document.getElementById("lvlBadge").textContent = allDone ? "Completed" : "Active";
+  for (let i=0;i<3;i++) {
+    const ch = document.getElementById("chip"+(i+1));
+    ch.className = "lvl-chip" + (state.claimedLevels[i] ? " done" : (i===lvl ? " current" : ""));
+  }
+  const list = document.getElementById("missionList");
+  list.innerHTML = missions.map((m, idx) => {
+    const c = Math.min(state.counts[idx] || 0, m.goal);
+    const pct = Math.round((c / m.goal) * 100);
+    return `<div style="margin-bottom:10px;">
+      <div class="row" style="font-size:13px;font-weight:700;">
+        <span>Play "${m.song}"</span>
+        <span style="text-align:right;color:${c>=m.goal?'#6ee7b7':'#cbd5e1'}">${c}/${m.goal}</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  const ready = !allDone && missions.every((m, i) => (state.counts[i]||0) >= m.goal);
+  document.getElementById("btnClaimLevel").disabled = !ready;
+  document.getElementById("commBar").style.width = Math.min(100, 84 + totalCardCount()*0.2) + "%";
+  document.getElementById("syncStatus").textContent = state.lastSync ? `Synced: ${state.lastSync}` : "Not synced yet";
+}
+
+async function syncStreams() {
+  if (!state.lbUser.trim()) {
+    toast("Add your ListenBrainz username in the Me tab first!");
+    return;
+  }
+  const btn = document.getElementById("btnVerifyStreams");
+  btn.disabled = true; btn.textContent = "Checking...";
+  try {
+    const res = await fetch(`https://api.listenbrainz.org/1/user/${encodeURIComponent(state.lbUser.trim())}/listens?count=100`);
+    if (!res.ok) throw new Error("User not found");
+    const data = await res.json();
+    const listens = data?.payload?.listens || [];
+    const midnight = new Date(); midnight.setHours(0,0,0,0);
+    const startSec = Math.floor(midnight.getTime()/1000);
+    const todayTracks = listens
+      .filter(l => l.listened_at >= startSec)
+      .map(l => (l.track_metadata?.track_name || "").toLowerCase());
+
+    const lvl = Math.min(state.level, 2);
+    MISSION_LEVELS[lvl].forEach((m, idx) => {
+      const hits = todayTracks.filter(t => t.includes(m.key)).length;
+      state.counts[idx] = Math.max(state.counts[idx] || 0, hits);
+    });
+    state.lastSync = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    save(); renderStream();
+    toast("Synced today's ListenBrainz streams!");
+  } catch (e) {
+    toast("Could not reach ListenBrainz username.");
+  } finally {
+    btn.disabled = false; btn.textContent = "🔄 Sync ListenBrainz";
+  }
+}
+
+function practiceTick() {
+  if (state.claimedLevels.every(Boolean)) return toast("All 3 levels already done today!");
+  const lvl = Math.min(state.level, 2);
+  MISSION_LEVELS[lvl].forEach((m, i) => {
+    if ((state.counts[i]||0) < m.goal) state.counts[i] = (state.counts[i]||0) + 1;
+  });
+  save(); renderStream();
+}
+
+function claimLevel() {
+  const lvl = Math.min(state.level, 2);
+  state.claimedLevels[lvl] = true;
+  state.stars += 30;
+  if (state.level < 2) {
+    state.level += 1;
+    state.counts = [0, 0, 0];
+  }
+  const card = pullRandomCard(lvl === 2 ? "RARE" : "ANY");
+  save(); renderAll();
+  showCardModal(card, `Level ${lvl+1} Clear! (+30 ⭐)`);
+}
+
+/* --- CARDS --- */
+function pullRandomCard(mode = "ANY", biasName = null) {
+  let pool = CARD_CATALOG;
+  if (mode === "HOLO") pool = pool.filter(c => c.rare === "HOLO");
+  else if (mode === "RARE") pool = pool.filter(c => c.rare !== "COMMON");
+  else if (mode === "BIAS" && biasName) pool = pool.filter(c => c.member === biasName);
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  state.cards[picked.id] = (state.cards[picked.id] || 0) + 1;
+  return picked;
+}
+
+function cardHTML(card, qty, locked=false) {
+  const mem = MEMBERS.find(m => m.name === card.member);
+  const isHolo = card.rare === "HOLO" && !locked;
+  return `<div class="pc ${locked?'locked':''} ${isHolo?'holo':''}" style="background:${mem.grad}" onclick="${locked ? '' : `openCardView('${card.id}')`}">
+    ${qty > 1 ? `<div class="pc-qty">x${qty}</div>` : ''}
+    <div class="pc-top"><span>${card.rare}</span><span>${mem.skzoo.split(' ')[0]}</span></div>
+    <div class="pc-emoji">${locked ? '🔒' : mem.skzoo.split(' ')[0]}</div>
+    <div class="pc-bottom">
+      <div class="pc-name">${locked ? '???' : card.member}</div>
+      <div class="pc-era">${locked ? card.era : card.title}</div>
+    </div>
+  </div>`;
+}
+
+function renderCards() {
+  const fm = document.getElementById("filterMember").value;
+  const fe = document.getElementById("filterEra").value;
+  const owned = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0)
+    .filter(c => fm==="ALL" || c.member===fm)
+    .filter(c => fe==="ALL" || c.era===fe);
+  const grid = document.getElementById("myCardsGrid");
+  grid.innerHTML = owned.length
+    ? owned.map(c => cardHTML(c, state.cards[c.id])).join("")
+    : `<p class="sub" style="grid-column:1/-1;">No matching photocards yet. Complete missions or play games!</p>`;
+}
+
+function showCardModal(card, heading) {
+  const mem = MEMBERS.find(m => m.name === card.member);
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:13px;font-weight:800;color:#fcd34d;margin-bottom:10px;">${heading}</div>
+    <div style="max-width:170px;margin:0 auto 12px;">${cardHTML(card, state.cards[card.id] || 1)}</div>
+    <div style="font-weight:800;font-size:16px;">${card.member} · ${card.title}</div>
+    <div style="font-size:12px;color:var(--muted);margin:4px 0 8px;">${card.era} · ${card.rare}</div>
+    <div style="font-size:13px;font-style:italic;background:#0d0d16;padding:10px;border-radius:10px;border:1px solid var(--border);">"${mem.quote}"</div>
+  `;
+  document.getElementById("modalBg").classList.add("show");
+}
+function openCardView(id) {
+  const card = CARD_CATALOG.find(c => c.id === id);
+  if (card) showCardModal(card, `Owned: x${state.cards[id]}`);
+}
+function closeModal() { document.getElementById("modalBg").classList.remove("show"); }
+
+/* --- CITY --- */
+function renderCity() {
+  const dupes = totalDupes();
+  document.getElementById("cityDupes").textContent = `${dupes} Dupes Ready`;
+  let stars = 0, cards = 0;
+  CITY_BUILDINGS.forEach(b => { if (state.cityBuilt.includes(b.id)) { stars += b.stars; cards += b.cards; } });
+  document.getElementById("cityYield").textContent = `Daily Income: +${stars} ⭐ Stars · +${cards} 🃏 Cards`;
+  document.getElementById("btnCollectCity").disabled = (state.cityBuilt.length === 0 || state.cityClaimDay === TODAY);
+
+  document.getElementById("cityList").innerHTML = CITY_BUILDINGS.map(b => {
+    const built = state.cityBuilt.includes(b.id);
+    return `<div class="box">
+      <div class="box-head">
+        <strong>${b.icon} ${b.name}</strong>
+        <span class="tag ${built?'green':'gold'}">${built ? 'Built' : `${b.cost} Dupes`}</span>
+      </div>
+      <p class="sub" style="margin-bottom:8px;">${b.desc}</p>
+      <button class="btn ${built?'sec':''}" ${built || dupes < b.cost ? 'disabled':''} onclick="buildCity('${b.id}')">
+        ${built ? '✓ Active in District 9' : `Build (${b.cost} Dupes)`}
+      </button>
+    </div>`;
+  }).join("");
+}
+
+function buildCity(id) {
+  const b = CITY_BUILDINGS.find(x => x.id === id);
+  if (!b || state.cityBuilt.includes(id) || totalDupes() < b.cost) return;
+  let left = b.cost;
+  for (const cid of Object.keys(state.cards)) {
+    while (state.cards[cid] > 1 && left > 0) {
+      state.cards[cid] -= 1;
+      left--;
+    }
+  }
+  state.cityBuilt.push(id);
+  save(); renderAll();
+  toast(`Built ${b.name}!`);
+}
+
+function collectCity() {
+  if (state.cityClaimDay === TODAY) return;
+  let stars = 0, cards = 0;
+  CITY_BUILDINGS.forEach(b => { if (state.cityBuilt.includes(b.id)) { stars += b.stars; cards += b.cards; } });
+  state.stars += stars;
+  state.cityClaimDay = TODAY;
+  let lastCard = null;
+  for (let i=0;i<cards;i++) lastCard = pullRandomCard();
+  save(); renderAll();
+  if (lastCard) showCardModal(lastCard, `Town Income: +${stars} ⭐ & +${cards} Card(s)!`);
+  else toast(`Collected +${stars} ⭐ from District 9!`);
+}
+
+/* --- GAMES --- */
+function renderGamesTags() {
+  ["domino","question","mirror","sound","view"].forEach(g => {
+    const el = document.getElementById("gTag-"+g);
+    const won = state.gamesWon[g];
+    el.textContent = won ? "Won Today ✓" : "Reward Ready";
+    el.className = "tag " + (won ? "green" : "");
+  });
+}
+function winGame(gName) {
+  const first = !state.gamesWon[gName];
+  state.gamesWon[gName] = true;
+  if (first) {
+    state.stars += 25;
+    const card = pullRandomCard();
+    save(); renderAll();
+    closeGame();
+    showCardModal(card, `You Won ${gName.toUpperCase()}! (+25 ⭐)`);
+  } else {
+    save(); renderAll(); closeGame();
+    toast("Nice win! (Daily reward already claimed today)");
+  }
+}
+function closeGame() {
+  document.getElementById("gameStage").style.display = "none";
+  document.getElementById("gameMenu").style.display = "block";
+}
+
+function startGame(type) {
+  document.getElementById("gameMenu").style.display = "none";
+  document.getElementById("gameStage").style.display = "block";
+  const c = document.getElementById("gameContainer");
+
+  if (type === "domino") {
+    const icons = ["🐺","🐰","🐷","🥟","🐿️","🐥","🐶","🦊"];
+    const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+    let open = [], matched = 0, lock = false;
+    c.innerHTML = `<h3>🎲 Domino · SKZOO Match</h3><p class="sub">Find all 8 pairs!</p><div class="mem-grid" id="memGrid"></div>`;
+    const grid = document.getElementById("memGrid");
+    deck.forEach((ico, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "mem-card"; btn.textContent = "❓";
+      btn.onclick = () => {
+        if (lock || btn.classList.contains("open") || btn.classList.contains("matched")) return;
+        btn.textContent = ico; btn.classList.add("open");
+        open.push({ btn, ico });
+        if (open.length === 2) {
+          lock = true;
+          setTimeout(() => {
+            if (open[0].ico === open[1].ico) {
+              open.forEach(o => { o.btn.classList.remove("open"); o.btn.classList.add("matched"); });
+              matched++;
+              if (matched === 8) winGame("domino");
+            } else {
+              open.forEach(o => { o.btn.textContent = "❓"; o.btn.classList.remove("open"); });
+            }
+            open = []; lock = false;
+          }, 550);
+        }
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  if (type === "question") {
+    const qs = [
+      { q: "Which 3 members make up Stray Kids' producing unit 3RACHA?", a: ["Bang Chan, Changbin, HAN","Lee Know, Hyunjin, Felix","Seungmin, I.N, Bang Chan"], ok: 0 },
+      { q: "What is Stray Kids' official fandom name?", a: ["STAY","STEP","STARS"], ok: 0 },
+      { q: "Which 2026 album features the title track 'Irreplaceable'?", a: ["SKZ-REPLAY 2026 Pt.2","KARMA","NOEASY"], ok: 0 },
+      { q: "Who is represented by the SKZOO mascot BbokAri?", a: ["HAN","Felix","Hyunjin"], ok: 1 },
+      { q: "Which album features 'CEREMONY' and 'BLEEP'?", a: ["ATE","KARMA","MAXIDENT"], ok: 1 }
+    ];
+    let qi = 0, score = 0;
+    function drawQ() {
+      const cur = qs[qi];
+      c.innerHTML = `<h3>❓ Question (${qi+1}/5)</h3><p style="font-weight:700;">${cur.q}</p>` +
+        cur.a.map((opt, idx) => `<button class="btn sec" style="margin-bottom:8px;" onclick="ansQ(${idx})">${opt}</button>`).join("");
+    }
+    window.ansQ = (idx) => {
+      if (idx === qs[qi].ok) score++;
+      qi++;
+      if (qi < qs.length) drawQ();
+      else if (score >= 4) winGame("question");
+      else { toast(`Scored ${score}/5 — need 4/5 to win!`); closeGame(); }
+    };
+    drawQ();
+  }
+
+  if (type === "mirror") {
+    const words = ["MIROH","BLEEP","CREED","FELIX","SKZOO","KARMA","GHOST","SOUND","SLASH","STAYS"];
+    const target = words[Math.floor(Math.random()*words.length)];
+    let guesses = [];
+    function drawW() {
+      let html = `<h3>🪞 Mirror · SKZ-dle</h3><p class="sub">Guess the 5-letter Stray Kids word (${6-guesses.length} left).</p><div class="wordle-grid">`;
+      for (let r=0;r<6;r++) {
+        html += `<div class="wordle-row">`;
+        const g = guesses[r] || "";
+        for (let i=0;i<5;i++) {
+          const ch = g[i] || "";
+          let cls = "";
+          if (g) {
+            if (ch === target[i]) cls = "correct";
+            else if (target.includes(ch)) cls = "present";
+            else cls = "absent";
+          }
+          html += `<div class="w-cell ${cls}">${ch}</div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div><div class="row"><input id="wInp" maxlength="5" placeholder="5 letters..." style="margin:0;text-transform:uppercase;"/><button class="btn sm" onclick="subW()">Guess</button></div>`;
+      c.innerHTML = html;
+    }
+    window.subW = () => {
+      const val = document.getElementById("wInp").value.trim().toUpperCase();
+      if (val.length !== 5) return toast("Enter exactly 5 letters!");
+      guesses.push(val);
+      if (val === target) return winGame("mirror");
+      if (guesses.length >= 6) { toast(`Answer was ${target}!`); return closeGame(); }
+      drawW();
+    };
+    drawW();
+  }
+
+  if (type === "sound") {
+    const tracks = ["MANIAC","THUNDEROUS","CEREMONY","IRREPLACEABLE","MIROH","DOMINO","BACK DOOR"];
+    let round = 0;
+    function drawS() {
+      const word = tracks[Math.floor(Math.random()*tracks.length)];
+      const scram = word.replace(/\s/g,"").split("").sort(()=>Math.random()-0.5).join(" ");
+      c.innerHTML = `<h3>🔊 The Sound (${round+1}/3)</h3><p class="sub">Unscramble this Stray Kids song:</p>
+        <div style="font-size:20px;font-weight:900;letter-spacing:2px;text-align:center;padding:12px;background:#0d0d16;border-radius:12px;margin-bottom:10px;">${scram}</div>
+        <input id="sInp" placeholder="Type song title..." />
+        <button class="btn" onclick="subS('${word}')">Submit</button>`;
+    }
+    window.subS = (ans) => {
+      const val = document.getElementById("sInp").value.trim().toUpperCase();
+      if (val === ans) {
+        round++;
+        if (round >= 3) winGame("sound");
+        else { toast("Correct! Next song..."); drawS(); }
+      } else toast("Not quite, try again!");
+    };
+    drawS();
+  }
+
+  if (type === "view") {
+    const mvs = [
+      { clues: ["👨‍🍳 5-star Michelin chef concept", "⚡ 'DU DU DU DU DU DU'", "📅 2020 iconic viral hit"], ans: ["God's Menu","S-Class","MANIAC"], ok: 0 },
+      { clues: ["🍀 Fortune cookie & lucky charms", "💥 'Boom boom chk chk boom'", "📅 2024 ATE era"], ans: ["LALALALA","Chk Chk Boom","CASE 143"], ok: 1 },
+      { clues: ["❄️ Cold winter nostalgia & memories", "🎂 Recreating survival show moments", "📅 Dec 2026 SKZ-REPLAY Pt.2"], ans: ["Irreplaceable","This & That","Do It"], ok: 0 }
+    ];
+    const pick = mvs[Math.floor(Math.random()*mvs.length)];
+    c.innerHTML = `<h3>👁️ The View · MV Guesser</h3><p class="sub">Which Stray Kids Music Video fits these clues?</p>
+      <div style="background:#0d0d16;padding:12px;border-radius:12px;margin-bottom:12px;line-height:1.7;font-size:14px;">
+        ${pick.clues.map(cl=>`<div>• ${cl}</div>`).join("")}
+      </div>` +
+      pick.ans.map((o,i)=>`<button class="btn sec" style="margin-bottom:8px;" onclick="${i===pick.ok ? `winGame('view')` : `toast('Wrong MV!');closeGame()`}">${o}</button>`).join("");
+  }
+}
+
+/* --- BOOK / TRADE / VOTE --- */
+function renderBook() {
+  const uniqueOwned = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 0).length;
+  document.getElementById("binderCount").textContent = `${uniqueOwned} / ${CARD_CATALOG.length}`;
+  document.getElementById("binderGrid").innerHTML = CARD_CATALOG.map(c => cardHTML(c, state.cards[c.id]||0, !(state.cards[c.id]>0))).join("");
+
+  const voted = state.votedDay === TODAY;
+  document.getElementById("btnVote").disabled = voted;
+  document.getElementById("voteTag").textContent = voted ? "Claimed Today ✓" : "+1 PC Today";
+
+  const dupes = CARD_CATALOG.filter(c => (state.cards[c.id]||0) > 1);
+  const sel = document.getElementById("tradeSelect");
+  sel.innerHTML = dupes.length
+    ? dupes.map(c => `<option value="${c.id}">${c.member} - ${c.title} (x${state.cards[c.id]})</option>`).join("")
+    : `<option value="">No duplicates to trade</option>`;
+}
+
+function claimVote() {
+  if (state.votedDay === TODAY) return;
+  state.votedDay = TODAY;
+  state.stars += 20;
+  const card = pullRandomCard();
+  save(); renderAll();
+  showCardModal(card, "Daily Vote Verified! (+20 ⭐)");
+}
+
+function makeTradeCode() {
+  const id = document.getElementById("tradeSelect").value;
+  if (!id || (state.cards[id]||0) < 2) return toast("Need at least 2 of a card to trade!");
+  state.cards[id] -= 1;
+  const nonce = Math.random().toString(36).slice(2,6).toUpperCase();
+  const code = `SKZ-TRADE-${id}-${nonce}`;
+  save(); renderAll();
+  document.getElementById("tradeOut").textContent = `Send to friend: ${code}`;
+  toast("Trade code created!");
+}
+
+function redeemTradeCode() {
+  const raw = document.getElementById("tradeIn").value.trim();
+  const parts = raw.split("-");
+  if (parts.length !== 4 || parts[0] !== "SKZ" || parts[1] !== "TRADE") return toast("Invalid trade code.");
+  const cid = parts[2];
+  const card = CARD_CATALOG.find(c => c.id === cid);
+  if (!card) return toast("Unknown card in trade code.");
+  if (state.usedTrades.includes(raw)) return toast("Code already claimed!");
+  state.usedTrades.push(raw);
+  state.cards[cid] = (state.cards[cid]||0) + 1;
+  document.getElementById("tradeIn").value = "";
+  save(); renderAll();
+  showCardModal(card, "Trade Received!");
+}
+
+/* --- SHOP --- */
+function renderShop() { document.getElementById("shopBiasName").textContent = state.bias; }
+function buyPack(type, cost) {
+  if (state.stars < cost) return toast(`Need ${cost} ⭐ Stars!`);
+  state.stars -= cost;
+  let card;
+  if (type === "std") card = pullRandomCard(Math.random() < 0.25 ? "HOLO" : "ANY");
+  else if (type === "bias") card = pullRandomCard("BIAS", state.bias);
+  else card = pullRandomCard("HOLO");
+  save(); renderAll();
+  showCardModal(card, "Shop Pack Opened!");
+}
+
+/* --- ME --- */
+function renderMe() {
+  const mem = MEMBERS.find(m => m.name === state.bias) || MEMBERS[0];
+  document.getElementById("meGreeting").textContent = state.nick || "STAY";
+  document.getElementById("meSkzoo").textContent = mem.skzoo;
+  document.getElementById("inpNick").value = state.nick;
+  document.getElementById("inpBias").value = state.bias;
+  document.getElementById("inpLB").value = state.lbUser;
+}
+function saveProfile() {
+  state.nick = document.getElementById("inpNick").value.trim() || "STAY";
+  state.bias = document.getElementById("inpBias").value;
+  state.lbUser = document.getElementById("inpLB").value.trim();
+  save(); renderAll();
+  toast("Profile saved!");
+}
+function resetSave() {
+  if (confirm("Reset all SKZ-CD progress and cards?")) {
+    localStorage.removeItem("skzcd_save_v1");
+    state = defaultState();
+    save(); renderAll();
+    toast("Reset complete.");
+  }
+}
+
+renderAll();
+</script>
+</body>
+</html>
