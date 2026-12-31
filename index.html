@@ -95,7 +95,7 @@
       transition: transform 0.2s ease;
     }
     .city-tile {
-      aspect-ratio: 1 / 1;
+      min-height: 112px;
       background: linear-gradient(145deg, #1b1b22, #121216);
       border: 1px solid #2b2b36;
       border-radius: 14px;
@@ -108,7 +108,7 @@
       cursor: pointer;
     }
     .city-tile.placed {
-      border-color: rgba(239, 68, 68, 0.6);
+      border-color: rgba(239, 68, 68, 0.65);
       background: linear-gradient(145deg, #2b1215, #141418);
     }
     .pc-img {
@@ -137,7 +137,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openGamesModal()" class="px-2.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[11px] font-semibold">🎮 Games</button>
+        <button onclick="openGamesModal()" class="px-2.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[11px] font-semibold">Games</button>
         <button onclick="switchTab('profile')" class="w-8 h-8 rounded-full overflow-hidden border border-red-500/60 bg-zinc-800 flex items-center justify-center text-xs font-bold">
           <img id="hdr-avatar" class="w-full h-full object-cover hidden" alt="avatar" />
           <span id="hdr-avatar-fallback">S</span>
@@ -169,7 +169,7 @@
               <div class="flex gap-1.5">
                 <button onclick="shareInvite()" class="px-2.5 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-[11px] font-semibold">Share</button>
                 <label class="px-2.5 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
-                  📷 PFP
+                  PFP
                   <input type="file" accept="image/*" class="hidden" onchange="uploadImage(event, 'avatar')" />
                 </label>
               </div>
@@ -177,7 +177,7 @@
 
             <div class="flex items-center gap-2">
               <h2 id="profile-name" class="text-lg font-bold">@stay_eight</h2>
-              <span class="px-2 py-0.5 rounded-full bg-red-600/25 border border-red-500/40 text-red-300 text-[11px] font-bold">♥ Lvl <span id="prof-level">1</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-red-600/25 border border-red-500/40 text-red-300 text-[11px] font-bold">Lvl <span id="prof-level">1</span></span>
             </div>
 
             <div class="mt-2.5">
@@ -203,22 +203,22 @@
             <!-- Meta & Bio -->
             <div class="mt-3 space-y-1 text-xs text-zinc-300">
               <div class="flex flex-wrap gap-3 text-[11px] text-zinc-400">
-                <span>📅 Joined July 2026</span>
-                <span>🎂 Birthday June 2</span>
+                <span>Joined July 2026</span>
+                <span>Birthday June 2</span>
               </div>
-              <div class="text-[11px] text-emerald-400">⏱ respond trade time: • under an hour</div>
+              <div class="text-[11px] text-emerald-400">respond trade time: under an hour</div>
               <p id="profile-bio" class="pt-1 leading-relaxed text-zinc-200">
-                SKZ 8-member girly ❤️🖤<br/>
-                Accept any photocards I don't have ❤️<br/>
-                Ended the year with Stray Kids • THIS &amp; THAT ❤️
+                SKZ 8-member girly<br/>
+                Accept any photocards I don't have<br/>
+                Ended the year with Stray Kids • THIS &amp; THAT
               </p>
               <button onclick="editBio()" class="text-[11px] text-red-400 font-semibold pt-0.5">Edit bio</button>
             </div>
 
             <!-- Countdown Chips -->
             <div class="flex flex-wrap gap-2 mt-3">
-              <button onclick="addCountdown()" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] font-semibold">📅 Add event countdown</button>
-              <span class="px-3 py-1.5 rounded-full bg-red-950/60 border border-red-700/50 text-[11px] font-semibold text-red-200">⏱ THIS &amp; THAT Era</span>
+              <button onclick="addCountdown()" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] font-semibold">Add event countdown</button>
+              <span class="px-3 py-1.5 rounded-full bg-red-950/60 border border-red-700/50 text-[11px] font-semibold text-red-200">THIS &amp; THAT Era</span>
             </div>
           </div>
         </div>
@@ -226,13 +226,13 @@
         <!-- Invite Friends Banner -->
         <button onclick="shareInvite()" class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-red-950/70 to-[#141418] border border-red-700/40 flex items-center justify-between text-left">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-red-600/25 border border-red-500/40 flex items-center justify-center text-base">➤</div>
+            <div class="w-10 h-10 rounded-full bg-red-600/25 border border-red-500/40 flex items-center justify-center text-base">INV</div>
             <div>
               <div class="text-sm font-bold">Invite friends</div>
               <div class="text-[11px] text-zinc-300">Share your link or invite card. You both get a duo photocard.</div>
             </div>
           </div>
-          <span class="text-zinc-400">›</span>
+          <span class="text-zinc-400">&rsaquo;</span>
         </button>
 
         <!-- Favorite Cards -->
@@ -259,7 +259,6 @@
 
       <!-- 3. ALBUMS (12 Daily Slots + Statistics) -->
       <section id="tab-albums" class="tab-pane space-y-3.5">
-        <!-- Album Mission Statistics -->
         <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center">
             <h3 class="text-sm font-bold">Album mission statistics</h3>
@@ -271,7 +270,7 @@
               <div class="text-[11px] text-zinc-300">Total album listens</div>
             </div>
             <div class="p-3 rounded-xl bg-red-950/30 border border-red-800/40">
-              <div class="text-sm font-black text-red-300">7 listens • 🏆</div>
+              <div class="text-sm font-black text-red-300">7 listens</div>
               <div class="text-[11px] text-zinc-300">Fastest full collection: THIS &amp; THAT</div>
             </div>
           </div>
@@ -294,7 +293,6 @@
           </div>
         </div>
 
-        <!-- 12 Daily Album Slots -->
         <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -355,7 +353,6 @@
         </div>
 
         <div id="city-my" class="space-y-3">
-          <!-- Plot Overview Card -->
           <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 space-y-2.5">
             <div class="flex justify-between items-center">
               <div>
@@ -375,11 +372,10 @@
             <div id="city-grid" class="city-grid pt-1"></div>
           </div>
 
-          <!-- Daily Rewards & Missions -->
           <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 space-y-2.5">
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">✨ XP: <span id="city-xp-daily" class="text-red-400 font-bold">0 / 700</span></div>
-              <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">🃏 Cards: <span id="city-pc-daily" class="text-emerald-400 font-bold">0 / 20</span></div>
+              <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">XP: <span id="city-xp-daily" class="text-red-400 font-bold">0 / 700</span></div>
+              <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">Cards: <span id="city-pc-daily" class="text-emerald-400 font-bold">0 / 20</span></div>
             </div>
             <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between items-center text-xs">
               <span>Visit 5 cities (<span id="visit-count">0</span>/5)</span>
@@ -387,11 +383,10 @@
             </div>
             <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between items-center text-xs">
               <span>Like 5 cities (<span id="like-count">0</span>/5)</span>
-              <button onclick="likeCity()" class="px-2.5 py-1 rounded-lg bg-red-600/25 border border-red-500/40 text-red-300 font-bold">♥ +25 XP</button>
+              <button onclick="likeCity()" class="px-2.5 py-1 rounded-lg bg-red-600/25 border border-red-500/40 text-red-300 font-bold">+25 XP</button>
             </div>
           </div>
 
-          <!-- Recent / Liked / Can holo / Holo colors -->
           <div class="p-4 rounded-2xl bg-[#141418] border border-zinc-800 space-y-2.5">
             <div class="flex gap-2 text-xs font-bold overflow-x-auto no-scrollbar">
               <button onclick="setCityStrip('recent')" class="city-strip px-2.5 py-1 rounded-lg bg-red-600 text-white" data-strip="recent">Recent</button>
@@ -403,9 +398,8 @@
           </div>
         </div>
 
-        <div id="city-shop" class="hidden space-y-2.5"></div>
+        <div id="city-shop" class="hidden space-y-3"></div>
         <div id="city-explore" class="hidden p-4 rounded-2xl bg-[#141418] border border-zinc-800 text-center space-y-2">
-          <div class="text-2xl">🏙️</div>
           <div class="text-sm font-bold">Explore STAY Cities</div>
           <button onclick="visitCity()" class="btn-red px-4 py-2 rounded-xl text-xs font-bold">Visit Random City (+25 XP)</button>
         </div>
@@ -415,12 +409,12 @@
     <!-- Bottom Floating Glass Navigation -->
     <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-20px)] max-w-[420px] z-40 glass-nav rounded-2xl px-1.5 py-2">
       <div class="grid grid-cols-7 gap-0.5 text-center">
-        <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1 text-red-400" data-tab="profile"><span class="text-base leading-none">👤</span><span class="text-[9px] mt-1 font-semibold">Profile</span></button>
-        <button onclick="switchTab('missions')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="missions"><span class="text-base leading-none">🎵</span><span class="text-[9px] mt-1 font-semibold">Missions</span></button>
-        <button onclick="switchTab('albums')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="albums"><span class="text-base leading-none">💿</span><span class="text-[9px] mt-1 font-semibold">Albums</span></button>
-        <button onclick="switchTab('cards')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="cards"><span class="text-base leading-none">🃏</span><span class="text-[9px] mt-1 font-semibold">Cards</span></button>
+        <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1 text-red-400" data-tab="profile"><span class="text-base leading-none">●</span><span class="text-[9px] mt-1 font-semibold">Profile</span></button>
+        <button onclick="switchTab('missions')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="missions"><span class="text-base leading-none">♪</span><span class="text-[9px] mt-1 font-semibold">Missions</span></button>
+        <button onclick="switchTab('albums')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="albums"><span class="text-base leading-none">◎</span><span class="text-[9px] mt-1 font-semibold">Albums</span></button>
+        <button onclick="switchTab('cards')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="cards"><span class="text-base leading-none">▤</span><span class="text-[9px] mt-1 font-semibold">Cards</span></button>
         <button onclick="switchTab('trades')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="trades"><span class="text-base leading-none">⇄</span><span class="text-[9px] mt-1 font-semibold">Trades</span></button>
-        <button onclick="switchTab('city')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="city"><span class="text-base leading-none">🏙️</span><span class="text-[9px] mt-1 font-semibold">SKZ City</span></button>
+        <button onclick="switchTab('city')" class="nav-btn flex flex-col items-center py-1 text-zinc-400" data-tab="city"><span class="text-base leading-none">⌂</span><span class="text-[9px] mt-1 font-semibold">SKZ City</span></button>
         <button onclick="toggleMore()" class="flex flex-col items-center py-1 text-zinc-400"><span class="text-base leading-none">⋯</span><span class="text-[9px] mt-1 font-semibold">More</span></button>
       </div>
     </nav>
@@ -433,21 +427,21 @@
           <button onclick="toggleMore()" class="text-zinc-400 text-sm">✕</button>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-          <button onclick="toggleMore(); toast('0 unclaimed rewards')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">🎁 Unclaimed</button>
-          <button onclick="toggleMore(); switchTab('cards'); filterCards('fav')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">♡ Favorites</button>
-          <button onclick="toggleMore(); switchTab('profile')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">🏅 Badges</button>
-          <button onclick="toggleMore(); switchTab('profile')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">⌃ Level</button>
-          <button onclick="toggleMore(); switchTab('missions')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">✓ Daily checklist</button>
-          <button onclick="toggleMore(); switchTab('missions')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">♫ Spotify tracks</button>
-          <button onclick="toggleMore(); switchTab('albums')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">▤ Spotify albums</button>
-          <button onclick="toggleMore(); switchTab('albums')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">📊 Spotify charts</button>
-          <button onclick="toggleMore(); toast('MV streaming hub ready')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">▷ YouTube</button>
-          <button onclick="toggleMore(); toast('STAY Forum opened')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">💬 Forum</button>
-          <button onclick="toggleMore(); editBio()" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">⚙ Settings</button>
-          <button onclick="toggleMore(); openGamesModal()" class="p-3 rounded-xl bg-red-600/25 border border-red-500/50 text-left">🎮 Mini-Games</button>
-          <button onclick="toggleMore(); toast('Help & FAQ')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">? Help &amp; FAQ</button>
-          <button onclick="toggleMore(); toast('No reports filed')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">✉ My reports</button>
-          <button onclick="toggleMore(); resetDemo()" class="col-span-2 p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-zinc-400">↺ Reset Saved Progress</button>
+          <button onclick="toggleMore(); toast('0 unclaimed rewards')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Unclaimed</button>
+          <button onclick="toggleMore(); switchTab('cards'); filterCards('fav')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Favorites</button>
+          <button onclick="toggleMore(); switchTab('profile')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Badges</button>
+          <button onclick="toggleMore(); switchTab('profile')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Level</button>
+          <button onclick="toggleMore(); switchTab('missions')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Daily checklist</button>
+          <button onclick="toggleMore(); switchTab('missions')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Spotify tracks</button>
+          <button onclick="toggleMore(); switchTab('albums')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Spotify albums</button>
+          <button onclick="toggleMore(); switchTab('albums')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Spotify charts</button>
+          <button onclick="toggleMore(); toast('MV streaming hub ready')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">YouTube</button>
+          <button onclick="toggleMore(); toast('STAY Forum opened')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Forum</button>
+          <button onclick="toggleMore(); editBio()" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Settings</button>
+          <button onclick="toggleMore(); openGamesModal()" class="p-3 rounded-xl bg-red-600/25 border border-red-500/50 text-left">Mini-Games</button>
+          <button onclick="toggleMore(); toast('Help & FAQ')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">Help &amp; FAQ</button>
+          <button onclick="toggleMore(); toast('No reports filed')" class="p-3 rounded-xl bg-zinc-900/90 border border-red-900/40 text-left">My reports</button>
+          <button onclick="toggleMore(); resetDemo()" class="col-span-2 p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-zinc-400">Reset Saved Progress</button>
         </div>
       </div>
     </div>
@@ -501,15 +495,18 @@
       { id: 16, title: "Thunderous", album: "NOEASY" }
     ];
     const MV_SETS = [
-      { id: "set_menu", name: "God's Menu Kitchen", icon: "🍳", xp: 20, owned: true },
-      { id: "set_maniac", name: "MANIAC Subway", icon: "🚇", xp: 25, owned: false },
-      { id: "set_sclass", name: "S-Class Vault", icon: "💎", xp: 30, owned: false },
-      { id: "set_chk", name: "Chk Chk Boom Studio", icon: "🎬", xp: 30, owned: false },
-      { id: "set_lala", name: "LALALALA Stage", icon: "🔥", xp: 35, owned: false },
-      { id: "set_tt", name: "THIS & THAT Diner", icon: "🚗", xp: 40, owned: false }
+      { id: "set_menu", name: "God's Menu Kitchen", img: "assets/sets/gods-menu.png", xp: 20, size: "7 × 6 tiles", owned: true, placed: true },
+      { id: "set_miroh", name: "MIROH Garage", img: "assets/sets/miroh-garage.png", xp: 25, size: "7 × 6 tiles", owned: false, placed: false },
+      { id: "set_thunder", name: "Thunderous Palace", img: "assets/sets/thunderous-palace.png", xp: 30, size: "8 × 7 tiles", owned: false, placed: false },
+      { id: "set_sclass", name: "S-Class Vault", img: "assets/sets/s-class-vault.png", xp: 35, size: "8 × 7 tiles", owned: false, placed: false },
+      { id: "set_getcool", name: "Get Cool Hangout", img: "assets/sets/get-cool.png", xp: 25, size: "6 × 6 tiles", owned: false, placed: false },
+      { id: "set_stage", name: "SKZ Banner Stage", img: "assets/sets/hellevator-stage.png", xp: 30, size: "7 × 6 tiles", owned: false, placed: false },
+      { id: "set_track", name: "Track & Court", img: "assets/sets/track-field.png", xp: 20, size: "6 × 6 tiles", owned: false, placed: false },
+      { id: "set_school", name: "Industrial School", img: "assets/sets/school-yard.png", xp: 20, size: "6 × 6 tiles", owned: false, placed: false },
+      { id: "set_rooftop", name: "Rooftop Court", img: "assets/sets/rooftop-court.png", xp: 20, size: "6 × 5 tiles", owned: false, placed: false }
     ];
 
-    const STORE_KEY = "skz_cd_state_v2";
+    const STORE_KEY = "skz_cd_state_v3";
     let state = JSON.parse(localStorage.getItem(STORE_KEY)) || {
       xp: 0, level: 1, listens: 760,
       cityDailyXp: 0, cityDailyPc: 0, visits: 0, likes: 0,
@@ -538,7 +535,7 @@
     function addXp(n) {
       state.xp += n;
       const need = state.level * 200;
-      if (state.xp >= need) { state.xp -= need; state.level += 1; toast(`🎉 LEVEL UP! Lv ${state.level}`); }
+      if (state.xp >= need) { state.xp -= need; state.level += 1; toast(`LEVEL UP! Lv ${state.level}`); }
       save(); renderAll();
     }
     function giveRandomCard(era = "THIS & THAT") {
@@ -547,7 +544,7 @@
       const ex = state.cards.find(c => c.member === member && c.era === era && c.holo === holo);
       if (ex) ex.count += 1;
       else state.cards.unshift({ id: "c_" + Date.now() + Math.random(), member, era, count: 1, holo, fav: false });
-      save(); return `${holo ? "✨ Holo " : ""}${member} (${era})`;
+      save(); return `${holo ? "Holo " : ""}${member} (${era})`;
     }
 
     function switchTab(t) {
@@ -570,7 +567,7 @@
       r.readAsDataURL(f);
     }
     function editBio() {
-      const next = prompt("Update your bio:", state.bio || "SKZ 8-member girly ❤️🖤");
+      const next = prompt("Update your bio:", state.bio || "SKZ 8-member girly");
       if (next !== null) { state.bio = next; save(); renderProfile(); }
     }
     function addCountdown() { toast("Countdown added for next SKZ comeback!"); }
@@ -612,7 +609,7 @@
               <div class="flex gap-1 mt-1.5">${[1,2,3].map(n => `<span class="w-6 h-1.5 rounded-full ${lvl>=n?"bg-red-500":"bg-zinc-800"}"></span>`).join("")}</div>
             </div>
             <button onclick="completeMission(${t.id})" ${lvl>=3?"disabled":""} class="${lvl>=3?"bg-emerald-600/20 text-emerald-400 border border-emerald-500/40":"btn-red text-white"} px-3 py-2 rounded-xl text-[11px] font-bold">
-              ${lvl>=3?"✓ Done":`Claim L${lvl+1}`}
+              ${lvl>=3?"Done":`Claim L${lvl+1}`}
             </button>
           </div>`;
       }).join("");
@@ -678,7 +675,7 @@
       document.getElementById("cards-grid").innerHTML = list.map(c => `
         <div class="rounded-xl bg-[#141418] border ${c.holo?"border-red-400/70":"border-zinc-800"} p-2">
           <div class="pc-img ${c.holo?"holo-card":""} bg-gradient-to-br from-red-950 via-zinc-900 to-black">
-            <div class="flex justify-between"><span class="px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold">×${c.count}</span><button onclick="toggleFav('${c.id}')">${c.fav?"❤️":"🤍"}</button></div>
+            <div class="flex justify-between"><span class="px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold">×${c.count}</span><button onclick="toggleFav('${c.id}')">${c.fav?"♥":"♡"}</button></div>
             <div><div class="text-sm font-black">${c.member}</div><div class="text-[10px] text-zinc-300">${c.era}</div></div>
           </div>
         </div>`).join("");
@@ -718,16 +715,28 @@
       document.getElementById("city-pc-daily").textContent = `${state.cityDailyPc} / 20`;
       document.getElementById("visit-count").textContent = Math.min(5, state.visits);
       document.getElementById("like-count").textContent = Math.min(5, state.likes);
+
       document.getElementById("city-grid").innerHTML = state.sets.map(s => `
-        <div onclick="tapSet('${s.id}')" class="city-tile ${s.owned?"placed":"opacity-50"}">
-          <div class="text-2xl mb-1">${s.owned?s.icon:"🔒"}</div>
-          <div class="text-[10px] font-bold leading-tight">${s.name}</div>
-          <div class="text-[9px] text-red-400 mt-0.5">${s.owned?`+${s.xp} XP`:"Locked"}</div>
+        <div onclick="tapSet('${s.id}')" class="city-tile ${s.owned ? "placed" : "opacity-45 grayscale"} relative overflow-hidden">
+          <img src="${s.img}" alt="${s.name}" class="w-full h-16 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]" />
+          <div class="text-[9px] font-bold leading-tight mt-1 truncate w-full">${s.name}</div>
+          <div class="text-[8px] text-red-400">${s.owned ? `+${s.xp} XP` : "Locked"}</div>
         </div>`).join("");
+
       document.getElementById("city-shop").innerHTML = state.sets.map(s => `
-        <div class="p-3 rounded-2xl bg-[#141418] border border-zinc-800 flex items-center justify-between">
-          <div class="flex items-center gap-3"><div class="text-2xl">${s.icon}</div><div><div class="text-sm font-bold">${s.name}</div><div class="text-[11px] text-zinc-400">+${s.xp} XP daily • 3 dupes</div></div></div>
-          ${s.owned?`<span class="text-xs font-bold text-emerald-400">Owned</span>`:`<button onclick="openExchangeModal()" class="btn-red px-3 py-1.5 rounded-lg text-[11px] font-bold">Trade</button>`}
+        <div class="p-3.5 rounded-2xl bg-[#141418] border border-zinc-800 space-y-2.5">
+          <div class="relative rounded-xl bg-zinc-900/90 border border-zinc-800 p-3 flex items-center justify-center">
+            ${s.owned ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-red-600 text-[10px] font-bold">Owned ×1</span>` : ""}
+            <img src="${s.img}" alt="${s.name}" class="w-40 h-32 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.9)]" />
+          </div>
+          <div>
+            <div class="text-sm font-bold">${s.name}</div>
+            <div class="text-[11px] text-zinc-400">${s.size} • 3 duplicates</div>
+            <div class="text-[11px] text-red-300 mt-1">Gives ${s.xp} XP each day once placed</div>
+          </div>
+          ${s.owned
+            ? `<button disabled class="w-full py-2 rounded-xl bg-zinc-800 text-emerald-400 text-xs font-bold">Placed in City</button>`
+            : `<button onclick="openExchangeModal()" class="w-full btn-red py-2 rounded-xl text-xs font-bold">Buy (3 Duplicates)</button>`}
         </div>`).join("");
       renderCityStrip();
     }
@@ -736,7 +745,7 @@
       if (!s.owned) return toast("Trade 3 duplicates to unlock!");
       if (editCity) return toast(`${s.name} stays placed in District 9`);
       state.cityDailyXp = Math.min(700, state.cityDailyXp + s.xp);
-      addXp(s.xp); toast(`${s.icon} +${s.xp} XP!`);
+      addXp(s.xp); toast(`${s.name}: +${s.xp} XP!`);
     }
     function claimCityDaily() {
       if (state.cityDailyPc >= 20) return toast("Daily card limit reached");
@@ -771,7 +780,7 @@
     function confirmExchange() {
       selectedExchange.forEach(id => { const c = state.cards.find(x => x.id === id); if (c && c.count > 1) c.count -= 1; });
       const locked = state.sets.find(s => !s.owned);
-      if (locked) { locked.owned = true; toast(`Unlocked ${locked.name}!`); } else addXp(100);
+      if (locked) { locked.owned = true; locked.placed = true; toast(`Unlocked ${locked.name}!`); } else addXp(100);
       save(); renderAll(); closeExchangeModal();
     }
 
