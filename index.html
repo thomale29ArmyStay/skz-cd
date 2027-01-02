@@ -506,7 +506,30 @@
       { id: "set_rooftop", name: "Rooftop Court", img: "assets/sets/rooftop-court.png", xp: 20, size: "6 × 5 tiles", owned: false, placed: false }
     ];
 
-    const STORE_KEY = "skz_cd_state_v3";
+    const CARD_POOL = [
+      // Collection 1: RUN IT Comeback
+      { member: "Bang Chan", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/bang-chan.jpg", holo: false },
+      { member: "Lee Know", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/lee-know.jpg", holo: false },
+      { member: "Changbin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/changbin.jpg", holo: false },
+      { member: "Hyunjin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/hyunjin.jpg", holo: true },
+      { member: "HAN", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/han.jpg", holo: false },
+      { member: "Felix", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/felix.jpg", holo: true },
+      { member: "Seungmin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/seungmin.jpg", holo: false },
+      { member: "I.N", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/in.jpg", holo: false },
+      { member: "Stray Kids (OT8)", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/ot8.jpg", holo: true },
+      // Collection 2: RUN IT Collection
+      { member: "Bang Chan", era: "RUN IT Collection", img: "assets/cards/run-it-collection/bang-chan.jpg", holo: true },
+      { member: "Lee Know", era: "RUN IT Collection", img: "assets/cards/run-it-collection/lee-know.jpg", holo: false },
+      { member: "Changbin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/changbin.jpg", holo: false },
+      { member: "Hyunjin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/hyunjin.jpg", holo: true },
+      { member: "HAN", era: "RUN IT Collection", img: "assets/cards/run-it-collection/han.jpg", holo: false },
+      { member: "Felix", era: "RUN IT Collection", img: "assets/cards/run-it-collection/felix.jpg", holo: true },
+      { member: "Seungmin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/seungmin.jpg", holo: false },
+      { member: "I.N", era: "RUN IT Collection", img: "assets/cards/run-it-collection/in.jpg", holo: false },
+      { member: "Stray Kids (OT8)", era: "RUN IT Collection", img: "assets/cards/run-it-collection/ot8.jpg", holo: true }
+    ];
+
+    const STORE_KEY = "skz_cd_state_v4";
     let state = JSON.parse(localStorage.getItem(STORE_KEY)) || {
       xp: 0, level: 1, listens: 760,
       cityDailyXp: 0, cityDailyPc: 0, visits: 0, likes: 0,
@@ -517,10 +540,26 @@
         { album: "ATE", pct: 100 }, { album: "ATE", pct: 60 }, { album: "5-STAR", pct: 0 }
       ],
       cards: [
-        { id: "c1", member: "Bang Chan", era: "THIS & THAT", count: 2, holo: false, fav: true },
-        { id: "c2", member: "Felix", era: "THIS & THAT", count: 1, holo: true, fav: true },
-        { id: "c3", member: "Hyunjin", era: "ATE", count: 2, holo: false, fav: true },
-        { id: "c4", member: "Lee Know", era: "5-STAR", count: 2, holo: false, fav: true }
+        // 1. RUN IT Comeback
+        { id: "ric_ot8", member: "Stray Kids (OT8)", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/ot8.jpg", count: 1, holo: true, fav: true },
+        { id: "ric_chan", member: "Bang Chan", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/bang-chan.jpg", count: 2, holo: false, fav: true },
+        { id: "ric_lk", member: "Lee Know", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/lee-know.jpg", count: 1, holo: false, fav: false },
+        { id: "ric_cb", member: "Changbin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/changbin.jpg", count: 2, holo: false, fav: false },
+        { id: "ric_hj", member: "Hyunjin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/hyunjin.jpg", count: 1, holo: true, fav: true },
+        { id: "ric_han", member: "HAN", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/han.jpg", count: 2, holo: false, fav: false },
+        { id: "ric_flx", member: "Felix", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/felix.jpg", count: 1, holo: true, fav: true },
+        { id: "ric_sm", member: "Seungmin", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/seungmin.jpg", count: 2, holo: false, fav: false },
+        { id: "ric_in", member: "I.N", era: "RUN IT Comeback", img: "assets/cards/run-it-comeback/in.jpg", count: 1, holo: false, fav: false },
+        // 2. RUN IT Collection
+        { id: "rcol_ot8", member: "Stray Kids (OT8)", era: "RUN IT Collection", img: "assets/cards/run-it-collection/ot8.jpg", count: 1, holo: true, fav: true },
+        { id: "rcol_chan", member: "Bang Chan", era: "RUN IT Collection", img: "assets/cards/run-it-collection/bang-chan.jpg", count: 1, holo: true, fav: true },
+        { id: "rcol_lk", member: "Lee Know", era: "RUN IT Collection", img: "assets/cards/run-it-collection/lee-know.jpg", count: 1, holo: false, fav: false },
+        { id: "rcol_cb", member: "Changbin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/changbin.jpg", count: 1, holo: false, fav: false },
+        { id: "rcol_hj", member: "Hyunjin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/hyunjin.jpg", count: 1, holo: true, fav: true },
+        { id: "rcol_han", member: "HAN", era: "RUN IT Collection", img: "assets/cards/run-it-collection/han.jpg", count: 1, holo: false, fav: false },
+        { id: "rcol_flx", member: "Felix", era: "RUN IT Collection", img: "assets/cards/run-it-collection/felix.jpg", count: 1, holo: true, fav: true },
+        { id: "rcol_sm", member: "Seungmin", era: "RUN IT Collection", img: "assets/cards/run-it-collection/seungmin.jpg", count: 1, holo: false, fav: false },
+        { id: "rcol_in", member: "I.N", era: "RUN IT Collection", img: "assets/cards/run-it-collection/in.jpg", count: 1, holo: false, fav: false }
       ],
       sets: MV_SETS
     };
@@ -538,13 +577,19 @@
       if (state.xp >= need) { state.xp -= need; state.level += 1; toast(`LEVEL UP! Lv ${state.level}`); }
       save(); renderAll();
     }
-    function giveRandomCard(era = "THIS & THAT") {
-      const member = MEMBERS[Math.floor(Math.random() * MEMBERS.length)];
-      const holo = Math.random() < 0.2;
-      const ex = state.cards.find(c => c.member === member && c.era === era && c.holo === holo);
-      if (ex) ex.count += 1;
-      else state.cards.unshift({ id: "c_" + Date.now() + Math.random(), member, era, count: 1, holo, fav: false });
-      save(); return `${holo ? "Holo " : ""}${member} (${era})`;
+    function giveRandomCard(era = "RUN IT Comeback") {
+      const eraPool = CARD_POOL.filter(c => c.era === era);
+      const pool = eraPool.length ? eraPool : CARD_POOL;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const ex = state.cards.find(c => c.member === pick.member && c.era === pick.era && c.holo === pick.holo);
+      if (ex) {
+        ex.count += 1;
+        if (pick.img && !ex.img) ex.img = pick.img;
+      } else {
+        state.cards.unshift({ id: "c_" + Date.now() + Math.random(), ...pick, count: 1, fav: false });
+      }
+      save();
+      return `${pick.holo ? "Holo " : ""}${pick.member} (${pick.era})`;
     }
 
     function switchTab(t) {
@@ -592,7 +637,7 @@
 
       const favs = state.cards.filter(c => c.fav).slice(0, 4);
       document.getElementById("fav-cards-row").innerHTML = favs.map(c => `
-        <div class="rounded-lg bg-gradient-to-br from-red-950 to-zinc-900 border border-red-800/40 p-2 aspect-[3/4] flex flex-col justify-end">
+        <div class="rounded-lg bg-gradient-to-br from-red-950 to-zinc-900 border border-red-800/40 p-2 aspect-[3/4] flex flex-col justify-end overflow-hidden" style="${c.img ? `background-image:linear-gradient(to top, rgba(10,10,12,0.88) 15%, rgba(10,10,12,0.1) 65%), url('${c.img}');background-size:cover;background-position:center top;` : ""}">
           <div class="text-[10px] font-black leading-tight">${c.member}</div>
           <div class="text-[8px] text-zinc-300">${c.era}</div>
         </div>`).join("");
@@ -618,7 +663,8 @@
       const cur = state.missions[id] || 0; if (cur >= 3) return;
       state.missions[id] = cur + 1; state.listens += 1;
       const t = TRACKS.find(x => x.id === id);
-      const pc = giveRandomCard(t.album);
+      const dropEra = t.album === "THIS & THAT" ? "RUN IT Comeback" : "RUN IT Collection";
+      const pc = giveRandomCard(dropEra);
       addXp(30); toast(`L${cur+1} done! Got ${pc}`);
     }
 
@@ -652,7 +698,8 @@
       s.pct = Math.min(100, s.pct + 25);
       state.listens += 1;
       if (s.pct === 100) {
-        const pc = giveRandomCard(s.album);
+        const dropEra = s.album === "THIS & THAT" ? "RUN IT Comeback" : "RUN IT Collection";
+        const pc = giveRandomCard(dropEra);
         addXp(25); toast(`Slot complete! Got ${pc}`);
       } else { save(); renderAlbums(); }
     }
@@ -674,9 +721,9 @@
       if (cardFilter === "fav") list = list.filter(c => c.fav);
       document.getElementById("cards-grid").innerHTML = list.map(c => `
         <div class="rounded-xl bg-[#141418] border ${c.holo?"border-red-400/70":"border-zinc-800"} p-2">
-          <div class="pc-img ${c.holo?"holo-card":""} bg-gradient-to-br from-red-950 via-zinc-900 to-black">
+          <div class="pc-img ${c.holo?"holo-card":""} bg-gradient-to-br from-red-950 via-zinc-900 to-black" style="${c.img ? `background-image:linear-gradient(to top, rgba(10,10,12,0.88) 12%, rgba(10,10,12,0.12) 60%), url('${c.img}');background-size:cover;background-position:center top;` : ""}">
             <div class="flex justify-between"><span class="px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold">×${c.count}</span><button onclick="toggleFav('${c.id}')">${c.fav?"♥":"♡"}</button></div>
-            <div><div class="text-sm font-black">${c.member}</div><div class="text-[10px] text-zinc-300">${c.era}</div></div>
+            <div><div class="text-sm font-black leading-tight">${c.member}</div><div class="text-[10px] text-zinc-300">${c.era}</div></div>
           </div>
         </div>`).join("");
     }
@@ -702,7 +749,7 @@
       if (cityStrip === "liked") list = list.filter(c => c.fav);
       if (cityStrip === "holo" || cityStrip === "colors") list = list.filter(c => c.holo);
       document.getElementById("city-strip-grid").innerHTML = list.slice(0, 8).map(c => `
-        <div class="rounded-lg bg-gradient-to-br from-red-950 to-zinc-900 border border-zinc-800 p-2 aspect-[3/4] flex flex-col justify-end">
+        <div class="rounded-lg bg-gradient-to-br from-red-950 to-zinc-900 border border-zinc-800 p-2 aspect-[3/4] flex flex-col justify-end overflow-hidden" style="${c.img ? `background-image:linear-gradient(to top, rgba(10,10,12,0.88) 15%, rgba(10,10,12,0.1) 65%), url('${c.img}');background-size:cover;background-position:center top;` : ""}">
           <div class="text-[10px] font-bold leading-tight">${c.member}</div>
           <div class="text-[8px] text-zinc-400">${c.era}</div>
         </div>`).join("");
